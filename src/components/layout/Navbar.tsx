@@ -2,14 +2,15 @@ import React from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { IksPiLogo } from '../common/IksPiLogo';
 import { PWAInstallButton } from '../common/PWAInstallButton';
-import { LogOut, User, ShieldCheck, Settings } from 'lucide-react';
+import { LogOut, User, ShieldCheck, Settings, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 
 interface NavbarProps {
+  isSidebarCollapsed?: boolean;
   onToggleSidebar?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar: _onToggleSidebar }) => {
+export const Navbar: React.FC<NavbarProps> = ({ isSidebarCollapsed = false, onToggleSidebar }) => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -24,13 +25,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar: _onToggleSideba
       <div className="h-1 bg-gradient-to-r from-amber-400 via-rose-500 to-violet-500" aria-hidden="true"></div>
 
       <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Left: Brand */}
-        <Link to="/" className="flex items-center gap-3">
-          <IksPiLogo size="sm" showSubtitle={false} />
-          <span className="hidden md:inline-flex items-center gap-2 pl-3 border-l border-slate-200 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-            Cabang Kota Kediri
-          </span>
-        </Link>
+        {/* Left: Sidebar toggle & Brand */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {onToggleSidebar && (
+            <button
+              type="button"
+              onClick={onToggleSidebar}
+              title={isSidebarCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'}
+              aria-label={isSidebarCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'}
+              aria-expanded={!isSidebarCollapsed}
+              className="hidden lg:inline-flex items-center justify-center p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              {isSidebarCollapsed ? (
+                <PanelLeftOpen className="w-5 h-5" />
+              ) : (
+                <PanelLeftClose className="w-5 h-5" />
+              )}
+            </button>
+          )}
+          <Link to="/" className="flex items-center gap-3">
+            <IksPiLogo size="sm" showSubtitle={false} />
+            <span className="hidden md:inline-flex items-center gap-2 pl-3 border-l border-slate-200 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+              Cabang Kota Kediri
+            </span>
+          </Link>
+        </div>
 
         {/* Right: User pill & actions */}
         <div className="flex items-center gap-2 sm:gap-3">
