@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
 import { AthleteProfile } from '../../types';
-import { formatTanggal, formatRupiah } from '../../utils/formatters';
+import { formatTanggal, formatRupiah, CARD_CODE_MIN_LENGTH } from '../../utils/formatters';
 import { BarcodeCard } from '../../components/common/BarcodeCard';
 import { ScanCardInputModal } from '../../components/common/ScanCardInputModal';
 import {
@@ -236,6 +236,10 @@ export const AthleteProfilePage: React.FC = () => {
         alamat: alamat.trim(),
         barcode: barcode.trim() || undefined,
       };
+      if (updates.barcode && updates.barcode.length < CARD_CODE_MIN_LENGTH) {
+        setToast({ type: 'error', message: `Kode barcode minimal ${CARD_CODE_MIN_LENGTH} karakter.` });
+        return;
+      }
 
       const res = await api.updateAthlete(profile.id, updates);
 
@@ -274,6 +278,11 @@ export const AthleteProfilePage: React.FC = () => {
     if (!profile) return;
     const clean = newBarcode.trim();
     if (!clean) return;
+    // Kode kartu = kredensial login barcode, jadi jangan sampai mudah ditebak
+    if (clean.length < CARD_CODE_MIN_LENGTH) {
+      setToast({ type: 'error', message: `Kode barcode minimal ${CARD_CODE_MIN_LENGTH} karakter (gunakan kode acak, mis. IKS-XXXXXXXX).` });
+      return;
+    }
     try {
       const res = await api.updateAthlete(profile.id, { barcode: clean });
       if (res.success) {

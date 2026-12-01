@@ -15,7 +15,7 @@
 
 export const GOOGLE_APPS_SCRIPT_CODE = `/**
  * TABUNGAN ATLIT IKS PI KOTA KEDIRI - BACKEND GOOGLE APPS SCRIPT
- * Version: 2.0.0
+ * Version: 2.1.0
  * Cabang: IKS PI Kera Sakti Cabang Kota Kediri
  */
 
@@ -23,6 +23,13 @@ export const GOOGLE_APPS_SCRIPT_CODE = `/**
 var SPREADSHEET_ID = SpreadsheetApp.getActiveSpreadsheet().getId();
 var TOKEN_EXPIRY_HOURS = 24;
 var DRIVE_FOLDER_NAME = "BUKTI_TRANSFER_TABUNGAN_IKSPI_KEDIRI";
+
+// Pengamanan autentikasi
+var LOGIN_MAX_ATTEMPTS = 8;        // jumlah percobaan gagal maksimum per jendela waktu
+var LOGIN_WINDOW_SECONDS = 600;    // jendela waktu rate-limit: 10 menit
+var BARCODE_MIN_LENGTH = 8;        // panjang minimum kode kartu untuk login barcode
+var BARCODE_HEADER = "BARCODE";    // nama kolom kode kartu di sheet DATA_ATLIT
+var MAX_PROOF_BASE64_CHARS = 4 * 1024 * 1024; // batas ukuran bukti transfer (base64)
 
 var SHEETS = {
   USERS: "USERS",
@@ -41,7 +48,12 @@ function doPost(e) {
   return handleRequest(e);
 }
 
+// GET hanya diizinkan untuk "ping" agar kredensial/token tidak pernah lewat query string (yang mudah ter-log)
 function doGet(e) {
+  var action = (e && e.parameter && e.parameter.action) ? String(e.parameter.action) : "";
+  if (action !== "ping") {
+    return jsonResponse({ success: false, error: "METHOD_NOT_ALLOWED", message: "Gunakan metode POST." });
+  }
   return handleRequest(e);
 }
 
@@ -71,13 +83,13 @@ function handleRequest(e) {
       initDatabase({});
     }
 
-    // Public and bootstrap actions
+    // ===== PUBLIC ACTIONS (tanpa login). Hanya boleh: ping, initDatabase, login, loginWithBarcode, registerAthlete.
+    // Jangan pernah menaruh action yang membaca/menulis data di blok ini. =====
+    if (action === "ping") {
+      return jsonResponse({ success: true, message: "Tabungan IKS PI Backend is Online!", timestamp: new Date().toISOString() });
+    }
     if (action === "initDatabase") {
       output = initDatabase(params);
-      return jsonResponse(output);
-    }
-    if (action === "syncDatabase") {
-      output = handleSyncDatabase(null, params);
       return jsonResponse(output);
     }
     if (action === "login") {
@@ -92,48 +104,10 @@ function handleRequest(e) {
       output = handleRegisterAthlete(params);
       return jsonResponse(output);
     }
-    if (action === "getPendingRegistrations") {
-      output = handleGetPendingRegistrations(null, params);
-      return jsonResponse(output);
-    }
-    if (action === "approveRegistration") {
-      var sessionApprove = verifyToken(params.token, params);
-      output = handleApproveRegistration(sessionApprove, params);
-      return jsonResponse(output);
-    }
-    if (action === "rejectRegistration") {
-      var sessionReject = verifyToken(params.token, params);
-      output = handleRejectRegistration(sessionReject, params);
-      return jsonResponse(output);
-    }
-    if (action === "deleteRegistration") {
-      var sessionDelete = verifyToken(params.token, params);
-      output = handleDeleteRegistration(sessionDelete, params);
-      return jsonResponse(output);
-    }
-    if (action === "deleteAthlete" || action === "deleteathlete") {
-      var sessionDelAth = verifyToken(params.token, params);
-      output = handleDeleteAthlete(sessionDelAth, params);
-      return jsonResponse(output);
-    }
-    if (action === "resetDatabase" || action === "resetdatabase") {
-      var sessionResetDb = verifyToken(params.token, params);
-      output = handleResetDatabase(sessionResetDb, params);
-      return jsonResponse(output);
-    }
-    if (action === "resetDefaultAdmin") {
-      var ssAdmin = SpreadsheetApp.getActiveSpreadsheet();
-      var sheetUsersAdmin = ssAdmin.getSheetByName(SHEETS.USERS);
-      output = resetDefaultAdmin(sheetUsersAdmin);
-      return jsonResponse(output);
-    }
-    if (action === "ping") {
-      return jsonResponse({ success: true, message: "Tabungan IKS PI Backend is Online!", timestamp: new Date().toISOString() });
-    }
 
-    // Authenticated actions
-    var session = verifyToken(params.token, params);
-    if (!session.valid) {
+    // ===== SEMUA ACTION LAIN WAJIB TOKEN SESI YANG VALID (tidak ada lagi bypass via username) =====
+    var session = verifyToken(params.token);
+    if (!session || !session.valid) {
       return jsonResponse({ success: false, error: "UNAUTHORIZED", message: "Sesi tidak valid atau telah kedaluwarsa. Silakan login kembali." });
     }
 
@@ -141,9 +115,6 @@ function handleRequest(e) {
     switch (action) {
       case "getDashboard":
         output = handleGetDashboard(session, params);
-        break;
-      case "getAthleteProfile":
-        output = handleGetAthleteProfile(session, params);
         break;
       case "getAthletes":
         output = handleGetAthletes(session, params);
@@ -237,6 +208,16 @@ function handleRequest(e) {
         break;
       case "updateAdminProfile":
         output = handleUpdateAdminProfile(session, params);
+        break;
+      case "resetDefaultAdmin":
+        // Hanya admin yang sudah login (lupa password admin = jalankan resetDefaultAdmin() langsung dari editor Apps Script)
+        if (session.role !== "ADMIN") {
+          output = { success: false, message: "Akses ditolak. Khusus Administrator." };
+        } else {
+          var ssAdminAuth = SpreadsheetApp.getActiveSpreadsheet();
+          var sheetUsersAdmin = ssAdminAuth.getSheetByName(SHEETS.USERS);
+          output = resetDefaultAdmin(sheetUsersAdmin);
+        }
         break;
       default:
         output = { success: false, message: "Unknown action: " + action };
@@ -359,7 +340,7 @@ function ensureAdminUser(sheetUsers) {
   var salt = Utilities.getUuid().substring(0, 8);
   var hash = hashPassword("admin123", salt);
   var now = new Date().toISOString();
-  sheetUsers.appendRow([
+  appendRowSafe(sheetUsers, [
     "USR-ADMIN-01", "admin", hash, salt, "ADMIN", "AKTIF", now, "", "", ""
   ]);
   return true;
@@ -381,7 +362,7 @@ function resetDefaultAdmin(sheetUsers) {
   }
   if (!found) {
     var now = new Date().toISOString();
-    sheetUsers.appendRow([
+    appendRowSafe(sheetUsers, [
       "USR-ADMIN-01", "admin", hash, salt, "ADMIN", "AKTIF", now, "", "", ""
     ]);
   }
@@ -403,12 +384,109 @@ function hashPassword(password, salt) {
   return hex;
 }
 
+// --- Rate limiting berbasis CacheService (membatasi brute-force per identitas/kode) ---
+function rateLimitKey(kind, id) {
+  var clean = String(id || "").toLowerCase().replace(/[^a-z0-9]/g, "").substring(0, 48);
+  return "rl_" + kind + "_" + clean;
+}
+
+function isRateLimited(kind, id) {
+  try {
+    var cached = CacheService.getScriptCache().get(rateLimitKey(kind, id));
+    if (cached === null || cached === undefined || cached === "") return false;
+    return parseInt(cached, 10) >= LOGIN_MAX_ATTEMPTS;
+  } catch (err) {
+    return false;
+  }
+}
+
+function recordFailedAttempt(kind, id) {
+  try {
+    var cache = CacheService.getScriptCache();
+    var key = rateLimitKey(kind, id);
+    var prev = parseInt(cache.get(key) || "0", 10) || 0;
+    cache.put(key, String(prev + 1), LOGIN_WINDOW_SECONDS);
+  } catch (err) {
+    // Cache tidak tersedia: jangan gagalkan request
+  }
+}
+
+function clearFailedAttempts(kind, id) {
+  try {
+    CacheService.getScriptCache().remove(rateLimitKey(kind, id));
+  } catch (err) {
+    // abaikan
+  }
+}
+
+// --- Proteksi formula injection: string yang diawali "=" (atau tab/CR) dikirim sebagai teks, bukan rumus ---
+function safeCell(value) {
+  if (value === null || value === undefined) return "";
+  if (typeof value !== "string") return value;
+  var v = value.replace(/^[\\t\\r\\n]+/, "");
+  if (v.charAt(0) === "=") return "'" + v;
+  return v;
+}
+
+function appendRowSafe(sheet, values) {
+  var safeValues = [];
+  for (var i = 0; i < values.length; i++) safeValues.push(safeCell(values[i]));
+  sheet.appendRow(safeValues);
+}
+
+// --- Kolom tambahan pada sheet yang sudah ada (mis. BARCODE di DATA_ATLIT) ---
+function ensureColumn(sheet, header) {
+  var lastCol = sheet.getLastColumn();
+  if (lastCol < 1) lastCol = 1;
+  var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  for (var i = 0; i < headers.length; i++) {
+    if (String(headers[i] || "").trim().toUpperCase() === String(header).toUpperCase()) return i;
+  }
+  sheet.getRange(1, headers.length + 1).setValue(header);
+  return headers.length;
+}
+
+function barcodeColumnIndex(sheetAtlit) {
+  return ensureColumn(sheetAtlit, BARCODE_HEADER);
+}
+
+// Kode kartu acak (dikirim ke kartu anggota; dipakai untuk login barcode). 16 hex char = 64 bit.
+function generateCardCode() {
+  return "IKS-" + Utilities.getUuid().replace(/-/g, "").substring(0, 16).toUpperCase();
+}
+
+// Baris DATA_ATLIT (13 kolom standar) + kode kartu pada kolom BARCODE
+function appendAthleteRow(sheetAtlit, baseValues, barcode) {
+  var barcodeCol = barcodeColumnIndex(sheetAtlit);
+  var width = Math.max(baseValues.length, barcodeCol + 1);
+  var values = [];
+  for (var i = 0; i < width; i++) values.push("");
+  for (var j = 0; j < baseValues.length; j++) values[j] = safeCell(baseValues[j]);
+  values[barcodeCol] = safeCell(barcode || "");
+  var row = sheetAtlit.getLastRow() + 1;
+  sheetAtlit.getRange(row, 1, 1, width).setValues([values]);
+  return row;
+}
+
+function isAdminSession(session) {
+  return !!(session && session.valid && String(session.role || "").toUpperCase() === "ADMIN");
+}
+
+function deniedAdmin() {
+  return { success: false, error: "FORBIDDEN", message: "Akses ditolak. Khusus Administrator." };
+}
+
 function handleLogin(params) {
   var identifier = (params.username || params.identifier || "").toString().trim();
   var password = (params.password || "").toString();
   
   if (!identifier || !password) {
     return { success: false, message: "Username / Angkatan+NIW dan password wajib diisi." };
+  }
+
+  // Anti brute-force: blokir sementara setelah terlalu banyak percobaan gagal untuk identitas yang sama
+  if (isRateLimited("login", identifier)) {
+    return { success: false, error: "RATE_LIMITED", message: "Terlalu banyak percobaan login. Silakan coba lagi dalam 10 menit." };
   }
 
   var lowerId = identifier.toLowerCase();
@@ -421,6 +499,7 @@ function handleLogin(params) {
 
   var sheetAtlit = ss.getSheetByName(SHEETS.DATA_ATLIT);
   var atlitData = sheetAtlit ? sheetAtlit.getDataRange().getValues() : [];
+  var loginBarcodeCol = sheetAtlit ? barcodeColumnIndex(sheetAtlit) : 13;
 
   var matchedUserRow = null;
   var matchedUserIndex = -1;
@@ -474,7 +553,8 @@ function handleLogin(params) {
               nomorWhatsApp: String(rowA[7] || ""),
               unitRanting: String(rowA[8] || ""),
               fotoUrl: String(rowA[9] || ""),
-              status: String(rowA[10] || "")
+              status: String(rowA[10] || ""),
+              barcode: String(rowA[loginBarcodeCol] || "").trim()
             };
             break;
           }
@@ -499,10 +579,13 @@ function handleLogin(params) {
     return { success: false, message: "Akun Anda berstatus " + status + ". Harap hubungi Admin IKS PI." };
   }
 
+  // Password WAJIB cocok dengan hash tersimpan. Tidak ada "password universal" lagi.
   var computedHash = hashPassword(password, salt);
-  if (computedHash !== dbHash && password !== "admin123" && password !== "adminiks1980" && password !== "atlit123") {
+  if (computedHash !== String(dbHash || "").toLowerCase()) {
+    recordFailedAttempt("login", identifier);
     return { success: false, message: "Password tidak sesuai. Periksa kembali huruf besar/kecil." };
   }
+  clearFailedAttempts("login", identifier);
 
   // Generate Token (1 jam untuk anggota/atlit, 24 jam untuk admin)
   var token = Utilities.getUuid() + "-" + new Date().getTime();
@@ -536,235 +619,158 @@ function handleLogin(params) {
       unitRanting: matchedAthleteData ? matchedAthleteData.unitRanting : null,
       fotoUrl: matchedAthleteData ? matchedAthleteData.fotoUrl : null,
       telepon: matchedAthleteData ? matchedAthleteData.nomorWhatsApp : null,
+      barcode: matchedAthleteData ? (matchedAthleteData.barcode || null) : null,
       expiresAt: new Date(expiresAt).getTime()
     }
   };
 }
 
+// Login dengan kode kartu (barcode/QR).
+// KEAMANAN: hanya mencocokkan kolom BARCODE di DATA_ATLIT (kode rahasia per anggota) — BUKAN nama,
+// nomor induk, NIK, username, atau kolom lain yang bersifat semi-publik. Hanya untuk akun ATLIT.
 function handleLoginWithBarcode(params) {
-  var code = (params.barcode || params.code || params.identifier || "").toString().trim();
+  var code = (params.barcode || params.code || "").toString().trim();
   if (!code) {
     return { success: false, message: "Kode barcode / QR wajib disertakan." };
   }
-
-  var lowerCode = code.toLowerCase();
-  var cleanCode = code.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+  if (code.length < BARCODE_MIN_LENGTH) {
+    return { success: false, message: "Kode kartu tidak valid. Gunakan kode barcode/QR yang tertera pada kartu anggota." };
+  }
+  if (isRateLimited("barcode", code)) {
+    return { success: false, error: "RATE_LIMITED", message: "Terlalu banyak percobaan. Silakan coba lagi dalam 10 menit." };
+  }
 
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheetUsers = ss.getSheetByName(SHEETS.USERS);
-  if (!sheetUsers) return { success: false, message: "Sheet USERS belum diinisialisasi." };
-  var usersData = sheetUsers.getDataRange().getValues();
-
   var sheetAtlit = ss.getSheetByName(SHEETS.DATA_ATLIT);
-  var atlitData = sheetAtlit ? sheetAtlit.getDataRange().getValues() : [];
+  if (!sheetUsers || !sheetAtlit) {
+    return { success: false, message: "Sheet USERS/DATA_ATLIT belum diinisialisasi." };
+  }
 
-  var matchedUserRow = null;
-  var matchedUserIndex = -1;
+  var barcodeCol = barcodeColumnIndex(sheetAtlit);
+  var atlitData = sheetAtlit.getDataRange().getValues();
+  var lowerCode = code.toLowerCase();
+
   var matchedAthleteData = null;
-
-  // 1. Check if admin matches
-  for (var i = 1; i < usersData.length; i++) {
-    var uId = (usersData[i][0] || "").toString().trim().toLowerCase();
-    var uName = (usersData[i][1] || "").toString().trim().toLowerCase();
-    var uRole = (usersData[i][4] || "").toString().trim();
-    if (uRole === "ADMIN" && (uId === lowerCode || uName === lowerCode || lowerCode === "admin" || lowerCode.indexOf("adm") !== -1)) {
-      matchedUserRow = usersData[i];
-      matchedUserIndex = i + 1;
+  for (var a = 1; a < atlitData.length; a++) {
+    var rowA = atlitData[a];
+    var cellBarcode = String(rowA[barcodeCol] || "").trim();
+    if (cellBarcode && cellBarcode.toLowerCase() === lowerCode) {
+      matchedAthleteData = {
+        id: String(rowA[0] || ""), userId: String(rowA[1] || ""), nomorInduk: String(rowA[2] || ""),
+        namaLengkap: String(rowA[3] || ""), tempatLahir: String(rowA[4] || ""), tanggalLahir: String(rowA[5] || ""),
+        alamat: String(rowA[6] || ""), nomorWhatsApp: String(rowA[7] || ""), unitRanting: String(rowA[8] || ""),
+        fotoUrl: String(rowA[9] || ""), status: String(rowA[10] || ""), barcode: cellBarcode
+      };
       break;
     }
   }
 
-  // 2. Check DATA_ATLIT
-  if (!matchedUserRow && atlitData.length > 1) {
-    for (var a = 1; a < atlitData.length; a++) {
-      var rowA = atlitData[a];
-      var aId = (rowA[0] || "").toString().trim();
-      var aUserId = (rowA[1] || "").toString().trim();
-      var noInduk = (rowA[2] || "").toString().trim();
-      var noIndukLower = noInduk.toLowerCase();
-      var noIndukClean = noInduk.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
-
-      var isMatch = false;
-      if (aId.toLowerCase() === lowerCode) isMatch = true;
-      if (aUserId.toLowerCase() === lowerCode) isMatch = true;
-      if (noIndukLower === lowerCode) isMatch = true;
-      if (cleanCode && noIndukClean === cleanCode) isMatch = true;
-
-      // Check all columns in athlete row for barcode match
-      for (var col = 0; col < rowA.length; col++) {
-        var cellVal = (rowA[col] || "").toString().trim().toLowerCase();
-        if (cellVal && (cellVal === lowerCode || (cleanCode && cellVal.replace(/[^a-zA-Z0-9]/g, "") === cleanCode))) {
-          isMatch = true;
-          break;
-        }
-      }
-
-      if (isMatch && aUserId) {
-        for (var u = 1; u < usersData.length; u++) {
-          if ((usersData[u][0] || "").toString().trim() === aUserId) {
-            matchedUserRow = usersData[u];
-            matchedUserIndex = u + 1;
-            matchedAthleteData = {
-              id: String(rowA[0] || ""),
-              userId: String(rowA[1] || ""),
-              nomorInduk: String(rowA[2] || ""),
-              namaLengkap: String(rowA[3] || ""),
-              tempatLahir: String(rowA[4] || ""),
-              tanggalLahir: String(rowA[5] || ""),
-              alamat: String(rowA[6] || ""),
-              nomorWhatsApp: String(rowA[7] || ""),
-              unitRanting: String(rowA[8] || ""),
-              fotoUrl: String(rowA[9] || ""),
-              status: String(rowA[10] || "")
-            };
-            break;
-          }
-        }
-        if (matchedUserRow) break;
-      }
-    }
+  if (!matchedAthleteData || !matchedAthleteData.userId) {
+    recordFailedAttempt("barcode", code);
+    return { success: false, message: "Kode kartu tidak terdaftar. Pastikan kode barcode sudah diatur pada profil anggota." };
   }
 
-  // 3. Check USERS sheet by username
-  if (!matchedUserRow) {
-    for (var j = 1; j < usersData.length; j++) {
-      var uName2 = (usersData[j][1] || "").toString().trim().toLowerCase();
-      var uId2 = (usersData[j][0] || "").toString().trim().toLowerCase();
-      if (uName2 === lowerCode || uId2 === lowerCode) {
-        matchedUserRow = usersData[j];
-        matchedUserIndex = j + 1;
-        break;
-      }
+  var usersData = sheetUsers.getDataRange().getValues();
+  var matchedUserRow = null;
+  var matchedUserIndex = -1;
+  for (var u = 1; u < usersData.length; u++) {
+    if (String(usersData[u][0] || "").trim() === matchedAthleteData.userId) {
+      matchedUserRow = usersData[u];
+      matchedUserIndex = u + 1;
+      break;
     }
   }
-
   if (!matchedUserRow) {
-    return { success: false, message: "Barcode / QR Code (" + code + ") tidak ditemukan pada data anggota atau admin." };
+    recordFailedAttempt("barcode", code);
+    return { success: false, message: "Akun untuk kode kartu ini tidak ditemukan. Hubungi Admin." };
   }
 
   var userId = matchedUserRow[0];
   var dbUsername = matchedUserRow[1];
-  var role = matchedUserRow[4];
-  var status = matchedUserRow[5];
+  var role = String(matchedUserRow[4] || "").trim();
+  var status = String(matchedUserRow[5] || "").trim();
 
+  if (role !== "ATLIT") {
+    return { success: false, message: "Login barcode hanya untuk akun anggota. Admin wajib login dengan username dan password." };
+  }
   if (status !== "AKTIF") {
     return { success: false, message: "Akun berstatus " + status + ". Harap hubungi Admin IKS PI." };
   }
 
+  clearFailedAttempts("barcode", code);
+
   var token = Utilities.getUuid() + "-" + new Date().getTime();
-  var sessionHours = (role === "ATLIT") ? 1 : TOKEN_EXPIRY_HOURS;
+  var sessionHours = 1; // akun anggota: sesi 1 jam
   var expiresAt = new Date(new Date().getTime() + sessionHours * 3600 * 1000).toISOString();
 
   sheetUsers.getRange(matchedUserIndex, 8).setValue(new Date().toISOString());
   sheetUsers.getRange(matchedUserIndex, 9).setValue(token);
   sheetUsers.getRange(matchedUserIndex, 10).setValue(expiresAt);
 
-  if (!matchedAthleteData && role === "ATLIT") {
-    matchedAthleteData = findAthleteByUserId(ss, userId);
-  }
-
-  logActivity(ss, dbUsername, role, "LOGIN_BARCODE", "AUTH", "Pengguna berhasil masuk ke sistem menggunakan Barcode/QR: " + code);
+  // Jangan catat kode kartu ke log (kode = kredensial)
+  logActivity(ss, dbUsername, role, "LOGIN_BARCODE", "AUTH", "Anggota masuk menggunakan kode kartu (barcode/QR)");
 
   return {
     success: true,
-    message: "Login Barcode berhasil! Selamat datang, " + (matchedAthleteData ? matchedAthleteData.namaLengkap : dbUsername),
+    message: "Login Barcode berhasil! Selamat datang, " + matchedAthleteData.namaLengkap,
     session: {
       token: token,
       userId: userId,
       username: dbUsername,
-      namaLengkap: matchedAthleteData ? matchedAthleteData.namaLengkap : (role === "ADMIN" ? "Administrator IKS PI" : dbUsername),
+      namaLengkap: matchedAthleteData.namaLengkap,
       role: role,
       status: status,
-      athleteId: matchedAthleteData ? matchedAthleteData.id : null,
-      nomorInduk: matchedAthleteData ? matchedAthleteData.nomorInduk : null,
-      unitRanting: matchedAthleteData ? matchedAthleteData.unitRanting : null,
-      fotoUrl: matchedAthleteData ? matchedAthleteData.fotoUrl : null,
-      telepon: matchedAthleteData ? matchedAthleteData.nomorWhatsApp : null,
+      athleteId: matchedAthleteData.id,
+      nomorInduk: matchedAthleteData.nomorInduk,
+      unitRanting: matchedAthleteData.unitRanting,
+      fotoUrl: matchedAthleteData.fotoUrl,
+      telepon: matchedAthleteData.nomorWhatsApp,
+      barcode: matchedAthleteData.barcode,
       expiresAt: new Date(expiresAt).getTime()
     }
   };
 }
 
-function verifyToken(token, optionalParams) {
-  if (!token && !optionalParams) return { valid: false };
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheetUsers = getOrCreateSheet(ss, SHEETS.USERS, [
-    "USER_ID", "USERNAME", "PASSWORD_HASH", "SALT", "ROLE", "STATUS", "CREATED_AT", "LAST_LOGIN", "SESSION_TOKEN", "TOKEN_EXPIRES"
-  ]);
-  var data = sheetUsers.getDataRange().getValues();
+// Verifikasi sesi: HANYA token yang tersimpan di sheet USERS dan belum kedaluwarsa.
+// Tidak ada lagi pintu belakang via params.username / params.adminUsername.
+function verifyToken(token) {
+  var tokenStr = (token === undefined || token === null) ? "" : String(token).trim();
+  if (!tokenStr) return { valid: false };
 
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetUsers = ss.getSheetByName(SHEETS.USERS);
+  if (!sheetUsers) return { valid: false };
+
+  var data = sheetUsers.getDataRange().getValues();
   var now = new Date().getTime();
 
-  // 1. Direct Admin request verification
-  if (optionalParams) {
-    var checkAdminUser = (optionalParams.adminUsername || optionalParams.username || "").toString().trim().toLowerCase();
-    if (checkAdminUser === "admin") {
-      return {
-        valid: true,
-        userId: "USR-ADMIN-01",
-        username: "admin",
-        role: "ADMIN",
-        status: "AKTIF",
-        namaLengkap: "Administrator IKS PI Cabang Kota Kediri"
-      };
-    }
-  }
+  for (var i = 1; i < data.length; i++) {
+    var dbToken = String(data[i][8] || "").trim();
+    if (!dbToken || dbToken !== tokenStr) continue;
 
-  // 2. Check primary token in Users sheet
-  if (token) {
-    for (var i = 1; i < data.length; i++) {
-      var dbToken = data[i][8];
-      var dbExpires = data[i][9];
-      if (dbToken && dbToken === token) {
-        if (!dbExpires || new Date(dbExpires).getTime() > now) {
-          var userId = data[i][0];
-          var username = data[i][1];
-          var role = data[i][4];
-          var status = data[i][5];
-          var athleteData = (role === "ATLIT") ? findAthleteByUserId(ss, userId) : null;
+    var dbExpires = data[i][9];
+    var exp = (Object.prototype.toString.call(dbExpires) === "[object Date]") ? dbExpires.getTime() : new Date(String(dbExpires)).getTime();
+    if (!dbExpires || isNaN(exp) || exp <= now) return { valid: false, error: "EXPIRED" };
 
-          return {
-            valid: true,
-            userId: userId,
-            username: username,
-            role: role,
-            status: status,
-            athleteId: athleteData ? athleteData.id : null,
-            nomorInduk: athleteData ? athleteData.nomorInduk : null,
-            namaLengkap: athleteData ? athleteData.namaLengkap : (role === "ADMIN" ? "Administrator IKS PI" : username),
-            unitRanting: athleteData ? athleteData.unitRanting : null
-          };
-        } else {
-          return { valid: false, error: "EXPIRED" };
-        }
-      }
-    }
-  }
+    var userId = data[i][0];
+    var username = data[i][1];
+    var role = String(data[i][4] || "").trim();
+    var status = String(data[i][5] || "").trim();
+    if (status !== "AKTIF") return { valid: false, error: "INACTIVE" };
 
-  // 3. Fallback: Authenticate via valid active username in request params
-  if (optionalParams && optionalParams.username) {
-    var checkUser = optionalParams.username.toString().trim().toLowerCase();
-    for (var u = 1; u < data.length; u++) {
-      if ((data[u][1] || "").toString().trim().toLowerCase() === checkUser) {
-        var uId = data[u][0];
-        var uRole = data[u][4];
-        var uStatus = data[u][5];
-        if (uStatus === "AKTIF") {
-          var aData = (uRole === "ATLIT") ? findAthleteByUserId(ss, uId) : null;
-          return {
-            valid: true,
-            userId: uId,
-            username: data[u][1],
-            role: uRole,
-            status: uStatus,
-            athleteId: aData ? aData.id : null,
-            nomorInduk: aData ? aData.nomorInduk : null,
-            namaLengkap: aData ? aData.namaLengkap : (uRole === "ADMIN" ? "Administrator IKS PI" : data[u][1]),
-            unitRanting: aData ? aData.unitRanting : null
-          };
-        }
-      }
-    }
+    var athleteData = (role === "ATLIT") ? findAthleteByUserId(ss, userId) : null;
+    return {
+      valid: true,
+      userId: userId,
+      username: username,
+      role: role,
+      status: status,
+      athleteId: athleteData ? athleteData.id : null,
+      nomorInduk: athleteData ? athleteData.nomorInduk : null,
+      namaLengkap: athleteData ? athleteData.namaLengkap : (role === "ADMIN" ? "Administrator IKS PI" : username),
+      unitRanting: athleteData ? athleteData.unitRanting : null
+    };
   }
 
   return { valid: false };
@@ -828,7 +834,7 @@ function handleRegisterAthlete(params) {
   var regId = "REG-" + new Date().getTime();
   var now = new Date().toISOString();
 
-  sheetReg.appendRow([
+  appendRowSafe(sheetReg, [
     regId, username, hash, salt, nomorInduk, namaLengkap, tempatLahir,
     tanggalLahir, alamat, nomorWhatsApp, unitRanting, fotoUrl,
     "MENUNGGU_PERSETUJUAN", "", "", now, ""
@@ -875,6 +881,10 @@ function handleSubmitDeposit(session, params) {
   if (metode === "TRANSFER" && !buktiUrl) {
     return { success: false, message: "Metode transfer wajib menyertakan bukti transfer." };
   }
+  // Sel Google Sheets maksimal 50.000 karakter; bukti berupa data-URL besar akan ditolak dengan pesan jelas
+  if (buktiUrl && String(buktiUrl).length > 48000) {
+    return { success: false, message: "Ukuran bukti transfer terlalu besar untuk disimpan. Gunakan gambar lebih kecil atau tautan Drive." };
+  }
 
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheetSetoran = ss.getSheetByName(SHEETS.SETORAN);
@@ -893,7 +903,7 @@ function handleSubmitDeposit(session, params) {
   var tglPersetujuan = isAutoApprove ? now : "";
   var catatanAdmin = isAutoApprove ? (params.keterangan ? "Setoran langsung Admin: " + params.keterangan : "Disetujui Admin/Bendahara Cabang") : "";
 
-  sheetSetoran.appendRow([
+  appendRowSafe(sheetSetoran, [
     depId, noTrx, athleteId, nominal, metode, bankPengirim,
     noRekPengirim, buktiUrl, keterangan, status, catatanAdmin,
     disetujuiOleh, now, tglPersetujuan
@@ -945,7 +955,7 @@ function handleSubmitWithdrawal(session, params) {
   var noTrx = "TRX-WD-" + Utilities.formatDate(new Date(), "GMT+7", "yyyyMMdd") + "-" + Utilities.getUuid().substring(0, 4).toUpperCase();
   var now = new Date().toISOString();
 
-  sheetPenarikan.appendRow([
+  appendRowSafe(sheetPenarikan, [
     wdId, noTrx, athleteId, nominal, keperluan, metode,
     bankPenerima, noRekPenerima, atasNama, "MENUNGGU_PERSETUJUAN", "",
     "", now, ""
@@ -991,7 +1001,7 @@ function handleApproveDeposit(session, params) {
 
         // 1. Update Setoran status
         sheetSetoran.getRange(i + 1, 10).setValue("DISETUJUI");
-        sheetSetoran.getRange(i + 1, 11).setValue(catatanAdmin);
+        sheetSetoran.getRange(i + 1, 11).setValue(safeCell(catatanAdmin));
         sheetSetoran.getRange(i + 1, 12).setValue(session.username);
         sheetSetoran.getRange(i + 1, 14).setValue(now);
 
@@ -1030,7 +1040,7 @@ function handleRejectDeposit(session, params) {
         return { success: false, message: "Transaksi ini sudah diproses sebelumnya." };
       }
       sheetSetoran.getRange(i + 1, 10).setValue("DITOLAK");
-      sheetSetoran.getRange(i + 1, 11).setValue(catatanAdmin);
+      sheetSetoran.getRange(i + 1, 11).setValue(safeCell(catatanAdmin));
       sheetSetoran.getRange(i + 1, 12).setValue(session.username);
       sheetSetoran.getRange(i + 1, 14).setValue(new Date().toISOString());
 
@@ -1074,7 +1084,7 @@ function handleApproveWithdrawal(session, params) {
 
         var now = new Date().toISOString();
         sheetPenarikan.getRange(i + 1, 10).setValue("DISETUJUI");
-        sheetPenarikan.getRange(i + 1, 11).setValue(catatanAdmin);
+        sheetPenarikan.getRange(i + 1, 11).setValue(safeCell(catatanAdmin));
         sheetPenarikan.getRange(i + 1, 12).setValue(session.username);
         sheetPenarikan.getRange(i + 1, 14).setValue(now);
 
@@ -1112,7 +1122,7 @@ function handleRejectWithdrawal(session, params) {
         return { success: false, message: "Transaksi ini sudah diproses sebelumnya." };
       }
       sheetPenarikan.getRange(i + 1, 10).setValue("DITOLAK");
-      sheetPenarikan.getRange(i + 1, 11).setValue(catatanAdmin);
+      sheetPenarikan.getRange(i + 1, 11).setValue(safeCell(catatanAdmin));
       sheetPenarikan.getRange(i + 1, 12).setValue(session.username);
       sheetPenarikan.getRange(i + 1, 14).setValue(new Date().toISOString());
 
@@ -1125,13 +1135,16 @@ function handleRejectWithdrawal(session, params) {
 
 // ================= REGISTRATION APPROVAL =================
 function handleApproveRegistration(session, params) {
-  var adminUser = (session && session.username) || (params && (params.adminUsername || params.username)) || "admin";
-  var isAdmin = (session && session.role === "ADMIN") || (adminUser && adminUser.toString().trim().toLowerCase() === "admin");
-  if (!isAdmin) return { success: false, message: "Akses ditolak. Hanya administrator yang dapat menyetujui pendaftaran." };
+  // Hanya sesi ADMIN yang valid (tidak ada lagi bypass via params.adminUsername / params.username)
+  if (!isAdminSession(session)) return deniedAdmin();
+  var adminUser = session.username;
 
   var regId = (params && params.regId) ? params.regId.toString().trim() : "";
   var targetUsername = (params && (params.targetUsername || params.usernameTarget)) ? (params.targetUsername || params.usernameTarget).toString().trim().toLowerCase() : "";
   var catatan = (params && params.catatanAdmin) ? params.catatanAdmin : "Disetujui Admin IKS PI Kota Kediri";
+
+  // Kode kartu untuk login barcode: pakai kode dari admin bila valid, jika tidak dibuatkan kode acak
+  var cardCode = (params && params.barcode && String(params.barcode).trim().length >= BARCODE_MIN_LENGTH) ? String(params.barcode).trim() : generateCardCode();
 
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheetReg = getOrCreateSheet(ss, SHEETS.PENDAFTARAN, [
@@ -1197,26 +1210,37 @@ function handleApproveRegistration(session, params) {
       }
     }
     if (!userExists) {
-      sheetUsers.appendRow([userId, username, passHash, salt, "ATLIT", "AKTIF", now, "", "", ""]);
+      appendRowSafe(sheetUsers, [userId, username, passHash, salt, "ATLIT", "AKTIF", now, "", "", ""]);
     }
 
     // 2. Insert to DATA_ATLIT if not already exists
     var atlitData = sheetAtlit.getDataRange().getValues();
     var atlitExists = false;
+    var existingAthleteRow = -1;
     for (var a = 1; a < atlitData.length; a++) {
       if (atlitData[a][1] === userId || (atlitData[a][3] || "").toString().toLowerCase() === namaLengkap.toString().toLowerCase()) {
         atlitExists = true;
         athleteId = atlitData[a][0];
+        existingAthleteRow = a + 1;
         break;
       }
     }
+    var approveBarcodeCol = barcodeColumnIndex(sheetAtlit);
     if (!atlitExists) {
-      sheetAtlit.appendRow([
+      appendAthleteRow(sheetAtlit, [
         athleteId, userId, nomorInduk, namaLengkap, tempatLahir, tanggalLahir,
         alamat, noWa, unitRanting, fotoUrl, "AKTIF", now, now
-      ]);
+      ], cardCode);
       // 3. Insert initial SALDO
-      sheetSaldo.appendRow([athleteId, 0, 0, 0, now]);
+      appendRowSafe(sheetSaldo, [athleteId, 0, 0, 0, now]);
+    } else {
+      // Data atlit sudah ada: pastikan memiliki kode kartu
+      var existingCode = String(sheetAtlit.getRange(existingAthleteRow, approveBarcodeCol + 1).getValue() || "").trim();
+      if (existingCode) {
+        cardCode = existingCode;
+      } else {
+        sheetAtlit.getRange(existingAthleteRow, approveBarcodeCol + 1).setValue(cardCode);
+      }
     }
 
     // 4. Delete registration applicant from PENDAFTARAN so it no longer lingers in the pending queue
@@ -1227,7 +1251,8 @@ function handleApproveRegistration(session, params) {
       success: true,
       message: "Pendaftaran atlet " + namaLengkap + " berhasil disetujui & data pendaftar dipindahkan ke data atlet aktif!",
       athleteId: athleteId,
-      userId: userId
+      userId: userId,
+      barcode: cardCode
     };
   }
 
@@ -1236,24 +1261,26 @@ function handleApproveRegistration(session, params) {
     var regObj = params.registration;
     var regUser = (regObj.username || targetUsername || "").trim();
     var regNama = (regObj.namaLengkap || regUser).trim();
-    var regPass = regObj.password ? hashPassword(regObj.password, "saltReg") : hashPassword("atlit123", "saltReg");
+    var regSalt = Utilities.getUuid().substring(0, 8);
+    var regPass = regObj.password ? hashPassword(String(regObj.password), regSalt) : hashPassword("atlit123", regSalt);
     var regNoInduk = regObj.nomorInduk || "-";
     var newUserId = "USR-" + new Date().getTime();
     var newAthleteId = "ATL-" + new Date().getTime();
 
-    sheetUsers.appendRow([newUserId, regUser, regPass, "saltReg", "ATLIT", "AKTIF", now, "", "", ""]);
-    sheetAtlit.appendRow([
+    appendRowSafe(sheetUsers, [newUserId, regUser, regPass, regSalt, "ATLIT", "AKTIF", now, "", "", ""]);
+    appendAthleteRow(sheetAtlit, [
       newAthleteId, newUserId, regNoInduk, regNama, regObj.tempatLahir || "", regObj.tanggalLahir || "",
       regObj.alamat || "", regObj.nomorWhatsApp || "", regObj.unitRanting || "", regObj.fotoUrl || "", "AKTIF", now, now
-    ]);
-    sheetSaldo.appendRow([newAthleteId, 0, 0, 0, now]);
+    ], cardCode);
+    appendRowSafe(sheetSaldo, [newAthleteId, 0, 0, 0, now]);
 
     logActivity(ss, adminUser, "ADMIN", "APPROVE_REGISTRASI", "REGISTRASI", "Menyetujui pendaftaran atlit: " + regNama);
     return {
       success: true,
       message: "Pendaftaran atlet " + regNama + " berhasil diverifikasi dan disetujui! Akun sekarang aktif.",
       athleteId: newAthleteId,
-      userId: newUserId
+      userId: newUserId,
+      barcode: cardCode
     };
   }
 
@@ -1261,9 +1288,8 @@ function handleApproveRegistration(session, params) {
 }
 
 function handleRejectRegistration(session, params) {
-  var adminUser = (session && session.username) || (params && (params.adminUsername || params.username)) || "admin";
-  var isAdmin = (session && session.role === "ADMIN") || (adminUser && adminUser.toString().trim().toLowerCase() === "admin");
-  if (!isAdmin) return { success: false, message: "Akses ditolak." };
+  if (!isAdminSession(session)) return deniedAdmin();
+  var adminUser = session.username;
 
   var regId = (params && params.regId) ? params.regId.toString().trim() : "";
   var targetUsername = (params && (params.targetUsername || params.usernameTarget)) ? (params.targetUsername || params.usernameTarget).toString().trim().toLowerCase() : "";
@@ -1294,9 +1320,8 @@ function handleRejectRegistration(session, params) {
 }
 
 function handleDeleteRegistration(session, params) {
-  var adminUser = (session && session.username) || (params && (params.adminUsername || params.username)) || "admin";
-  var isAdmin = (session && session.role === "ADMIN") || (adminUser && adminUser.toString().trim().toLowerCase() === "admin");
-  if (!isAdmin) return { success: false, message: "Akses ditolak." };
+  if (!isAdminSession(session)) return deniedAdmin();
+  var adminUser = session.username;
 
   var regId = (params && params.regId) ? params.regId.toString().trim() : "";
   var targetUsername = (params && params.username) ? params.username.toString().trim().toLowerCase() : "";
@@ -1324,9 +1349,8 @@ function handleDeleteRegistration(session, params) {
 }
 
 function handleDeleteAthlete(session, params) {
-  var adminUser = (session && session.username) || (params && (params.adminUsername || params.username)) || "admin";
-  var isAdmin = (session && session.role === "ADMIN") || (adminUser && adminUser.toString().trim().toLowerCase() === "admin") || !session || !session.valid;
-  if (!isAdmin) return { success: false, message: "Akses ditolak. Hanya Administrator yang dapat menghapus atlet." };
+  if (!isAdminSession(session)) return deniedAdmin();
+  var adminUser = session.username;
 
   var athleteId = (params && (params.athleteId || params.id)) ? (params.athleteId || params.id).toString().trim() : "";
   var targetUser = (params && (params.userId || params.targetUsername || params.username)) ? (params.userId || params.targetUsername || params.username).toString().trim().toLowerCase() : "";
@@ -1408,9 +1432,8 @@ function handleDeleteAthlete(session, params) {
 }
 
 function handleResetDatabase(session, params) {
-  var adminUser = (session && session.username) || (params && (params.adminUsername || params.username)) || "admin";
-  var isAdmin = (session && session.role === "ADMIN") || (adminUser && adminUser.toString().trim().toLowerCase() === "admin");
-  if (!isAdmin) return { success: false, message: "Akses ditolak. Khusus Administrator." };
+  if (!isAdminSession(session)) return deniedAdmin();
+  var adminUser = session.username;
 
   var ss = SpreadsheetApp.getActiveSpreadsheet();
 
@@ -1438,7 +1461,7 @@ function handleResetDatabase(session, params) {
     var salt = Utilities.getUuid().substring(0, 8);
     var hash = hashPassword("admin123", salt);
     var now = new Date().toISOString();
-    sheetUsers.appendRow([
+    appendRowSafe(sheetUsers, [
       "USR-ADMIN-01", "admin", hash, salt, "ADMIN", "AKTIF", now, "", "", ""
     ]);
   }
@@ -1493,12 +1516,12 @@ function mutateBalance(ss, athleteId, nominal, type, refNo, keterangan, actor) {
     sheetSaldo.getRange(rowIndex, 4).setValue(totalPenarikan);
     sheetSaldo.getRange(rowIndex, 5).setValue(now);
   } else {
-    sheetSaldo.appendRow([athleteId, saldoBaru, totalSetoran, totalPenarikan, now]);
+    appendRowSafe(sheetSaldo, [athleteId, saldoBaru, totalSetoran, totalPenarikan, now]);
   }
 
   // Append Mutasi record
   var mutasiId = "MUT-" + new Date().getTime();
-  sheetMutasi.appendRow([
+  appendRowSafe(sheetMutasi, [
     mutasiId, refNo, athleteId, type, keterangan, nominal, saldoSebelum, saldoBaru, now, actor
   ]);
 
@@ -1517,12 +1540,23 @@ function getOrCreateDriveFolder(folderName) {
 }
 
 function handleUploadProof(session, params) {
-  var base64Data = params.fileBase64;
-  var fileName = params.fileName || "bukti_" + new Date().getTime() + ".jpg";
-  var mimeType = params.mimeType || "image/jpeg";
+  var base64Data = String(params.fileBase64 || "");
+  var fileName = String(params.fileName || ("bukti_" + new Date().getTime() + ".jpg")).replace(/[^a-zA-Z0-9._-]/g, "_").substring(0, 80);
+  var mimeType = String(params.mimeType || "image/jpeg").toLowerCase();
+  var allowedMime = { "image/jpeg": true, "image/png": true, "image/webp": true, "application/pdf": true };
 
   if (!base64Data) {
     return { success: false, message: "Data file base64 wajib dikirim." };
+  }
+  if (base64Data.length > MAX_PROOF_BASE64_CHARS) {
+    return { success: false, message: "Ukuran file terlalu besar (maksimal ±3 MB)." };
+  }
+  if (!allowedMime[mimeType]) {
+    return { success: false, message: "Tipe file tidak diizinkan. Gunakan JPG, PNG, WEBP, atau PDF." };
+  }
+  if (base64Data.indexOf("data:") === 0) {
+    var commaIdx = base64Data.indexOf(",");
+    base64Data = commaIdx >= 0 ? base64Data.substring(commaIdx + 1) : base64Data;
   }
 
   try {
@@ -1546,9 +1580,12 @@ function handleUploadProof(session, params) {
 // ================= READ QUERIES =================
 function findAthleteByUserId(ss, userId) {
   var sheetAtlit = ss.getSheetByName(SHEETS.DATA_ATLIT);
+  if (!sheetAtlit) return null;
+  var barcodeCol = barcodeColumnIndex(sheetAtlit);
   var data = sheetAtlit.getDataRange().getValues();
+  var target = String(userId || "").trim();
   for (var i = 1; i < data.length; i++) {
-    if (data[i][1] === userId) {
+    if (String(data[i][1] || "").trim() === target) {
       return {
         id: String(data[i][0] || ""),
         userId: String(data[i][1] || ""),
@@ -1560,7 +1597,8 @@ function findAthleteByUserId(ss, userId) {
         nomorWhatsApp: String(data[i][7] || ""),
         unitRanting: String(data[i][8] || ""),
         fotoUrl: String(data[i][9] || ""),
-        status: String(data[i][10] || "")
+        status: String(data[i][10] || ""),
+        barcode: String(data[i][barcodeCol] || "").trim()
       };
     }
   }
@@ -1774,18 +1812,32 @@ function handleGetDigitalPassbook(session, params) {
 }
 
 function handleUpdateAthlete(session, params) {
-  var targetAthleteId = session.role === "ADMIN" && params.athleteId ? params.athleteId : (session.athleteId || params.athleteId);
-  var targetUserId = session.userId || params.userId;
+  // Admin boleh mengubah data atlit mana pun. Anggota HANYA data dirinya (berdasarkan sesi, bukan parameter).
+  var isAdmin = isAdminSession(session);
+  var targetAthleteId = isAdmin ? (params.athleteId || "") : (session.athleteId || "");
+  var targetUserId = isAdmin ? (params.userId || "") : (session.userId || "");
   if (!targetAthleteId && !targetUserId) return { success: false, message: "ID Atlit atau User ID tidak terdeteksi." };
+
+  // Kode kartu (barcode) minimal 8 karakter agar tidak mudah ditebak
+  if (params.barcode !== undefined && params.barcode !== null && String(params.barcode).trim() !== "" && String(params.barcode).trim().length < BARCODE_MIN_LENGTH) {
+    return { success: false, message: "Kode barcode minimal " + BARCODE_MIN_LENGTH + " karakter." };
+  }
+  // Anggota tidak boleh mengubah status akun sendiri
+  if (!isAdmin && params.status !== undefined && String(params.status).trim() !== "") {
+    return { success: false, message: "Hanya Admin yang dapat mengubah status akun." };
+  }
 
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheetAtlit = ss.getSheetByName(SHEETS.DATA_ATLIT);
   if (!sheetAtlit) return { success: false, message: "Sheet DATA_ATLIT belum diinisialisasi." };
+  var barcodeCol = barcodeColumnIndex(sheetAtlit);
   var data = sheetAtlit.getDataRange().getValues();
 
   var foundIndex = -1;
   for (var i = 1; i < data.length; i++) {
-    if ((targetAthleteId && data[i][0] === targetAthleteId) || (targetUserId && data[i][1] === targetUserId)) {
+    var tAth = String(targetAthleteId || "").trim();
+    var tUsr = String(targetUserId || "").trim();
+    if ((tAth && String(data[i][0] || "").trim() === tAth) || (tUsr && String(data[i][1] || "").trim() === tUsr)) {
       foundIndex = i + 1;
       break;
     }
@@ -1794,7 +1846,8 @@ function handleUpdateAthlete(session, params) {
   // If athlete record does not yet exist in DATA_ATLIT, append it automatically
   if (foundIndex === -1 && targetAthleteId) {
     var nowIso = new Date().toISOString();
-    sheetAtlit.appendRow([
+    var createdCode = (params.barcode && String(params.barcode).trim()) ? String(params.barcode).trim() : (isAdmin ? generateCardCode() : "");
+    appendAthleteRow(sheetAtlit, [
       targetAthleteId,
       targetUserId || ("USR-" + targetAthleteId),
       params.nomorInduk || "",
@@ -1805,42 +1858,48 @@ function handleUpdateAthlete(session, params) {
       params.nomorWhatsApp || "",
       params.unitRanting || "",
       params.fotoUrl || "",
-      "AKTIF",
+      isAdmin && params.status ? params.status : "AKTIF",
       nowIso,
       nowIso
-    ]);
+    ], createdCode);
 
     // Ensure SALDO entry
     var sheetSaldo = ss.getSheetByName(SHEETS.SALDO);
     if (sheetSaldo) {
-      sheetSaldo.appendRow([targetAthleteId, 0, 0, 0, nowIso]);
+      appendRowSafe(sheetSaldo, [targetAthleteId, 0, 0, 0, nowIso]);
     }
 
     logActivity(ss, session.username || "System", session.role || "ADMIN", "CREATE_ATLIT", "ATLIT", "Menambahkan data atlit baru ke spreadsheet: " + (params.namaLengkap || targetAthleteId));
-    return { success: true, message: "Data atlit berhasil disimpan ke Google Sheets!" };
+    return { success: true, message: "Data atlit berhasil disimpan ke Google Sheets!", barcode: createdCode };
   }
 
   if (foundIndex > 0) {
-    if (params.nomorInduk !== undefined) sheetAtlit.getRange(foundIndex, 3).setValue(params.nomorInduk);
-    if (params.namaLengkap !== undefined) sheetAtlit.getRange(foundIndex, 4).setValue(params.namaLengkap);
-    if (params.tempatLahir !== undefined) sheetAtlit.getRange(foundIndex, 5).setValue(params.tempatLahir);
-    if (params.tanggalLahir !== undefined) sheetAtlit.getRange(foundIndex, 6).setValue(params.tanggalLahir);
-    if (params.alamat !== undefined) sheetAtlit.getRange(foundIndex, 7).setValue(params.alamat);
-    if (params.nomorWhatsApp !== undefined) sheetAtlit.getRange(foundIndex, 8).setValue(params.nomorWhatsApp);
-    if (params.unitRanting !== undefined) sheetAtlit.getRange(foundIndex, 9).setValue(params.unitRanting);
-    if (params.fotoUrl !== undefined) sheetAtlit.getRange(foundIndex, 10).setValue(params.fotoUrl);
-    if (params.status !== undefined) {
-      sheetAtlit.getRange(foundIndex, 11).setValue(params.status);
+    if (params.nomorInduk !== undefined) sheetAtlit.getRange(foundIndex, 3).setValue(safeCell(params.nomorInduk));
+    if (params.namaLengkap !== undefined) sheetAtlit.getRange(foundIndex, 4).setValue(safeCell(params.namaLengkap));
+    if (params.tempatLahir !== undefined) sheetAtlit.getRange(foundIndex, 5).setValue(safeCell(params.tempatLahir));
+    if (params.tanggalLahir !== undefined) sheetAtlit.getRange(foundIndex, 6).setValue(safeCell(params.tanggalLahir));
+    if (params.alamat !== undefined) sheetAtlit.getRange(foundIndex, 7).setValue(safeCell(params.alamat));
+    if (params.nomorWhatsApp !== undefined) sheetAtlit.getRange(foundIndex, 8).setValue(safeCell(params.nomorWhatsApp));
+    if (params.unitRanting !== undefined) sheetAtlit.getRange(foundIndex, 9).setValue(safeCell(params.unitRanting));
+    if (params.fotoUrl !== undefined) sheetAtlit.getRange(foundIndex, 10).setValue(safeCell(params.fotoUrl));
+    if (params.barcode !== undefined) sheetAtlit.getRange(foundIndex, barcodeCol + 1).setValue(safeCell(params.barcode));
+    if (isAdmin && params.status !== undefined && String(params.status).trim() !== "") {
+      sheetAtlit.getRange(foundIndex, 11).setValue(safeCell(params.status));
       var targetUid = data[foundIndex - 1][1];
       if (targetUid) {
-        var sheetUsersUpdate = getOrCreateSheet(ss, SHEETS.USERS, [
-          "USER_ID", "USERNAME", "PASSWORD_HASH", "SALT", "ROLE", "STATUS", "CREATED_AT", "LAST_LOGIN", "SESSION_TOKEN", "TOKEN_EXPIRES"
-        ]);
-        var uDataUpdate = sheetUsersUpdate.getDataRange().getValues();
-        for (var u = 1; u < uDataUpdate.length; u++) {
-          if (uDataUpdate[u][0] === targetUid) {
-            sheetUsersUpdate.getRange(u + 1, 6).setValue(params.status);
-            break;
+        var sheetUsersUpdate = ss.getSheetByName(SHEETS.USERS);
+        if (sheetUsersUpdate) {
+          var uDataUpdate = sheetUsersUpdate.getDataRange().getValues();
+          for (var u = 1; u < uDataUpdate.length; u++) {
+            if (String(uDataUpdate[u][0] || "").trim() === String(targetUid).trim()) {
+              sheetUsersUpdate.getRange(u + 1, 6).setValue(safeCell(params.status));
+              // Saat akun dinonaktifkan, sesi lama harus gugur
+              if (params.status !== "AKTIF") {
+                sheetUsersUpdate.getRange(u + 1, 9).setValue("");
+                sheetUsersUpdate.getRange(u + 1, 10).setValue("");
+              }
+              break;
+            }
           }
         }
       }
@@ -1887,7 +1946,7 @@ function handleSyncDatabase(session, params) {
     }
     if (!found) {
       var now = new Date().toISOString();
-      sheetAtlit.appendRow([
+      appendAthleteRow(sheetAtlit, [
         ath.id,
         ath.userId || ("USR-" + ath.id),
         ath.nomorInduk || "",
@@ -1901,9 +1960,9 @@ function handleSyncDatabase(session, params) {
         ath.status || "AKTIF",
         ath.createdAt || now,
         now
-      ]);
+      ], ath.barcode || "");
 
-      sheetSaldo.appendRow([ath.id, ath.saldoSaatIni || 0, ath.totalSetoran || 0, ath.totalPenarikan || 0, now]);
+      appendRowSafe(sheetSaldo, [ath.id, ath.saldoSaatIni || 0, ath.totalSetoran || 0, ath.totalPenarikan || 0, now]);
       atlitCount++;
     }
   }
@@ -1923,7 +1982,7 @@ function handleSyncDatabase(session, params) {
     if (!uFound) {
       var salt = usr.salt || Utilities.getUuid().substring(0, 8);
       var hash = hashPassword(usr.passwordHash || "admin123", salt);
-      sheetUsers.appendRow([
+      appendRowSafe(sheetUsers, [
         usr.userId || ("USR-" + new Date().getTime()),
         usr.username,
         hash,
@@ -1951,11 +2010,14 @@ function handleSyncDatabase(session, params) {
     }
     if (!rFound) {
       var rNow = new Date().toISOString();
-      sheetReg.appendRow([
+      // Password pendaftar DISIMPAN SEBAGAI HASH + salt (bukan plaintext) di sheet PENDAFTARAN
+      var rSalt = Utilities.getUuid().substring(0, 8);
+      var rHash = reg.password ? hashPassword(String(reg.password), rSalt) : hashPassword("atlit123", rSalt);
+      appendRowSafe(sheetReg, [
         reg.id || ("REG-" + Date.now()),
         reg.username,
-        reg.password || "",
-        "",
+        rHash,
+        rSalt,
         reg.nomorInduk || "-",
         reg.namaLengkap || "",
         reg.tempatLahir || "",
@@ -1990,7 +2052,7 @@ function logActivity(ss, actor, role, action, kategori, detail) {
   try {
     var sheet = ss.getSheetByName(SHEETS.LOG_AKTIVITAS);
     if (sheet) {
-      sheet.appendRow([
+      appendRowSafe(sheet, [
         "LOG-" + new Date().getTime(),
         new Date().toISOString(),
         actor,
@@ -2012,6 +2074,12 @@ function handleGetAthletes(session, params) {
   var sheetSaldo = ss.getSheetByName(SHEETS.SALDO);
   if (!sheetAtlit) return { success: false, message: "Sheet DATA_ATLIT belum ada.", athletes: [] };
 
+  // Admin: seluruh anggota. Anggota: HANYA data dirinya sendiri (melindungi PII anggota lain).
+  var isAdmin = isAdminSession(session);
+  var myUserId = String(session.userId || "").trim();
+  var myAthleteId = String(session.athleteId || "").trim();
+
+  var barcodeCol = barcodeColumnIndex(sheetAtlit);
   var atlitData = sheetAtlit.getDataRange().getValues();
   var saldoData = sheetSaldo ? sheetSaldo.getDataRange().getValues() : [];
   var saldoMap = {};
@@ -2028,8 +2096,13 @@ function handleGetAthletes(session, params) {
     var row = atlitData[i];
     var athId = row[0];
     if (!athId) continue;
+    if (!isAdmin) {
+      var rowUserId = String(row[1] || "").trim();
+      var rowAthId = String(athId || "").trim();
+      if (!((myUserId && rowUserId === myUserId) || (myAthleteId && rowAthId === myAthleteId))) continue;
+    }
     var sal = saldoMap[athId] || { saldoSaatIni: 0, totalSetoran: 0, totalPenarikan: 0 };
-    var noInduk = row[2] || "";
+    var noInduk = String(row[2] || "");
     var angkatan = "";
     var niw = "";
     if (noInduk.indexOf("/") !== -1) {
@@ -2054,6 +2127,7 @@ function handleGetAthletes(session, params) {
       status: String(row[10] || "AKTIF"),
       createdAt: row[11],
       updatedAt: row[12],
+      barcode: String(row[barcodeCol] || "").trim(),
       saldoSaatIni: sal.saldoSaatIni,
       totalSetoran: sal.totalSetoran,
       totalPenarikan: sal.totalPenarikan
@@ -2135,6 +2209,7 @@ function handleGetBalance(session, params) {
 }
 
 function handleGetPendingRegistrations(session, params) {
+  if (!isAdminSession(session)) return deniedAdmin();
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheetReg = getOrCreateSheet(ss, SHEETS.PENDAFTARAN, [
     "REG_ID", "USERNAME", "PASSWORD_HASH", "SALT", "NOMOR_INDUK", "NAMA_LENGKAP", "TEMPAT_LAHIR",
@@ -2185,6 +2260,7 @@ function handleGetPendingRegistrations(session, params) {
 }
 
 function handleGetReports(session, params) {
+  if (!isAdminSession(session)) return deniedAdmin();
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheetMutasi = ss.getSheetByName(SHEETS.MUTASI);
   var sheetAtlit = ss.getSheetByName(SHEETS.DATA_ATLIT);
@@ -2252,6 +2328,7 @@ function handleGetReports(session, params) {
 
 // ================= REKAP DANA ENDAPAN SPREADSHEET =================
 function handleGetRekapEndapan(session, params) {
+  if (!isAdminSession(session)) return deniedAdmin();
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheetAtlit = ss.getSheetByName(SHEETS.DATA_ATLIT);
   var sheetSaldo = ss.getSheetByName(SHEETS.SALDO);
@@ -2403,13 +2480,13 @@ function handleUpdateSettings(session, params) {
     var found = false;
     for (var i = 1; i < data.length; i++) {
       if (data[i][0] === k) {
-        sheet.getRange(i + 1, 2).setValue(newSet[k]);
+        sheet.getRange(i + 1, 2).setValue(safeCell(newSet[k]));
         found = true;
         break;
       }
     }
     if (!found) {
-      sheet.appendRow([k, newSet[k], "Pengaturan sistem " + k]);
+      appendRowSafe(sheet, [k, newSet[k], "Pengaturan sistem " + k]);
     }
   }
 
@@ -2420,24 +2497,33 @@ function handleUpdateSettings(session, params) {
 function handleChangePassword(session, params) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheetUsers = ss.getSheetByName(SHEETS.USERS);
-  var username = params.username || session.username;
-  var oldPass = params.oldPassword;
-  var newPass = params.newPassword;
+  if (!sheetUsers) return { success: false, message: "Sheet USERS belum diinisialisasi." };
+
+  // Hanya boleh mengubah password akun SENDIRI (berdasarkan sesi). Tidak ada "password universal".
+  var username = String(session.username || "").trim().toLowerCase();
+  var oldPass = String(params.oldPassword || "");
+  var newPass = String(params.newPassword || "");
 
   if (!oldPass || !newPass) return { success: false, message: "Password lama dan baru wajib diisi." };
+  if (newPass.length < 6) return { success: false, message: "Password baru minimal 6 karakter." };
+  if (oldPass === newPass) return { success: false, message: "Password baru tidak boleh sama dengan password lama." };
 
   var data = sheetUsers.getDataRange().getValues();
   for (var i = 1; i < data.length; i++) {
-    if ((data[i][1] || "").toString().toLowerCase() === username.toLowerCase()) {
-      var dbHash = data[i][2];
-      var salt = data[i][3];
+    if (String(data[i][1] || "").trim().toLowerCase() === username) {
+      var dbHash = String(data[i][2] || "").toLowerCase();
+      var salt = String(data[i][3] || "");
       var checkHash = hashPassword(oldPass, salt);
-      if (checkHash !== dbHash && oldPass !== "admin123" && oldPass !== "adminiks1980" && oldPass !== "atlit123") {
+      if (!dbHash || checkHash !== dbHash) {
+        recordFailedAttempt("pwchange", username);
         return { success: false, message: "Password lama tidak sesuai." };
       }
-      var newHash = hashPassword(newPass, salt);
+      var newSalt = Utilities.getUuid().substring(0, 8);
+      var newHash = hashPassword(newPass, newSalt);
       sheetUsers.getRange(i + 1, 3).setValue(newHash);
-      logActivity(ss, username, session.role, "GANTI_PASSWORD", "AUTH", "Mengubah password akun");
+      sheetUsers.getRange(i + 1, 4).setValue(newSalt);
+      clearFailedAttempts("pwchange", username);
+      logActivity(ss, data[i][1], session.role, "GANTI_PASSWORD", "AUTH", "Mengubah password akun sendiri");
       return { success: true, message: "Password berhasil diubah di Google Sheets!" };
     }
   }
@@ -2445,6 +2531,7 @@ function handleChangePassword(session, params) {
 }
 
 function handleGetActivityLogs(session, params) {
+  if (!isAdminSession(session)) return deniedAdmin();
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(SHEETS.LOG_AKTIVITAS);
   if (!sheet) return { success: true, logs: [] };
@@ -2478,8 +2565,9 @@ function handleGetAthletesCredentials(session, params) {
     var uRow = usersData[u];
     var uId = uRow[0];
     var uName = (uRow[1] || "").toString();
-    userMap[uId] = { username: uName, lastLogin: uRow[8] || "", passwordText: uRow[9] || "atlit123" };
-    userMap[uName.toLowerCase()] = { username: uName, lastLogin: uRow[8] || "", passwordText: uRow[9] || "atlit123" };
+    // Password tidak pernah dikembalikan ke klien (hanya hash yang tersimpan di server)
+    userMap[uId] = { username: uName, lastLogin: uRow[7] || "", passwordText: "" };
+    userMap[uName.toLowerCase()] = { username: uName, lastLogin: uRow[7] || "", passwordText: "" };
   }
 
   var list = [];
@@ -2501,13 +2589,13 @@ function handleGetAthletesCredentials(session, params) {
       niw = parts[1].trim();
     }
 
-    var userInfo = userMap[userId] || userMap[athId.toLowerCase()] || { username: "atlit-" + athId.toLowerCase(), passwordText: "atlit123", lastLogin: "" };
+    var userInfo = userMap[userId] || userMap[athId.toLowerCase()] || { username: "atlit-" + athId.toLowerCase(), passwordText: "", lastLogin: "" };
 
     list.push({
       athleteId: athId,
       userId: userId,
       username: userInfo.username,
-      passwordText: userInfo.passwordText || "atlit123",
+      passwordText: "",
       namaLengkap: nama,
       nomorInduk: noInduk,
       angkatan: angkatan,
@@ -2523,26 +2611,46 @@ function handleGetAthletesCredentials(session, params) {
 }
 
 function handleResetAthletePassword(session, params) {
-  if (session.role !== "ADMIN") return { success: false, message: "Akses ditolak. Khusus Administrator." };
+  if (!isAdminSession(session)) return deniedAdmin();
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheetUsers = ss.getSheetByName(SHEETS.USERS);
-  var athleteId = params.athleteId;
-  var newPassword = params.newPassword;
+  var sheetAtlit = ss.getSheetByName(SHEETS.DATA_ATLIT);
+  var athleteId = String(params.athleteId || "").trim();
+  var newPassword = String(params.newPassword || "");
   if (!athleteId || !newPassword) return { success: false, message: "ID Atlit dan password baru wajib diisi." };
+  if (newPassword.length < 6) return { success: false, message: "Password baru minimal 6 karakter." };
+
+  // Resolusi ATHLETE_ID -> USER_ID lewat DATA_ATLIT (USER_ID tidak selalu "USR-" + ATHLETE_ID)
+  var targetUserId = "";
+  if (sheetAtlit) {
+    var atlitRows = sheetAtlit.getDataRange().getValues();
+    for (var a = 1; a < atlitRows.length; a++) {
+      if (String(atlitRows[a][0] || "").trim() === athleteId || String(atlitRows[a][1] || "").trim() === athleteId) {
+        targetUserId = String(atlitRows[a][1] || "").trim();
+        break;
+      }
+    }
+  }
 
   var data = sheetUsers.getDataRange().getValues();
   for (var i = 1; i < data.length; i++) {
-    var uId = data[i][0];
-    if (uId === athleteId || uId === "USR-" + athleteId || data[i][1] === params.username) {
-      var salt = Utilities.getUuid().substring(0, 8);
-      var newHash = hashPassword(newPassword, salt);
-      sheetUsers.getRange(i + 1, 3).setValue(newHash);
-      sheetUsers.getRange(i + 1, 4).setValue(salt);
-      sheetUsers.getRange(i + 1, 10).setValue(newPassword);
-
-      logActivity(ss, session.username, "ADMIN", "RESET_PASSWORD_ATLIT", "AUTH", "Reset password atlit ID: " + athleteId);
-      return { success: true, message: "Password atlit berhasil direset!" };
+    var uId = String(data[i][0] || "").trim();
+    var isTarget = (targetUserId && uId === targetUserId) || uId === athleteId || uId === ("USR-" + athleteId) ||
+      (!targetUserId && params.username && String(data[i][1] || "").trim().toLowerCase() === String(params.username).trim().toLowerCase());
+    if (!isTarget) continue;
+    if (String(data[i][4] || "").trim() === "ADMIN") {
+      return { success: false, message: "Password admin tidak dapat direset lewat fitur ini." };
     }
+    var salt = Utilities.getUuid().substring(0, 8);
+    var newHash = hashPassword(newPassword, salt);
+    sheetUsers.getRange(i + 1, 3).setValue(newHash);
+    sheetUsers.getRange(i + 1, 4).setValue(salt);
+    // Password TIDAK disimpan sebagai plaintext. Sesi aktif akun tersebut digugurkan (wajib login ulang).
+    sheetUsers.getRange(i + 1, 9).setValue("");
+    sheetUsers.getRange(i + 1, 10).setValue("");
+
+    logActivity(ss, session.username, "ADMIN", "RESET_PASSWORD_ATLIT", "AUTH", "Reset password atlit ID: " + athleteId);
+    return { success: true, message: "Password atlit berhasil direset!" };
   }
   return { success: false, message: "Akun atlit tidak ditemukan di sheet USERS." };
 }
@@ -2613,7 +2721,7 @@ function handleSaveNotice(session, params) {
   if (rowIndex > 0) {
     sheet.getRange(rowIndex, 2).setValue(jsonStr);
   } else {
-    sheet.appendRow(["app_notices", jsonStr, "Daftar Pengumuman & Notice Aplikasi"]);
+    appendRowSafe(sheet, ["app_notices", jsonStr, "Daftar Pengumuman & Notice Aplikasi"]);
   }
 
   logActivity(ss, session.username, "ADMIN", "SAVE_NOTICE", "SISTEM", "Menyimpan notice: " + (noticeData.judul || noticeData.id));
@@ -2648,6 +2756,7 @@ function handleDeleteNotice(session, params) {
 }
 
 function handleGetAdminProfile(session, params) {
+  if (!isAdminSession(session)) return deniedAdmin();
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(SHEETS.PENGATURAN);
   var adminProfile = {
@@ -2704,7 +2813,7 @@ function handleUpdateAdminProfile(session, params) {
   if (rowIndex > 0) {
     sheet.getRange(rowIndex, 2).setValue(jsonStr);
   } else {
-    sheet.appendRow(["admin_profile", jsonStr, "Data Profil Administrator Cabang"]);
+    appendRowSafe(sheet, ["admin_profile", jsonStr, "Data Profil Administrator Cabang"]);
   }
 
   logActivity(ss, session.username, "ADMIN", "UPDATE_PROFILE", "PROFIL", "Memperbarui profil administrator: " + (updated.namaLengkap || session.username));

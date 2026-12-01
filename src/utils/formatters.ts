@@ -82,6 +82,23 @@ export const generateUniqueCode = (prefix: string): string => {
   return `${prefix}-${datePart}-${randomPart}`;
 };
 
+/**
+ * Kode kartu (barcode/QR) acak untuk login anggota — dipakai sebagai kredensial "sesuatu yang dimiliki",
+ * jadi harus panjang & tidak mudah ditebak (20 hex char = 80 bit dari CSPRNG bila tersedia).
+ */
+export const generateCardCode = (): string => {
+  const bytes = new Uint8Array(10);
+  if (typeof globalThis !== 'undefined' && globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
+    globalThis.crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  }
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  return `IKS-${hex}`;
+};
+
+export const CARD_CODE_MIN_LENGTH = 8;
+
 export const safeStr = (val: unknown, fallback = ''): string => {
   if (val === undefined || val === null) return fallback;
   return String(val);
