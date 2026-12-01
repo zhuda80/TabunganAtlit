@@ -43,18 +43,18 @@ export const ActivityLogsPage: React.FC = () => {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold mb-2">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-bold tracking-wider uppercase mb-3">
           <History className="w-3.5 h-3.5 text-amber-600" />
           <span>AUDIT TRAIL SISTEM</span>
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Log Aktivitas & Keamanan</h1>
-        <p className="text-xs text-slate-500 mt-1">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Log Aktivitas & Keamanan</h1>
+        <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
           Catatan permanen setiap operasi login, pengajuan, persetujuan, dan mutasi saldo di backend.
         </p>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-2xl bg-white border border-slate-200 flex flex-col sm:flex-row items-center gap-3">
+      <div className="card p-4 flex flex-col sm:flex-row items-center gap-3">
         <div className="relative flex-1 w-full">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
           <input

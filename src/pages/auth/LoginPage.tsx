@@ -154,7 +154,7 @@ export const LoginPage: React.FC = () => {
 
       <div className="relative w-full max-w-6xl mx-auto lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-10 min-h-screen px-4 py-8 sm:px-8">
         {/* ===== Panel brand (hanya desktop) ===== */}
-        <aside className="hidden lg:flex relative rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-10 text-white shadow-2xl overflow-hidden min-h-[660px] flex-col justify-between">
+        <aside className="hidden lg:flex relative rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-10 text-white shadow-2xl overflow-hidden min-h-[660px] flex-col justify-between">
           <div className="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
           <div className="absolute bottom-16 -left-16 h-64 w-64 rounded-full bg-amber-400/20 blur-3xl" aria-hidden="true"></div>
 

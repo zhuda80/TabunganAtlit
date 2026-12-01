@@ -105,7 +105,7 @@ export const RegistrationApprovalsPage: React.FC = () => {
     <div className="space-y-6">
       {toast && (
         <div
-          className={`p-4 rounded-2xl flex items-center justify-between text-xs font-semibold shadow-lg ${
+          className={`p-3.5 rounded-xl flex items-center justify-between text-xs font-semibold shadow-card ${
             toast.type === 'success'
               ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-200'
               : 'bg-rose-500/10 text-rose-600 border border-rose-200'
@@ -122,9 +122,9 @@ export const RegistrationApprovalsPage: React.FC = () => {
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-200 text-blue-600 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11px] font-bold tracking-wider uppercase mb-3">
             <UserCheck className="w-3.5 h-3.5" />
             <span>VERIFIKASI KEANGGOTAAN</span>
             {registrations.filter((r) => r.status === 'MENUNGGU_PERSETUJUAN').length > 0 && (
@@ -133,8 +133,8 @@ export const RegistrationApprovalsPage: React.FC = () => {
               </span>
             )}
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Persetujuan Pendaftaran Atlit Baru</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Persetujuan Pendaftaran Atlit Baru</h1>
+          <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
             Calon atlet tidak dapat masuk ke sistem sebelum diverifikasi dan disetujui oleh pengurus cabang.
           </p>
         </div>
@@ -151,7 +151,7 @@ export const RegistrationApprovalsPage: React.FC = () => {
       {/* Registrations List */}
       <div className="space-y-4">
         {registrations.length === 0 ? (
-          <div className="p-12 text-center rounded-3xl bg-white border border-slate-200 text-slate-500">
+          <div className="p-12 text-center rounded-2xl bg-white border border-slate-200 text-slate-500">
             <CheckCircle className="w-10 h-10 text-slate-600 mx-auto mb-2" />
             <p className="font-semibold text-sm">Tidak ada permohonan pendaftaran atlit baru saat ini.</p>
           </div>

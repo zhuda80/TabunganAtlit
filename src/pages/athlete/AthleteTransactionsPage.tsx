@@ -52,18 +52,18 @@ export const AthleteTransactionsPage: React.FC = () => {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-200 text-amber-600 text-xs font-semibold mb-2">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-bold tracking-wider uppercase mb-3">
           <ReceiptText className="w-3.5 h-3.5" />
           <span>RIWAYAT PENGAJUAN</span>
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Riwayat Transaksi Saya</h1>
-        <p className="text-xs text-slate-500 mt-1">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Riwayat Transaksi Saya</h1>
+        <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
           Pantau status persetujuan setoran dan penarikan yang pernah Anda ajukan.
         </p>
       </div>
 
       {/* Filter Tabs */}
-      <div className="p-4 rounded-2xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div className="card p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           {(['ALL', 'SETORAN', 'PENARIKAN'] as const).map((t) => (
             <button
@@ -71,7 +71,7 @@ export const AthleteTransactionsPage: React.FC = () => {
               onClick={() => setTypeFilter(t)}
               className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
                 typeFilter === t
-                  ? 'bg-amber-500 text-slate-950 font-bold shadow'
+                  ? 'bg-white text-amber-800 font-bold shadow-sm ring-1 ring-amber-200'
                   : 'text-slate-500 hover:text-slate-900 bg-white'
               }`}
             >
@@ -97,7 +97,7 @@ export const AthleteTransactionsPage: React.FC = () => {
       {/* Transactions List */}
       <div className="space-y-3">
         {filtered.length === 0 ? (
-          <div className="p-12 text-center rounded-3xl bg-white border border-slate-200 text-slate-500">
+          <div className="p-12 text-center rounded-2xl bg-white border border-slate-200 text-slate-500">
             <ReceiptText className="w-10 h-10 text-slate-600 mx-auto mb-2" />
             <p className="font-semibold text-sm">Belum ada transaksi pada filter ini.</p>
           </div>
@@ -109,7 +109,7 @@ export const AthleteTransactionsPage: React.FC = () => {
             return (
               <div
                 key={trx.id}
-                className="rounded-2xl bg-white border border-slate-200 p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-slate-300 transition"
+                className="rounded-2xl bg-white border border-slate-200 p-5 shadow-lg flex flex-col gap-4 md:flex-row md:items-end md:justify-between hover:border-slate-300 transition"
               >
                 <div className="flex items-start gap-4">
                   <div

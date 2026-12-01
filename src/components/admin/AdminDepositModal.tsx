@@ -433,7 +433,7 @@ export const AdminDepositModal: React.FC<AdminDepositModalProps> = ({
           <button
             type="submit"
             disabled={submitting || uploading}
-            className="px-5 py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition flex items-center gap-2 cursor-pointer shadow-lg shadow-amber-500/20"
+            className="px-5 py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition flex items-center gap-2 cursor-pointer shadow-md shadow-amber-500/25"
           >
             <ArrowDownLeft className="w-4 h-4" />
             <span>{submitting ? 'Memproses Setoran...' : 'Simpan & Tambah Setoran'}</span>

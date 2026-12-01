@@ -282,7 +282,7 @@ export const CustomQrStudioPage: React.FC = () => {
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`p-4 rounded-2xl flex items-center justify-between text-xs font-semibold shadow-lg ${
+          className={`p-3.5 rounded-xl flex items-center justify-between text-xs font-semibold shadow-card ${
             toast.type === 'success'
               ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-200'
               : 'bg-rose-500/10 text-rose-600 border border-rose-200'
@@ -309,7 +309,7 @@ export const CustomQrStudioPage: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5" />
             <span>STUDIO CUSTOM QR &amp; BARCODE RESMI</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             Studio Desain QR &amp; Kartu Anggota
           </h1>
           <p className="text-xs text-slate-500 mt-1 max-w-2xl">
@@ -356,7 +356,7 @@ export const CustomQrStudioPage: React.FC = () => {
       {/* Main Studio Workspace: 2-Column Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* ================= LEFT COLUMN: CUSTOMIZATION CONTROLS (7 Cols) ================= */}
-        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 shadow-card space-y-5">
+        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-card space-y-5">
           {/* Controls Sub-Tab Switcher */}
           <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-white border border-slate-200 text-xs font-semibold">
             <button
@@ -364,7 +364,7 @@ export const CustomQrStudioPage: React.FC = () => {
               onClick={() => setControlTab('content')}
               className={`flex-1 py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 controlTab === 'content'
-                  ? 'bg-amber-500 text-slate-950 font-bold shadow'
+                  ? 'bg-white text-amber-800 font-bold shadow-sm ring-1 ring-amber-200'
                   : 'text-slate-500 hover:text-slate-900'
               }`}
             >
@@ -377,7 +377,7 @@ export const CustomQrStudioPage: React.FC = () => {
               onClick={() => setControlTab('qr')}
               className={`flex-1 py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 controlTab === 'qr'
-                  ? 'bg-amber-500 text-slate-950 font-bold shadow'
+                  ? 'bg-white text-amber-800 font-bold shadow-sm ring-1 ring-amber-200'
                   : 'text-slate-500 hover:text-slate-900'
               }`}
             >
@@ -390,7 +390,7 @@ export const CustomQrStudioPage: React.FC = () => {
               onClick={() => setControlTab('card')}
               className={`flex-1 py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 controlTab === 'card'
-                  ? 'bg-amber-500 text-slate-950 font-bold shadow'
+                  ? 'bg-white text-amber-800 font-bold shadow-sm ring-1 ring-amber-200'
                   : 'text-slate-500 hover:text-slate-900'
               }`}
             >
@@ -403,7 +403,7 @@ export const CustomQrStudioPage: React.FC = () => {
               onClick={() => setControlTab('batch')}
               className={`py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 controlTab === 'batch'
-                  ? 'bg-amber-500 text-slate-950 font-bold shadow'
+                  ? 'bg-white text-amber-800 font-bold shadow-sm ring-1 ring-amber-200'
                   : 'text-slate-500 hover:text-slate-900'
               }`}
               title="Ekspor Massal Anggota"
@@ -939,7 +939,7 @@ export const CustomQrStudioPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleBatchDownloadQr}
-                    className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition cursor-pointer"
+                    className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/25 flex items-center justify-center gap-2 transition cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     <span>Mulai Unduh Semua QR Code ({batchRanting === 'ALL' ? athletes.length : 'Ranting Terpilih'})</span>
@@ -952,7 +952,7 @@ export const CustomQrStudioPage: React.FC = () => {
 
         {/* ================= RIGHT COLUMN: INTERACTIVE LIVE PREVIEW (5 Cols) ================= */}
         <div className="lg:col-span-5 space-y-4 sticky top-20">
-          <div className="bg-white/95 border border-slate-200 rounded-3xl p-5 shadow-2xl space-y-4">
+          <div className="bg-white/95 border border-slate-200 rounded-2xl p-5 shadow-2xl space-y-4">
             {/* Preview View Mode Tabs */}
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 font-mono">
@@ -1197,7 +1197,7 @@ export const CustomQrStudioPage: React.FC = () => {
                 type="button"
                 onClick={handleDownloadCard}
                 disabled={isExporting}
-                className="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50"
+                className="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/25 flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50"
               >
                 <Download className="w-4 h-4" />
                 <span>{isExporting ? 'Merender Kartu...' : 'Unduh Kartu HD (PNG Siap Cetak)'}</span>

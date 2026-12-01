@@ -303,7 +303,7 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
               <button
                 type="button"
                 onClick={handleApply}
-                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/20 flex items-center gap-2 transition cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/25 flex items-center gap-2 transition cursor-pointer"
               >
                 <span>Gunakan Kode Ini</span>
                 <ArrowRight className="w-4 h-4" />
@@ -323,7 +323,7 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
                 }}
                 className={`flex-1 py-2 px-3 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer ${
                   activeTab === 'camera'
-                    ? 'bg-amber-500 text-slate-950 font-bold shadow'
+                    ? 'bg-white text-amber-800 font-bold shadow-sm ring-1 ring-amber-200'
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
@@ -340,7 +340,7 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
                 }}
                 className={`flex-1 py-2 px-3 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer ${
                   activeTab === 'file'
-                    ? 'bg-amber-500 text-slate-950 font-bold shadow'
+                    ? 'bg-white text-amber-800 font-bold shadow-sm ring-1 ring-amber-200'
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
@@ -441,7 +441,7 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={isProcessingFile}
-                  className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/20 inline-flex items-center gap-2 transition cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/25 inline-flex items-center gap-2 transition cursor-pointer disabled:opacity-50"
                 >
                   <Upload className="w-4 h-4" />
                   <span>{isProcessingFile ? 'Menganalisis Foto...' : 'Pilih Foto Kartu'}</span>

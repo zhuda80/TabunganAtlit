@@ -464,7 +464,7 @@ export const SystemSettingsPage: React.FC = () => {
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`p-4 rounded-2xl flex items-center justify-between text-xs font-semibold shadow-lg ${
+          className={`p-3.5 rounded-xl flex items-center justify-between text-xs font-semibold shadow-card ${
             toast.type === 'success'
               ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-200'
               : 'bg-rose-500/10 text-rose-600 border border-rose-200'
@@ -482,26 +482,26 @@ export const SystemSettingsPage: React.FC = () => {
 
       {/* Header */}
       <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-200 text-amber-600 text-xs font-semibold mb-2">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-bold tracking-wider uppercase mb-3">
           <Settings className="w-3.5 h-3.5" />
           <span>KONFIGURASI & INTEGRASI SISTEM</span>
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
           Pengaturan Sistem & Backend Google Apps Script
         </h1>
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
           Kelola parameter operasional, rekening penerima kas, kode Google Apps Script (Code.gs), dan panduan deployment.
         </p>
       </div>
 
       {/* Tab Navigation */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+      <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/70">
         <button
           onClick={() => setActiveTab('SETTINGS')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+          className={`px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
             activeTab === 'SETTINGS'
-              ? 'bg-amber-500 text-slate-950 shadow'
-              : 'text-slate-500 hover:text-slate-900 bg-white'
+              ? 'bg-white text-amber-800 shadow-sm ring-1 ring-amber-200'
+              : 'text-slate-500 hover:text-slate-900'
           }`}
         >
           <Building className="w-4 h-4" />
@@ -513,10 +513,10 @@ export const SystemSettingsPage: React.FC = () => {
             setActiveTab('NOTICES');
             fetchNotices();
           }}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+          className={`px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
             activeTab === 'NOTICES'
-              ? 'bg-amber-500 text-slate-950 shadow'
-              : 'text-slate-500 hover:text-slate-900 bg-white'
+              ? 'bg-white text-amber-800 shadow-sm ring-1 ring-amber-200'
+              : 'text-slate-500 hover:text-slate-900'
           }`}
         >
           <Megaphone className="w-4 h-4" />
@@ -539,10 +539,10 @@ export const SystemSettingsPage: React.FC = () => {
             setActiveTab('ATHLETE_CREDENTIALS');
             fetchCredentials();
           }}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+          className={`px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
             activeTab === 'ATHLETE_CREDENTIALS'
-              ? 'bg-amber-500 text-slate-950 shadow'
-              : 'text-slate-500 hover:text-slate-900 bg-white'
+              ? 'bg-white text-amber-800 shadow-sm ring-1 ring-amber-200'
+              : 'text-slate-500 hover:text-slate-900'
           }`}
         >
           <KeyRound className="w-4 h-4" />
@@ -562,10 +562,10 @@ export const SystemSettingsPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('GAS_CODE')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+          className={`px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
             activeTab === 'GAS_CODE'
-              ? 'bg-amber-500 text-slate-950 shadow'
-              : 'text-slate-500 hover:text-slate-900 bg-white'
+              ? 'bg-white text-amber-800 shadow-sm ring-1 ring-amber-200'
+              : 'text-slate-500 hover:text-slate-900'
           }`}
         >
           <FileCode className="w-4 h-4" />
@@ -574,10 +574,10 @@ export const SystemSettingsPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('DEPLOYMENT_GUIDE')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+          className={`px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
             activeTab === 'DEPLOYMENT_GUIDE'
-              ? 'bg-amber-500 text-slate-950 shadow'
-              : 'text-slate-500 hover:text-slate-900 bg-white'
+              ? 'bg-white text-amber-800 shadow-sm ring-1 ring-amber-200'
+              : 'text-slate-500 hover:text-slate-900'
           }`}
         >
           <Rocket className="w-4 h-4" />
@@ -586,10 +586,10 @@ export const SystemSettingsPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('ANDROID_APP')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+          className={`px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
             activeTab === 'ANDROID_APP'
-              ? 'bg-amber-500 text-slate-950 shadow'
-              : 'text-slate-500 hover:text-slate-900 bg-white'
+              ? 'bg-white text-amber-800 shadow-sm ring-1 ring-amber-200'
+              : 'text-slate-500 hover:text-slate-900'
           }`}
         >
           <Smartphone className="w-4 h-4" />
@@ -604,7 +604,7 @@ export const SystemSettingsPage: React.FC = () => {
       {activeTab === 'SETTINGS' && settings && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <form onSubmit={handleSaveSettings} className="bg-white border border-slate-200 rounded-3xl p-6 shadow-card space-y-5">
+            <form onSubmit={handleSaveSettings} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-card space-y-5">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <Building className="w-4 h-4 text-amber-600" />
                 <span>Identitas & Rekening Kas Perguruan</span>
@@ -680,7 +680,7 @@ export const SystemSettingsPage: React.FC = () => {
                 <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200">
                   {/* Live Preview Badge */}
                   <div className="flex flex-col items-center justify-center shrink-0">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 p-0.5 shadow-lg shadow-amber-500/20">
+                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 p-0.5 shadow-md shadow-amber-500/25">
                       <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center overflow-hidden border border-amber-300">
                         {settings.logoUrl ? (
                           <img
@@ -1023,7 +1023,7 @@ export const SystemSettingsPage: React.FC = () => {
 
           {/* Change Password Admin & Reset Data */}
           <div className="space-y-6">
-            <form onSubmit={handleChangePassword} className="bg-white border border-slate-200 rounded-3xl p-6 shadow-card space-y-4">
+            <form onSubmit={handleChangePassword} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-card space-y-4">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <Key className="w-4 h-4 text-amber-600" />
                 <span>Ganti Password Admin</span>
@@ -1089,7 +1089,7 @@ export const SystemSettingsPage: React.FC = () => {
             </form>
 
             {/* Reset Database to Clean / Ready-for-Publish State */}
-            <div className="bg-gradient-to-br from-rose-50 via-white to-rose-50 border border-rose-200 rounded-3xl p-6 shadow-xl space-y-4">
+            <div className="bg-gradient-to-br from-rose-50 via-white to-rose-50 border border-rose-200 rounded-2xl p-6 shadow-xl space-y-4">
               <div className="flex items-center gap-2 text-rose-600">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <h3 className="text-sm font-bold uppercase tracking-wider">Kondisi Bersih (Reset Basis Data)</h3>
@@ -1124,7 +1124,7 @@ export const SystemSettingsPage: React.FC = () => {
 
       {/* TAB: NOTICE & PENGUMUMAN MANAGEMENT */}
       {activeTab === 'NOTICES' && (
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-card space-y-6">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-card space-y-6">
           {/* Header */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-5">
             <div>
@@ -1140,7 +1140,7 @@ export const SystemSettingsPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+            <div className="flex flex-wrap items-center gap-2 lg:self-auto">
               <button
                 type="button"
                 onClick={fetchNotices}
@@ -1155,7 +1155,7 @@ export const SystemSettingsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleOpenCreateNotice}
-                className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-lg shadow-amber-500/20 flex items-center gap-2 transition cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-md shadow-amber-500/25 flex items-center gap-2 transition cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Buat Notice Baru</span>
@@ -1427,7 +1427,7 @@ export const SystemSettingsPage: React.FC = () => {
 
       {/* TAB: ATHLETE CREDENTIALS & PASSWORDS */}
       {activeTab === 'ATHLETE_CREDENTIALS' && (
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-card space-y-6">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-card space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-5">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-200 text-amber-600 text-xs font-semibold mb-2">
@@ -1437,7 +1437,7 @@ export const SystemSettingsPage: React.FC = () => {
               <h3 className="text-xl font-bold text-slate-900">
                 Daftar Kredensial & Password Akun Atlit
               </h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
                 Admin dapat melihat password atlit yang lupa, menyalin data akun untuk dikirim via WhatsApp, atau mereset password akun atlit secara instan.
               </p>
             </div>
@@ -1657,8 +1657,8 @@ export const SystemSettingsPage: React.FC = () => {
 
       {/* TAB 2: GAS CODE VIEWER */}
       {activeTab === 'GAS_CODE' && (
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-card space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-card space-y-4">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between border-b border-slate-200 pb-4">
             <div>
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <FileCode className="w-5 h-5 text-amber-600" />
@@ -1710,17 +1710,17 @@ export const SystemSettingsPage: React.FC = () => {
 
       {/* TAB 3: COMPLETE DEPLOYMENT GUIDE (AI STUDIO -> GITHUB -> VERCEL) */}
       {activeTab === 'DEPLOYMENT_GUIDE' && (
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-card space-y-8">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-card space-y-8">
           {/* Header */}
           <div className="border-b border-slate-200 pb-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-200 text-amber-600 text-xs font-semibold mb-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-bold tracking-wider uppercase mb-3">
               <Rocket className="w-3.5 h-3.5" />
               <span>PANDUAN LENGKAP DISTRIBUSI & DEPLOYMENT</span>
             </div>
             <h3 className="text-xl md:text-2xl font-bold text-slate-900">
               Panduan Step-by-Step: Google AI Studio ➔ GitHub ➔ Vercel
             </h3>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
               Ikuti seluruh panduan terstruktur ini untuk mempublikasikan aplikasi Tabungan Atlit IKS PI Kera Sakti Cabang Kota Kediri secara live di internet dengan domain gratis SSL 24 jam nonstop.
             </p>
 
@@ -2150,10 +2150,10 @@ git push -u origin main`}
 
       {/* TAB 4: PWA ANDROID & MOBILE APP GUIDE */}
       {activeTab === 'ANDROID_APP' && (
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-card space-y-8">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-card space-y-8">
           {/* Header */}
           <div className="border-b border-slate-200 pb-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-200 text-emerald-600 text-xs font-semibold mb-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold tracking-wider uppercase mb-3">
               <Smartphone className="w-3.5 h-3.5" />
               <span>PWA ANDROID &amp; MOBILE APP SUDAH AKTIF</span>
             </div>
@@ -2323,7 +2323,7 @@ git push -u origin main`}
       {/* Modal Reset Password Atlit */}
       {resetModalItem && (
         <div className="fixed inset-0 z-50 bg-slate-50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200">
             <div className="border-b border-slate-200 pb-3">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-200 text-amber-600 text-xs font-semibold mb-2">
                 <KeyRound className="w-3.5 h-3.5" />
@@ -2423,7 +2423,7 @@ git push -u origin main`}
       {/* Modal Form Tambah / Edit Notice */}
       {isNoticeModalOpen && editingNotice && (
         <div className="fixed inset-0 z-50 bg-slate-50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 max-w-2xl w-full shadow-2xl space-y-6 my-8 animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 max-w-2xl w-full shadow-2xl space-y-6 my-8 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
               <div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-500/10 border border-amber-200 text-amber-600 text-xs font-semibold mb-1">
@@ -2670,7 +2670,7 @@ git push -u origin main`}
                 <button
                   type="submit"
                   disabled={savingNotice}
-                  className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 text-xs font-bold shadow-lg shadow-amber-500/20 flex items-center gap-2 transition cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 text-xs font-bold shadow-md shadow-amber-500/25 flex items-center gap-2 transition cursor-pointer"
                 >
                   {savingNotice ? (
                     <>
@@ -2693,7 +2693,7 @@ git push -u origin main`}
       {/* Modal Pratinjau Tampilan */}
       {previewNoticeModal && (
         <div className="fixed inset-0 z-50 bg-slate-50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 max-w-lg w-full shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-200 text-amber-600 text-xs font-semibold">
                 <Eye className="w-3.5 h-3.5" />
@@ -2752,7 +2752,7 @@ git push -u origin main`}
       {/* Modal Konfirmasi Kosongkan Basis Data */}
       {showCleanConfirmModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-50 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="w-full max-w-md bg-white border border-rose-500/50 rounded-3xl p-6 shadow-2xl space-y-5">
+          <div className="w-full max-w-md bg-white border border-rose-500/50 rounded-2xl p-6 shadow-2xl space-y-5">
             <div className="flex items-center gap-3 text-rose-600">
               <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20">
                 <AlertTriangle className="w-6 h-6 text-rose-600" />

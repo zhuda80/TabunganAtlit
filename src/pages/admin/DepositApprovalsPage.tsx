@@ -92,7 +92,7 @@ export const DepositApprovalsPage: React.FC = () => {
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`p-4 rounded-2xl flex items-center justify-between text-xs font-semibold shadow-lg ${
+          className={`p-3.5 rounded-xl flex items-center justify-between text-xs font-semibold shadow-card ${
             toast.type === 'success'
               ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-200'
               : 'bg-rose-500/10 text-rose-600 border border-rose-200'
@@ -109,34 +109,34 @@ export const DepositApprovalsPage: React.FC = () => {
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-200 text-emerald-600 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold tracking-wider uppercase mb-3">
             <ArrowDownLeft className="w-3.5 h-3.5" />
             <span>KAS MASUK ATLIT</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Persetujuan Setoran Tabungan</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Persetujuan Setoran Tabungan</h1>
+          <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
             Verifikasi transfer atau kas tunai atlet. Transaksi yang disetujui akan menambah saldo tepat satu kali.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 self-start">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setIsDepositModalOpen(true)}
-            className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/20 transition flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-600/25 transition flex items-center gap-2 cursor-pointer"
           >
             <PlusCircle className="w-4 h-4" />
             <span>+ Input Setoran Langsung</span>
           </button>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200">
+          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/70">
           <button
             onClick={() => setFilterStatus('MENUNGGU_PERSETUJUAN')}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
               filterStatus === 'MENUNGGU_PERSETUJUAN'
-                ? 'bg-amber-500 text-slate-950 font-bold shadow'
+                ? 'bg-white text-amber-800 font-bold shadow-sm ring-1 ring-amber-200'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -146,7 +146,7 @@ export const DepositApprovalsPage: React.FC = () => {
             onClick={() => setFilterStatus('DISETUJUI')}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
               filterStatus === 'DISETUJUI'
-                ? 'bg-emerald-500 text-slate-950 font-bold shadow'
+                ? 'bg-white text-emerald-700 font-bold shadow-sm ring-1 ring-emerald-200'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -156,7 +156,7 @@ export const DepositApprovalsPage: React.FC = () => {
             onClick={() => setFilterStatus('DITOLAK')}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
               filterStatus === 'DITOLAK'
-                ? 'bg-rose-500 text-slate-950 font-bold shadow'
+                ? 'bg-white text-rose-700 font-bold shadow-sm ring-1 ring-rose-200'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -166,7 +166,7 @@ export const DepositApprovalsPage: React.FC = () => {
             onClick={() => setFilterStatus('ALL')}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
               filterStatus === 'ALL'
-                ? 'bg-slate-200 text-slate-900 font-bold'
+                ? 'bg-white text-slate-900 font-bold shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -179,7 +179,7 @@ export const DepositApprovalsPage: React.FC = () => {
       {/* List / Cards */}
       <div className="space-y-4">
         {filtered.length === 0 ? (
-          <div className="p-12 text-center rounded-3xl bg-white border border-slate-200 text-slate-500">
+          <div className="p-12 text-center rounded-2xl bg-white border border-slate-200 text-slate-500">
             <CheckCircle className="w-10 h-10 text-slate-600 mx-auto mb-2" />
             <p className="font-semibold text-sm">Tidak ada transaksi setoran pada status ini.</p>
           </div>

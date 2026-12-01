@@ -261,14 +261,14 @@ export const FinancialReportsPage: React.FC = () => {
       {/* Top Header & Tab Navigation */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 print:hidden">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-200 text-emerald-600 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold tracking-wider uppercase mb-3">
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span>REKAPITULASI & LAPORAN RESMI CABANG</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             Laporan Keuangan & Rekap Dana Tabungan
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
             Laporan arus kas mutasi tabungan dan rekapitulasi dana endapan wajib atlet IKS PI Cabang Kota Kediri.
           </p>
         </div>
@@ -350,7 +350,7 @@ export const FinancialReportsPage: React.FC = () => {
                   onClick={() => handlePeriodChange(p)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                     period === p
-                      ? 'bg-amber-500 text-slate-950 font-bold shadow'
+                      ? 'bg-white text-amber-800 font-bold shadow-sm ring-1 ring-amber-200'
                       : 'text-slate-500 hover:text-slate-900 bg-white'
                   }`}
                 >

@@ -25,16 +25,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar: _onToggleSideba
 
       <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Left: Brand */}
-        <div className="flex items-center gap-4">
-          <Link to="/" className="flex items-center gap-2">
-            <IksPiLogo size="sm" showSubtitle={false} />
-            <div className="hidden sm:block">
-              <span className="text-xs uppercase tracking-widest text-amber-600 font-semibold block">
-                KOTA KEDIRI
-              </span>
-            </div>
-          </Link>
-        </div>
+        <Link to="/" className="flex items-center gap-3">
+          <IksPiLogo size="sm" showSubtitle={false} />
+          <span className="hidden md:inline-flex items-center gap-2 pl-3 border-l border-slate-200 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+            Cabang Kota Kediri
+          </span>
+        </Link>
 
         {/* Right: User pill & actions */}
         <div className="flex items-center gap-2 sm:gap-3">

@@ -84,7 +84,7 @@ export const WithdrawalApprovalsPage: React.FC = () => {
     <div className="space-y-6">
       {toast && (
         <div
-          className={`p-4 rounded-2xl flex items-center justify-between text-xs font-semibold shadow-lg ${
+          className={`p-3.5 rounded-xl flex items-center justify-between text-xs font-semibold shadow-card ${
             toast.type === 'success'
               ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-200'
               : 'bg-rose-500/10 text-rose-600 border border-rose-200'
@@ -101,25 +101,25 @@ export const WithdrawalApprovalsPage: React.FC = () => {
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-200 text-rose-600 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold tracking-wider uppercase mb-3">
             <ArrowUpRight className="w-3.5 h-3.5" />
             <span>KAS KELUAR ATLIT</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Persetujuan Penarikan Tabungan</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Persetujuan Penarikan Tabungan</h1>
+          <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
             Validasi saldo atlet dan transfer dana penarikan. Saldo tidak boleh negatif dan berkurang tepat satu kali.
           </p>
         </div>
 
         {/* Filters */}
-        <div className="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 self-start">
+        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/70">
           <button
             onClick={() => setFilterStatus('MENUNGGU_PERSETUJUAN')}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
               filterStatus === 'MENUNGGU_PERSETUJUAN'
-                ? 'bg-amber-500 text-slate-950 font-bold shadow'
+                ? 'bg-white text-amber-800 font-bold shadow-sm ring-1 ring-amber-200'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -129,7 +129,7 @@ export const WithdrawalApprovalsPage: React.FC = () => {
             onClick={() => setFilterStatus('DISETUJUI')}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
               filterStatus === 'DISETUJUI'
-                ? 'bg-emerald-500 text-slate-950 font-bold shadow'
+                ? 'bg-white text-emerald-700 font-bold shadow-sm ring-1 ring-emerald-200'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -139,7 +139,7 @@ export const WithdrawalApprovalsPage: React.FC = () => {
             onClick={() => setFilterStatus('DITOLAK')}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
               filterStatus === 'DITOLAK'
-                ? 'bg-rose-500 text-slate-950 font-bold shadow'
+                ? 'bg-white text-rose-700 font-bold shadow-sm ring-1 ring-rose-200'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -149,7 +149,7 @@ export const WithdrawalApprovalsPage: React.FC = () => {
             onClick={() => setFilterStatus('ALL')}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
               filterStatus === 'ALL'
-                ? 'bg-slate-200 text-slate-900 font-bold'
+                ? 'bg-white text-slate-900 font-bold shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -161,7 +161,7 @@ export const WithdrawalApprovalsPage: React.FC = () => {
       {/* List */}
       <div className="space-y-4">
         {filtered.length === 0 ? (
-          <div className="p-12 text-center rounded-3xl bg-white border border-slate-200 text-slate-500">
+          <div className="p-12 text-center rounded-2xl bg-white border border-slate-200 text-slate-500">
             <CheckCircle className="w-10 h-10 text-slate-600 mx-auto mb-2" />
             <p className="font-semibold text-sm">Tidak ada transaksi penarikan pada status ini.</p>
           </div>
