@@ -261,14 +261,14 @@ export const FinancialReportsPage: React.FC = () => {
       {/* Top Header & Tab Navigation */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 print:hidden">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-200 text-emerald-600 text-xs font-semibold mb-2">
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span>REKAPITULASI & LAPORAN RESMI CABANG</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-white font-serif">
+          <h1 className="text-2xl font-extrabold text-slate-900">
             Laporan Keuangan & Rekap Dana Tabungan
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Laporan arus kas mutasi tabungan dan rekapitulasi dana endapan wajib atlet IKS PI Cabang Kota Kediri.
           </p>
         </div>
@@ -295,7 +295,7 @@ export const FinancialReportsPage: React.FC = () => {
 
           <button
             onClick={handlePrint}
-            className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 font-bold text-xs shadow-md transition flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-amber-600 border border-slate-300 font-bold text-xs shadow-md transition flex items-center gap-2 cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>Cetak / PDF</span>
@@ -304,13 +304,13 @@ export const FinancialReportsPage: React.FC = () => {
       </div>
 
       {/* Main Tab Switcher */}
-      <div className="flex border-b border-slate-800 print:hidden">
+      <div className="flex border-b border-slate-200 print:hidden">
         <button
           onClick={() => setActiveReportTab('ARUS_KAS')}
           className={`px-5 py-3 text-xs md:text-sm font-bold border-b-2 transition flex items-center gap-2 cursor-pointer ${
             activeReportTab === 'ARUS_KAS'
-              ? 'border-amber-400 text-amber-400 bg-slate-900/40'
-              : 'border-transparent text-slate-400 hover:text-white'
+              ? 'border-amber-400 text-amber-600 bg-slate-50'
+              : 'border-transparent text-slate-500 hover:text-slate-900'
           }`}
         >
           <Wallet className="w-4 h-4" />
@@ -321,14 +321,14 @@ export const FinancialReportsPage: React.FC = () => {
           onClick={() => setActiveReportTab('DANA_ENDAPAN')}
           className={`px-5 py-3 text-xs md:text-sm font-bold border-b-2 transition flex items-center gap-2 cursor-pointer ${
             activeReportTab === 'DANA_ENDAPAN'
-              ? 'border-amber-400 text-amber-400 bg-slate-900/40'
-              : 'border-transparent text-slate-400 hover:text-white'
+              ? 'border-amber-400 text-amber-600 bg-slate-50'
+              : 'border-transparent text-slate-500 hover:text-slate-900'
           }`}
         >
           <Lock className="w-4 h-4" />
           <span>Rekap Dana Endapan Atlet</span>
           {rekapEndapan && (
-            <span className="px-2 py-0.5 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-mono">
+            <span className="px-2 py-0.5 rounded-full text-[10px] bg-amber-500/20 text-amber-600 font-mono">
               {rekapEndapan.totalAtlitAktif} Atlet
             </span>
           )}
@@ -341,9 +341,9 @@ export const FinancialReportsPage: React.FC = () => {
       {activeReportTab === 'ARUS_KAS' && (
         <div className="space-y-6">
           {/* Filter Options */}
-          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 print:hidden">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-4 print:hidden">
             {/* Period Selector Tabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3">
+            <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
               {(['HARIAN', 'BULANAN', 'TAHUNAN', 'CUSTOM'] as const).map((p) => (
                 <button
                   key={p}
@@ -351,7 +351,7 @@ export const FinancialReportsPage: React.FC = () => {
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                     period === p
                       ? 'bg-amber-500 text-slate-950 font-bold shadow'
-                      : 'text-slate-400 hover:text-white bg-slate-950'
+                      : 'text-slate-500 hover:text-slate-900 bg-white'
                   }`}
                 >
                   {p === 'HARIAN' && 'Laporan Harian'}
@@ -365,31 +365,31 @@ export const FinancialReportsPage: React.FC = () => {
             {/* Dates & Filters */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold text-slate-400 mb-1">Dari Tanggal</label>
+                <label className="block text-[11px] font-semibold text-slate-500 mb-1">Dari Tanggal</label>
                 <input
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-400 mb-1">Sampai Tanggal</label>
+                <label className="block text-[11px] font-semibold text-slate-500 mb-1">Sampai Tanggal</label>
                 <input
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-400 mb-1">Filter Atlet</label>
+                <label className="block text-[11px] font-semibold text-slate-500 mb-1">Filter Atlet</label>
                 <select
                   value={athleteFilter}
                   onChange={(e) => setAthleteFilter(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900"
                 >
                   <option value="ALL">Semua Atlet</option>
                   {reportData?.athletesList?.map((a) => (
@@ -401,11 +401,11 @@ export const FinancialReportsPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-400 mb-1">Jenis Transaksi</label>
+                <label className="block text-[11px] font-semibold text-slate-500 mb-1">Jenis Transaksi</label>
                 <select
                   value={jenisFilter}
                   onChange={(e) => setJenisFilter(e.target.value as any)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900"
                 >
                   <option value="SEMUA">Semua (Masuk & Keluar)</option>
                   <option value="SETORAN">Hanya Setoran Masuk</option>
@@ -441,10 +441,10 @@ export const FinancialReportsPage: React.FC = () => {
           </div>
 
           {/* Report Table / Print Layout */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/90 overflow-hidden shadow-xl p-6 print:bg-white print:text-black print:border-black print:p-0">
+          <div className="rounded-2xl border border-slate-200 bg-white/90 overflow-hidden shadow-card p-6 print:bg-white print:text-black print:border-black print:p-0">
             {/* Printable Letterhead Header */}
             <div className="hidden print:block mb-6 border-b-2 border-black pb-4 text-center">
-              <h2 className="text-xl font-bold uppercase tracking-wider font-serif">
+              <h2 className="text-xl font-bold uppercase tracking-wider">
                 PERGURUAN IKS PI KERA SAKTI CABANG KOTA KEDIRI
               </h2>
               <p className="text-sm font-semibold">BADAN PENGELOLA TABUNGAN DAN KAS ATLIT</p>
@@ -455,19 +455,19 @@ export const FinancialReportsPage: React.FC = () => {
 
             <div className="flex items-center justify-between mb-4 print:hidden">
               <div>
-                <h3 className="text-base font-bold text-white">Rincian Buku Kas Mutasi</h3>
-                <p className="text-xs text-slate-400">
+                <h3 className="text-base font-bold text-slate-900">Rincian Buku Kas Mutasi</h3>
+                <p className="text-xs text-slate-500">
                   Periode {formatTanggal(startDate)} sampai {formatTanggal(endDate)}
                 </p>
               </div>
-              <span className="text-xs font-mono text-amber-400 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/30">
+              <span className="text-xs font-mono text-amber-600 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-200">
                 {reportData?.totalTransaksi || 0} Transaksi Terverifikasi
               </span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs print:text-black print:border-collapse">
-                <thead className="bg-slate-950 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800 print:bg-gray-100 print:text-black print:border-black">
+                <thead className="bg-white text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-200 print:bg-gray-100 print:text-black print:border-black">
                   <tr>
                     <th className="py-2.5 px-3">No</th>
                     <th className="py-2.5 px-3">No. Referensi</th>
@@ -480,7 +480,7 @@ export const FinancialReportsPage: React.FC = () => {
                     <th className="py-2.5 px-3">Petugas</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-slate-300 print:text-black print:divide-gray-300">
+                <tbody className="divide-y divide-slate-100/60 text-slate-700 print:text-black print:divide-gray-300">
                   {loadingMutations ? (
                     <tr>
                       <td colSpan={9} className="py-8 text-center text-slate-500">
@@ -497,30 +497,30 @@ export const FinancialReportsPage: React.FC = () => {
                     reportData?.mutations?.map((m, idx) => {
                       const isKredit = m.jenisMutasi === 'KREDIT';
                       return (
-                        <tr key={m.id} className="hover:bg-slate-800/40 print:hover:bg-transparent">
+                        <tr key={m.id} className="hover:bg-slate-50 print:hover:bg-transparent">
                           <td className="py-2.5 px-3 text-slate-500 font-mono">{idx + 1}</td>
-                          <td className="py-2.5 px-3 font-mono text-amber-400 print:text-black font-medium">
+                          <td className="py-2.5 px-3 font-mono text-amber-600 print:text-black font-medium">
                             {m.nomorReferensi}
                           </td>
-                          <td className="py-2.5 px-3 text-slate-400 print:text-black whitespace-nowrap">
+                          <td className="py-2.5 px-3 text-slate-500 print:text-black whitespace-nowrap">
                             {formatTanggalWaktu(m.waktu)}
                           </td>
-                          <td className="py-2.5 px-3 font-semibold text-white print:text-black">
+                          <td className="py-2.5 px-3 font-semibold text-slate-900 print:text-black">
                             {m.namaLengkap}
                           </td>
-                          <td className="py-2.5 px-3 text-slate-300 print:text-black max-w-xs truncate">
+                          <td className="py-2.5 px-3 text-slate-700 print:text-black max-w-xs truncate">
                             {m.keterangan}
                           </td>
-                          <td className="py-2.5 px-3 font-bold text-emerald-400 print:text-black">
+                          <td className="py-2.5 px-3 font-bold text-emerald-600 print:text-black">
                             {isKredit ? formatRupiah(m.nominal) : '-'}
                           </td>
-                          <td className="py-2.5 px-3 font-bold text-rose-400 print:text-black">
+                          <td className="py-2.5 px-3 font-bold text-rose-600 print:text-black">
                             {!isKredit ? formatRupiah(m.nominal) : '-'}
                           </td>
-                          <td className="py-2.5 px-3 font-mono font-bold text-white print:text-black">
+                          <td className="py-2.5 px-3 font-mono font-bold text-slate-900 print:text-black">
                             {formatRupiah(m.saldoSesudah)}
                           </td>
-                          <td className="py-2.5 px-3 text-slate-400 print:text-black font-mono text-[11px]">
+                          <td className="py-2.5 px-3 text-slate-500 print:text-black font-mono text-[11px]">
                             {m.petugas}
                           </td>
                         </tr>
@@ -529,18 +529,18 @@ export const FinancialReportsPage: React.FC = () => {
                   )}
                 </tbody>
                 {reportData && reportData.mutations.length > 0 && (
-                  <tfoot className="border-t-2 border-slate-700 bg-slate-950 font-bold text-xs text-white print:bg-gray-100 print:text-black print:border-black">
+                  <tfoot className="border-t-2 border-slate-300 bg-white font-bold text-xs text-slate-900 print:bg-gray-100 print:text-black print:border-black">
                     <tr>
                       <td colSpan={5} className="py-3 px-3 text-right uppercase">
                         Total Mutasi Kas:
                       </td>
-                      <td className="py-3 px-3 text-emerald-400 print:text-black">
+                      <td className="py-3 px-3 text-emerald-600 print:text-black">
                         {formatRupiah(reportData.totalKredit)}
                       </td>
-                      <td className="py-3 px-3 text-rose-400 print:text-black">
+                      <td className="py-3 px-3 text-rose-600 print:text-black">
                         {formatRupiah(reportData.totalDebit)}
                       </td>
-                      <td colSpan={2} className="py-3 px-3 text-amber-400 print:text-black font-mono">
+                      <td colSpan={2} className="py-3 px-3 text-amber-600 print:text-black font-mono">
                         Netto: {formatRupiah(reportData.saldoNetto)}
                       </td>
                     </tr>
@@ -615,34 +615,34 @@ export const FinancialReportsPage: React.FC = () => {
 
           {/* Ranting Aggregate Breakdown */}
           {rekapEndapan?.rekapPerRanting && rekapEndapan.rekapPerRanting.length > 0 && (
-            <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 shadow-xl print:hidden">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2 mb-3">
-                <Building2 className="w-4 h-4 text-amber-400" />
+            <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-card print:hidden">
+              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
+                <Building2 className="w-4 h-4 text-amber-600" />
                 <span>Ringkasan Dana Endapan per Unit / Ranting</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {rekapEndapan.rekapPerRanting.map((r) => (
                   <div
                     key={r.unitRanting}
-                    className="p-3.5 rounded-xl bg-slate-950 border border-slate-800/80 space-y-2 hover:border-slate-700 transition"
+                    className="p-3.5 rounded-xl bg-white border border-slate-200/80 space-y-2 hover:border-slate-300 transition"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-xs text-white">{r.unitRanting}</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 font-mono text-slate-300">
+                      <span className="font-bold text-xs text-slate-900">{r.unitRanting}</span>
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 font-mono text-slate-700">
                         {r.totalAtlit} Atlet
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-400 text-[11px]">Terkumpul / Target:</span>
-                      <span className="font-mono font-bold text-amber-400">
+                      <span className="text-slate-500 text-[11px]">Terkumpul / Target:</span>
+                      <span className="font-mono font-bold text-amber-600">
                         {formatRupiah(r.endapanTerkumpul)} / {formatRupiah(r.targetEndapan)}
                       </span>
                     </div>
 
                     {/* Progress Bar */}
                     <div className="space-y-1">
-                      <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                      <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-500 ${
                             r.persentase >= 80 ? 'bg-emerald-500' : r.persentase >= 50 ? 'bg-amber-400' : 'bg-rose-500'
@@ -652,7 +652,7 @@ export const FinancialReportsPage: React.FC = () => {
                       </div>
                       <div className="flex justify-between text-[10px] text-slate-500 font-mono">
                         <span>Capaian Endapan:</span>
-                        <span className="font-bold text-slate-300">{r.persentase}%</span>
+                        <span className="font-bold text-slate-700">{r.persentase}%</span>
                       </div>
                     </div>
                   </div>
@@ -662,7 +662,7 @@ export const FinancialReportsPage: React.FC = () => {
           )}
 
           {/* Filters & Search for Athlete List */}
-          <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 print:hidden">
+          <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-3 print:hidden">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {/* Search */}
               <div className="relative">
@@ -672,7 +672,7 @@ export const FinancialReportsPage: React.FC = () => {
                   value={endapanSearch}
                   onChange={(e) => setEndapanSearch(e.target.value)}
                   placeholder="Cari atlet, angkatan, atau NIW..."
-                  className="w-full pl-9 pr-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                  className="w-full pl-9 pr-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400"
                 />
               </div>
 
@@ -681,7 +681,7 @@ export const FinancialReportsPage: React.FC = () => {
                 <select
                   value={endapanRantingFilter}
                   onChange={(e) => setEndapanRantingFilter(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900"
                 >
                   <option value="ALL">Semua Ranting</option>
                   {rekapEndapan?.rekapPerRanting?.map((r) => (
@@ -697,7 +697,7 @@ export const FinancialReportsPage: React.FC = () => {
                 <select
                   value={endapanStatusFilter}
                   onChange={(e) => setEndapanStatusFilter(e.target.value as any)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900"
                 >
                   <option value="ALL">Semua Status Pemenuhan</option>
                   <option value="TERPENUHI">Terpenuhi (Lengkap 100%)</option>
@@ -709,10 +709,10 @@ export const FinancialReportsPage: React.FC = () => {
           </div>
 
           {/* Table Rekap Dana Endapan */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/90 overflow-hidden shadow-xl p-6 print:bg-white print:text-black print:border-black print:p-0">
+          <div className="rounded-2xl border border-slate-200 bg-white/90 overflow-hidden shadow-card p-6 print:bg-white print:text-black print:border-black print:p-0">
             {/* Letterhead Print Header */}
             <div className="hidden print:block mb-6 border-b-2 border-black pb-4 text-center">
-              <h2 className="text-xl font-bold uppercase tracking-wider font-serif">
+              <h2 className="text-xl font-bold uppercase tracking-wider">
                 PERGURUAN IKS PI KERA SAKTI CABANG KOTA KEDIRI
               </h2>
               <p className="text-sm font-semibold">REKAPITULASI DANA ENDAPAN WAJIB TABUNGAN ATLIT</p>
@@ -723,22 +723,22 @@ export const FinancialReportsPage: React.FC = () => {
 
             <div className="flex items-center justify-between mb-4 print:hidden">
               <div>
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <Lock className="w-4 h-4 text-amber-400" />
+                <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <Lock className="w-4 h-4 text-amber-600" />
                   <span>Daftar Rincian Dana Endapan per Atlet</span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-500">
                   Status pemenuhan saldo endapan wajib minimal {formatRupiah(rekapEndapan?.saldoEndapanWajibPerAtlit || 50000)}
                 </p>
               </div>
-              <span className="text-xs font-mono text-amber-400 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/30">
+              <span className="text-xs font-mono text-amber-600 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-200">
                 {filteredEndapanList.length} dari {rekapEndapan?.totalAtlitAktif || 0} Atlet
               </span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs print:text-black print:border-collapse">
-                <thead className="bg-slate-950 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800 print:bg-gray-100 print:text-black print:border-black">
+                <thead className="bg-white text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-200 print:bg-gray-100 print:text-black print:border-black">
                   <tr>
                     <th className="py-2.5 px-3">No</th>
                     <th className="py-2.5 px-3">Nama Atlet</th>
@@ -751,7 +751,7 @@ export const FinancialReportsPage: React.FC = () => {
                     <th className="py-2.5 px-3">Status Pemenuhan</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-slate-300 print:text-black print:divide-gray-300">
+                <tbody className="divide-y divide-slate-100/60 text-slate-700 print:text-black print:divide-gray-300">
                   {loadingEndapan ? (
                     <tr>
                       <td colSpan={9} className="py-8 text-center text-slate-500">
@@ -766,42 +766,42 @@ export const FinancialReportsPage: React.FC = () => {
                     </tr>
                   ) : (
                     filteredEndapanList.map((item, idx) => (
-                      <tr key={item.athleteId} className="hover:bg-slate-800/40 print:hover:bg-transparent">
+                      <tr key={item.athleteId} className="hover:bg-slate-50 print:hover:bg-transparent">
                         <td className="py-2.5 px-3 text-slate-500 font-mono">{idx + 1}</td>
-                        <td className="py-2.5 px-3 font-semibold text-white print:text-black">
+                        <td className="py-2.5 px-3 font-semibold text-slate-900 print:text-black">
                           {item.namaLengkap}
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-amber-400 print:text-black font-medium whitespace-nowrap">
+                        <td className="py-2.5 px-3 font-mono text-amber-600 print:text-black font-medium whitespace-nowrap">
                           {item.nomorInduk || (item.angkatan && item.niw ? `${item.angkatan}/${item.niw}` : '-')}
                         </td>
-                        <td className="py-2.5 px-3 text-slate-300 print:text-black">
+                        <td className="py-2.5 px-3 text-slate-700 print:text-black">
                           {item.unitRanting}
                         </td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-white print:text-black">
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-900 print:text-black">
                           {formatRupiah(item.saldoSaatIni)}
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-slate-400 print:text-black">
+                        <td className="py-2.5 px-3 font-mono text-slate-500 print:text-black">
                           {formatRupiah(item.saldoEndapanWajib)}
                         </td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-amber-400 print:text-black">
+                        <td className="py-2.5 px-3 font-mono font-bold text-amber-600 print:text-black">
                           {formatRupiah(item.saldoEndapanTerkunci)}
                         </td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-emerald-400 print:text-black">
+                        <td className="py-2.5 px-3 font-mono font-bold text-emerald-600 print:text-black">
                           {formatRupiah(item.saldoBebasDitarik)}
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           {item.statusPemenuhan === 'TERPENUHI' ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 print:border-black print:text-black">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 border border-emerald-200 text-emerald-600 print:border-black print:text-black">
                               <CheckCircle className="w-3 h-3" />
                               <span>TERPENUHI</span>
                             </span>
                           ) : item.statusPemenuhan === 'KURANG' ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 border border-amber-500/30 text-amber-400 print:border-black print:text-black">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 border border-amber-200 text-amber-600 print:border-black print:text-black">
                               <AlertTriangle className="w-3 h-3" />
                               <span>KURANG {formatRupiah(item.kekuranganEndapan)}</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 border border-rose-500/30 text-rose-400 print:border-black print:text-black">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 border border-rose-200 text-rose-600 print:border-black print:text-black">
                               <XCircle className="w-3 h-3" />
                               <span>BELUM ADA ENDAPAN</span>
                             </span>
@@ -812,24 +812,24 @@ export const FinancialReportsPage: React.FC = () => {
                   )}
                 </tbody>
                 {filteredEndapanList.length > 0 && rekapEndapan && (
-                  <tfoot className="border-t-2 border-slate-700 bg-slate-950 font-bold text-xs text-white print:bg-gray-100 print:text-black print:border-black">
+                  <tfoot className="border-t-2 border-slate-300 bg-white font-bold text-xs text-slate-900 print:bg-gray-100 print:text-black print:border-black">
                     <tr>
                       <td colSpan={4} className="py-3 px-3 text-right uppercase">
                         Total Kas Seluruh Atlet:
                       </td>
-                      <td className="py-3 px-3 text-white font-mono print:text-black">
+                      <td className="py-3 px-3 text-slate-900 font-mono print:text-black">
                         {formatRupiah(rekapEndapan.totalSaldoKasAtlit)}
                       </td>
-                      <td className="py-3 px-3 text-slate-400 font-mono print:text-black">
+                      <td className="py-3 px-3 text-slate-500 font-mono print:text-black">
                         {formatRupiah(rekapEndapan.totalTargetEndapan)}
                       </td>
-                      <td className="py-3 px-3 text-amber-400 font-mono print:text-black">
+                      <td className="py-3 px-3 text-amber-600 font-mono print:text-black">
                         {formatRupiah(rekapEndapan.totalEndapanTerkunci)}
                       </td>
-                      <td className="py-3 px-3 text-emerald-400 font-mono print:text-black">
+                      <td className="py-3 px-3 text-emerald-600 font-mono print:text-black">
                         {formatRupiah(rekapEndapan.totalSaldoBebasDitarik)}
                       </td>
-                      <td className="py-3 px-3 text-amber-300 font-mono print:text-black">
+                      <td className="py-3 px-3 text-amber-600 font-mono print:text-black">
                         {rekapEndapan.persentaseKepatuhan}% Kepatuhan
                       </td>
                     </tr>

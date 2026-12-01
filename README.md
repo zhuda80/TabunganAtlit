@@ -147,3 +147,26 @@ Aturan keamanan yang ditegakkan sekarang:
 | Lupa password admin | Jalankan fungsi `resetDefaultAdmin()` **langsung dari editor Apps Script** (bukan via URL) → password kembali `admin123`, segera ganti. |
 
 Catatan: **mode lokal** (tanpa `VITE_API_URL`) menyimpan data di browser satu perangkat — cocok untuk demo/single device, bukan untuk perangkat bersama. Dependensi `xlsx@0.18.5` (ekspor laporan) memiliki advisory; hanya dipakai untuk menulis file, bukan membaca file dari pengguna.
+
+---
+
+### 9. Desain Antarmuka — tema "Ceria & Jelas" (terang & fullcolor)
+
+Tampilan memakai dasar **terang** (latar `#F4F6FB`, kartu putih) dengan aksen warna yang konsisten maknanya:
+
+| Warna | Makna | Dipakai untuk |
+|---|---|---|
+| 🟡 Emas (`amber` → `orange`) | brand / aksi utama | tombol utama, menu aktif, sorotan |
+| 🟢 Emerald | uang masuk / disetujui | setoran, status *Disetujui/Aktif*, tombol sukses |
+| 🔴 Rose | uang keluar / ditolak | penarikan, status *Ditolak*, tombol bahaya |
+| 🟣 Indigo–Fuchsia | hero / info | banner dashboard, panel login, chip info |
+
+Token & kelas bersama didefinisikan di **`src/index.css`** (`@theme` + `@layer components`), misalnya:
+- Kartu: `.card`, `.card-hover`, `.page-header`
+- Tombol: `.btn-primary` (emas), `.btn-success`, `.btn-danger`, `.btn-info`, `.btn-outline`, `.btn-ghost`, `.btn-amber-soft`
+- Form: `.input`, `.label`
+- Lencana: `.badge-success`, `.badge-warning`, `.badge-danger`, `.badge-info`, `.badge-neutral`
+- Tabel: `.table-wrap`
+- Ikon statistik: `<StatCard variant="gold|emerald|rose|blue|violet|default" />` — ubin gradien dengan teks gelap (kontras tinggi).
+
+Aturan kontras: teks di atas latar putih memakai `slate-500`–`slate-900` dan aksen `*-600/700` (bukan `*-300/400`); teks putih hanya di atas gradien hero gelap.

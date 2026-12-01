@@ -260,41 +260,41 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
       <div className="space-y-4 py-1">
         {/* If scanned result is detected */}
         {scannedResult ? (
-          <div className="p-5 rounded-2xl bg-slate-950 border border-emerald-500/40 space-y-4 animate-in fade-in duration-200">
+          <div className="p-5 rounded-2xl bg-white border border-emerald-200 space-y-4 animate-in fade-in duration-200">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white">Kode Kartu Berhasil Terdeteksi!</h4>
-                <p className="text-xs text-slate-400">
+                <h4 className="text-sm font-bold text-slate-900">Kode Kartu Berhasil Terdeteksi!</h4>
+                <p className="text-xs text-slate-500">
                   Data QR / Barcode dari kartu fisik siap digunakan untuk login anggota.
                 </p>
               </div>
             </div>
 
             {/* Detected Code Box */}
-            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-              <span className="text-[11px] text-slate-400 font-semibold block">
+            <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+              <span className="text-[11px] text-slate-500 font-semibold block">
                 Hasil Pembacaan Kartu (Dapat diedit jika perlu):
               </span>
               <input
                 type="text"
                 value={editedResult}
                 onChange={(e) => setEditedResult(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-950 border border-amber-500/60 rounded-xl font-mono text-sm font-bold text-amber-400 focus:outline-none focus:border-amber-400"
+                className="w-full px-3.5 py-2.5 bg-white border border-amber-500/60 rounded-xl font-mono text-sm font-bold text-amber-600 focus:outline-none focus:border-amber-400"
               />
               <p className="text-[10px] text-slate-500">
-                Target kolom: <strong className="text-slate-300">{targetLabel}</strong>
+                Target kolom: <strong className="text-slate-700">{targetLabel}</strong>
               </p>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-800">
+            <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-200">
               <button
                 type="button"
                 onClick={handleResetScan}
-                className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Pindai Ulang</span>
@@ -314,7 +314,7 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
           /* Scanner View (Camera vs File) */
           <div className="space-y-4">
             {/* Tab Switcher: Kamera Langsung vs Unggah Foto Kartu */}
-            <div className="flex items-center p-1 rounded-xl bg-slate-950 border border-slate-800 text-xs font-semibold">
+            <div className="flex items-center p-1 rounded-xl bg-white border border-slate-200 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => {
@@ -324,7 +324,7 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
                 className={`flex-1 py-2 px-3 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer ${
                   activeTab === 'camera'
                     ? 'bg-amber-500 text-slate-950 font-bold shadow'
-                    : 'text-slate-400 hover:text-white'
+                    : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
                 <Camera className="w-4 h-4" />
@@ -341,7 +341,7 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
                 className={`flex-1 py-2 px-3 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer ${
                   activeTab === 'file'
                     ? 'bg-amber-500 text-slate-950 font-bold shadow'
-                    : 'text-slate-400 hover:text-white'
+                    : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
                 <Upload className="w-4 h-4" />
@@ -351,8 +351,8 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
 
             {/* Error banner if any */}
             {errorMessage && (
-              <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+              <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-200 text-rose-600 text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
                 <span>{errorMessage}</span>
               </div>
             )}
@@ -360,7 +360,7 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
             {activeTab === 'camera' ? (
               <div className="space-y-3">
                 {/* Camera Viewport */}
-                <div className="relative rounded-2xl overflow-hidden bg-black border-2 border-slate-800 aspect-square max-w-[340px] mx-auto shadow-2xl flex items-center justify-center">
+                <div className="relative rounded-2xl overflow-hidden bg-black border-2 border-slate-200 aspect-square max-w-[340px] mx-auto shadow-2xl flex items-center justify-center">
                   <div id={scannerContainerId} className="w-full h-full"></div>
 
                   {/* Target Guide Reticle */}
@@ -379,8 +379,8 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
                   )}
 
                   {!scannerStarted && !errorMessage && (
-                    <div className="flex flex-col items-center justify-center text-slate-400 gap-2 p-4 text-center">
-                      <RefreshCw className="w-8 h-8 animate-spin text-amber-400" />
+                    <div className="flex flex-col items-center justify-center text-slate-500 gap-2 p-4 text-center">
+                      <RefreshCw className="w-8 h-8 animate-spin text-amber-600" />
                       <p className="text-xs">Menyiapkan kamera pemindai...</p>
                     </div>
                   )}
@@ -392,10 +392,10 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
                     <button
                       type="button"
                       onClick={handleSwitchCamera}
-                      className="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
                       title="Ganti Kamera Belakang / Depan"
                     >
-                      <FlipHorizontal className="w-4 h-4 text-amber-400" />
+                      <FlipHorizontal className="w-4 h-4 text-amber-600" />
                       <span>Ganti Kamera</span>
                     </button>
                   )}
@@ -407,7 +407,7 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
                       className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
                         torchOn
                           ? 'bg-amber-500 text-slate-950 font-bold'
-                          : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+                          : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                       }`}
                     >
                       <Zap className="w-4 h-4" />
@@ -418,13 +418,13 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
               </div>
             ) : (
               /* FILE UPLOAD MODE */
-              <div className="p-6 rounded-2xl bg-slate-950 border-2 border-dashed border-slate-700 hover:border-amber-400 transition text-center space-y-3">
-                <div className="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 text-amber-400 flex items-center justify-center mx-auto">
+              <div className="p-6 rounded-2xl bg-white border-2 border-dashed border-slate-300 hover:border-amber-400 transition text-center space-y-3">
+                <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200 text-amber-600 flex items-center justify-center mx-auto">
                   <CreditCard className="w-8 h-8" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">Unggah Foto Kartu Anggota / Kartu Sekolah</h4>
-                  <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto leading-relaxed">
+                  <h4 className="text-sm font-bold text-slate-900">Unggah Foto Kartu Anggota / Kartu Sekolah</h4>
+                  <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto leading-relaxed">
                     Pilih foto kartu yang memuat QR Code atau Barcode dari galeri HP atau komputer.
                   </p>
                 </div>
@@ -453,8 +453,8 @@ export const ScanCardInputModal: React.FC<ScanCardInputModalProps> = ({
             )}
 
             {/* Instruction Tip */}
-            <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-[11px] text-slate-400 flex items-start gap-2">
-              <Sparkles className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-500 flex items-start gap-2">
+              <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <span>
                 <strong>Contoh Penggunaan:</strong> Pindai QR Code pada Kartu Pelajar, Kartu OSIS, KTP, Kartu Siswa, atau Kartu Perpustakaan atlet agar kode kartu tersebut langsung menjadi kunci login resmi di aplikasi.
               </span>

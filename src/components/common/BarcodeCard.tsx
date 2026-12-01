@@ -203,13 +203,13 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
         >
           <div className="flex items-center gap-3">
             <div
-              className="w-10 h-10 rounded-xl p-0.5 shadow-md shrink-0 flex items-center justify-center font-bold font-serif text-sm"
+              className="w-10 h-10 rounded-xl p-0.5 shadow-md shrink-0 flex items-center justify-center font-bold text-sm"
               style={{
                 background: `linear-gradient(135deg, ${currentTheme.accentColor}, #B45309)`,
                 color: '#020617',
               }}
             >
-              <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+              <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
                 <span style={{ color: currentTheme.accentColor }}>IKS</span>
               </div>
             </div>
@@ -220,7 +220,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
               >
                 {customOptions.headerTitle || 'IKS.PI KERA SAKTI • KOTA KEDIRI'}
               </p>
-              <h3 className="text-sm md:text-base font-bold font-serif text-white">
+              <h3 className="text-sm md:text-base font-bold text-slate-900">
                 {customOptions.cardSubheader || 'Kartu Barcode Login Digital'}
               </h3>
             </div>
@@ -245,16 +245,16 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                   </div>
                 )}
                 <div>
-                  <span className="text-[11px] text-slate-400 block">Nama Anggota:</span>
-                  <p className="text-lg md:text-xl font-extrabold text-white font-serif">
+                  <span className="text-[11px] text-slate-500 block">Nama Anggota:</span>
+                  <p className="text-lg md:text-xl font-extrabold text-slate-900">
                     {namaLengkap || 'Anggota IKS PI'}
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block">Nomor Induk / NIW</span>
+                <div className="p-2.5 rounded-xl bg-white/80 border border-slate-200">
+                  <span className="text-[10px] text-slate-500 block">Nomor Induk / NIW</span>
                   <span
                     className="font-mono font-bold text-sm block truncate"
                     style={{ color: currentTheme.accentColor }}
@@ -263,9 +263,9 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                   </span>
                 </div>
                 {customOptions.showRanting && (
-                  <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <span className="text-[10px] text-slate-400 block">Ranting / Unit</span>
-                    <span className="font-semibold text-slate-200 text-xs truncate block">
+                  <div className="p-2.5 rounded-xl bg-white/80 border border-slate-200">
+                    <span className="text-[10px] text-slate-500 block">Ranting / Unit</span>
+                    <span className="font-semibold text-slate-800 text-xs truncate block">
                       {unitRanting || 'Cabang Kediri'}
                     </span>
                   </div>
@@ -274,13 +274,13 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
 
               {/* 1D Barcode Line Art */}
               {customOptions.show1DBarcode && (
-                <div className="p-3 rounded-2xl bg-slate-950/80 border border-slate-800/80 space-y-1.5">
+                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-slate-400 flex items-center gap-1.5 font-sans">
-                      <BarcodeIcon className="w-3.5 h-3.5 text-amber-400" />
+                    <span className="text-slate-500 flex items-center gap-1.5 font-sans">
+                      <BarcodeIcon className="w-3.5 h-3.5 text-amber-600" />
                       <span>Linear Barcode 1D (Code 128):</span>
                     </span>
-                    <span className="font-mono text-amber-300 font-bold tracking-wider">
+                    <span className="font-mono text-amber-600 font-bold tracking-wider">
                       {effectiveCode}
                     </span>
                   </div>
@@ -315,7 +315,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                     </svg>
                   </div>
                   {customOptions.showBarcodeText && (
-                    <p className="text-[9px] text-center font-mono text-slate-400 tracking-widest">
+                    <p className="text-[9px] text-center font-mono text-slate-500 tracking-widest">
                       * {effectiveCode} *
                     </p>
                   )}
@@ -325,7 +325,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
 
             {/* Column 3: 2D QR Code */}
             <div className="flex flex-col items-center justify-center space-y-2.5">
-              <div className="p-3 rounded-2xl bg-white shadow-2xl border-2 border-amber-400/40 relative group">
+              <div className="p-3 rounded-2xl bg-white shadow-2xl border-2 border-amber-300 relative group">
                 {qrDataUrl ? (
                   <img
                     src={qrDataUrl}
@@ -333,7 +333,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                     className="w-40 h-40 md:w-44 md:h-44 object-contain rounded-lg"
                   />
                 ) : (
-                  <div className="w-40 h-40 flex items-center justify-center text-slate-400">
+                  <div className="w-40 h-40 flex items-center justify-center text-slate-500">
                     <QrCode className="w-12 h-12 animate-pulse" />
                   </div>
                 )}
@@ -355,15 +355,15 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
               </div>
             )}
             <div>
-              <p className="text-xl font-extrabold text-white font-serif">{namaLengkap || 'Anggota IKS PI'}</p>
-              <p className="text-sm font-mono font-bold text-amber-400">{nomorInduk || '-'}</p>
+              <p className="text-xl font-extrabold text-slate-900">{namaLengkap || 'Anggota IKS PI'}</p>
+              <p className="text-sm font-mono font-bold text-amber-600">{nomorInduk || '-'}</p>
               {customOptions.showRanting && (
-                <p className="text-xs text-slate-300 mt-0.5">{unitRanting || 'Cabang Kota Kediri'}</p>
+                <p className="text-xs text-slate-700 mt-0.5">{unitRanting || 'Cabang Kota Kediri'}</p>
               )}
             </div>
 
             {/* QR Code Container */}
-            <div className="p-4 rounded-2xl bg-white shadow-2xl border-2 border-amber-400/40">
+            <div className="p-4 rounded-2xl bg-white shadow-2xl border-2 border-amber-300">
               {qrDataUrl ? (
                 <img
                   src={qrDataUrl}
@@ -371,7 +371,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                   className="w-48 h-48 object-contain rounded-lg"
                 />
               ) : (
-                <div className="w-48 h-48 flex items-center justify-center text-slate-400">
+                <div className="w-48 h-48 flex items-center justify-center text-slate-500">
                   <QrCode className="w-12 h-12 animate-pulse" />
                 </div>
               )}
@@ -406,7 +406,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                   })()}
                 </svg>
                 {customOptions.showBarcodeText && (
-                  <p className="text-[10px] font-mono text-amber-400">{effectiveCode}</p>
+                  <p className="text-[10px] font-mono text-amber-600">{effectiveCode}</p>
                 )}
               </div>
             )}
@@ -415,11 +415,11 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
 
         {/* Card Footer notice */}
         <div
-          className="mt-5 pt-3 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[10px] text-slate-400 font-mono"
+          className="mt-5 pt-3 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[10px] text-slate-500 font-mono"
           style={{ borderColor: currentTheme.canvasInnerBorder }}
         >
           <span>{customOptions.footerText || 'PENGURUS CABANG IKS PI KERA SAKTI KOTA KEDIRI'}</span>
-          <span className="text-emerald-400 flex items-center gap-1">
+          <span className="text-emerald-600 flex items-center gap-1">
             <CheckCircle className="w-3 h-3" />
             <span>KARTU TERVALIDASI</span>
           </span>
@@ -427,7 +427,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
       </div>
 
       {/* Main Action Buttons Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-slate-900 border border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-white border border-slate-200">
         <div className="flex flex-wrap items-center gap-2">
           {/* Customizer Toggle Button */}
           <button
@@ -436,7 +436,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
               showCustomizer
                 ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-                : 'bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30'
+                : 'bg-slate-100 hover:bg-slate-200 text-amber-600 border border-amber-200'
             }`}
           >
             <Palette className="w-3.5 h-3.5" />
@@ -449,9 +449,9 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
             <button
               type="button"
               onClick={() => setIsEditing(!isEditing)}
-              className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
             >
-              <Edit3 className="w-3.5 h-3.5 text-amber-400" />
+              <Edit3 className="w-3.5 h-3.5 text-amber-600" />
               <span>{isEditing ? 'Tutup Ubah Kode' : 'Ubah Kode Manual'}</span>
             </button>
           )}
@@ -460,9 +460,9 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
           <button
             type="button"
             onClick={handleCopy}
-            className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? 'Tersalin!' : 'Salin Kode'}</span>
           </button>
         </div>
@@ -473,7 +473,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
             type="button"
             onClick={handleDownloadQrOnly}
             disabled={downloading}
-            className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-cyan-500/30 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-cyan-600 border border-cyan-500/30 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>QR Saja (PNG)</span>
@@ -492,7 +492,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
           <button
             type="button"
             onClick={handlePrint}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition cursor-pointer"
+            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 transition cursor-pointer"
             title="Cetak Kartu"
           >
             <Printer className="w-4 h-4" />
@@ -502,16 +502,16 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
 
       {/* Accordion 1: Inline Customizer Panel */}
       {showCustomizer && (
-        <div className="p-5 rounded-2xl bg-slate-900 border border-amber-500/30 space-y-4 animate-in fade-in duration-200">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-            <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider font-mono">
+        <div className="p-5 rounded-2xl bg-white border border-amber-200 space-y-4 animate-in fade-in duration-200">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div className="flex items-center gap-2 text-amber-600 font-bold text-xs uppercase tracking-wider font-mono">
               <Sliders className="w-4 h-4" />
               <span>Panel Kustomisasi Desain Kartu &amp; QR Barcode</span>
             </div>
             <button
               type="button"
               onClick={() => updateCustomOptions(DEFAULT_QR_CUSTOM_OPTIONS)}
-              className="text-[11px] text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
+              className="text-[11px] text-slate-500 hover:text-slate-900 flex items-center gap-1 cursor-pointer"
             >
               <RefreshCw className="w-3 h-3" /> Reset Default
             </button>
@@ -520,7 +520,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* 1. Tema Desain Kartu */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1.5">
+              <label className="block text-[11px] font-bold text-slate-700 mb-1.5">
                 Tema Kartu Anggota
               </label>
               <div className="grid grid-cols-1 gap-1.5">
@@ -534,8 +534,8 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                       onClick={() => updateCustomOptions({ theme: themeKey })}
                       className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition cursor-pointer border ${
                         isSel
-                          ? 'bg-amber-500/10 border-amber-500 text-amber-300 shadow-sm'
-                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
+                          ? 'bg-amber-500/10 border-amber-500 text-amber-600 shadow-sm'
+                          : 'bg-white border-slate-200 text-slate-500 hover:text-slate-900 hover:border-slate-300'
                       }`}
                     >
                       <div className="flex items-center gap-2">
@@ -545,7 +545,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                         ></span>
                         <span>{t.name}</span>
                       </div>
-                      {isSel && <Check className="w-3.5 h-3.5 text-amber-400" />}
+                      {isSel && <Check className="w-3.5 h-3.5 text-amber-600" />}
                     </button>
                   );
                 })}
@@ -555,7 +555,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
             {/* 2. Orientasi Kartu & Foto */}
             <div className="space-y-3">
               <div>
-                <label className="block text-[11px] font-bold text-slate-300 mb-1.5">
+                <label className="block text-[11px] font-bold text-slate-700 mb-1.5">
                   Orientasi Kartu
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -564,8 +564,8 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                     onClick={() => updateCustomOptions({ orientation: 'landscape' })}
                     className={`py-2 px-3 rounded-xl text-xs font-bold transition border cursor-pointer ${
                       customOptions.orientation === 'landscape'
-                        ? 'bg-amber-500/20 border-amber-500 text-amber-400'
-                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                        ? 'bg-amber-500/20 border-amber-500 text-amber-600'
+                        : 'bg-white border-slate-200 text-slate-500 hover:text-slate-900'
                     }`}
                   >
                     Lanskap (CR80)
@@ -575,8 +575,8 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                     onClick={() => updateCustomOptions({ orientation: 'portrait' })}
                     className={`py-2 px-3 rounded-xl text-xs font-bold transition border cursor-pointer ${
                       customOptions.orientation === 'portrait'
-                        ? 'bg-amber-500/20 border-amber-500 text-amber-400'
-                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                        ? 'bg-amber-500/20 border-amber-500 text-amber-600'
+                        : 'bg-white border-slate-200 text-slate-500 hover:text-slate-900'
                     }`}
                   >
                     Portret (Lanyard)
@@ -585,10 +585,10 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-300 mb-1.5">
+                <label className="block text-[11px] font-bold text-slate-700 mb-1.5">
                   Tampilkan di Kartu
                 </label>
-                <div className="space-y-1.5 text-xs text-slate-300">
+                <div className="space-y-1.5 text-xs text-slate-700">
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
@@ -623,7 +623,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
             {/* 3. Kustomisasi Warna QR */}
             <div className="space-y-3">
               <div>
-                <label className="block text-[11px] font-bold text-slate-300 mb-1.5">
+                <label className="block text-[11px] font-bold text-slate-700 mb-1.5">
                   Warna Titik QR (Foreground)
                 </label>
                 <div className="flex items-center gap-2">
@@ -631,14 +631,14 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                     type="color"
                     value={customOptions.qrFgColor}
                     onChange={(e) => updateCustomOptions({ qrFgColor: e.target.value })}
-                    className="w-9 h-9 rounded-lg bg-slate-950 border border-slate-700 cursor-pointer p-0.5"
+                    className="w-9 h-9 rounded-lg bg-white border border-slate-300 cursor-pointer p-0.5"
                   />
                   <div className="flex-1">
                     <input
                       type="text"
                       value={customOptions.qrFgColor}
                       onChange={(e) => updateCustomOptions({ qrFgColor: e.target.value })}
-                      className="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-xs font-mono text-white focus:outline-none focus:border-amber-400"
+                      className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-mono text-slate-900 focus:outline-none focus:border-amber-400"
                     />
                   </div>
                 </div>
@@ -656,7 +656,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                       type="button"
                       onClick={() => updateCustomOptions({ qrFgColor: p.hex })}
                       title={p.label}
-                      className="w-5 h-5 rounded-full border border-slate-600 hover:scale-110 transition cursor-pointer"
+                      className="w-5 h-5 rounded-full border border-slate-300 hover:scale-110 transition cursor-pointer"
                       style={{ backgroundColor: p.hex }}
                     />
                   ))}
@@ -664,7 +664,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-300 mb-1.5">
+                <label className="block text-[11px] font-bold text-slate-700 mb-1.5">
                   Warna Garis Barcode 1D
                 </label>
                 <div className="flex items-center gap-2">
@@ -672,13 +672,13 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                     type="color"
                     value={customOptions.barcodeLineColor || '#F59E0B'}
                     onChange={(e) => updateCustomOptions({ barcodeLineColor: e.target.value })}
-                    className="w-9 h-9 rounded-lg bg-slate-950 border border-slate-700 cursor-pointer p-0.5"
+                    className="w-9 h-9 rounded-lg bg-white border border-slate-300 cursor-pointer p-0.5"
                   />
                   <input
                     type="text"
                     value={customOptions.barcodeLineColor || '#F59E0B'}
                     onChange={(e) => updateCustomOptions({ barcodeLineColor: e.target.value })}
-                    className="flex-1 px-2.5 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-xs font-mono text-white focus:outline-none focus:border-amber-400"
+                    className="flex-1 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-mono text-slate-900 focus:outline-none focus:border-amber-400"
                   />
                 </div>
               </div>
@@ -687,7 +687,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
             {/* 4. Logo di Tengah QR */}
             <div className="space-y-3">
               <div>
-                <label className="block text-[11px] font-bold text-slate-300 mb-1.5">
+                <label className="block text-[11px] font-bold text-slate-700 mb-1.5">
                   Logo di Tengah QR Code
                 </label>
                 <select
@@ -695,20 +695,20 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                   onChange={(e) =>
                     updateCustomOptions({ qrCenterLogo: e.target.value as QrCenterLogoType })
                   }
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-amber-400"
                 >
                   <option value="ikspi">🛡️ Lambang Resmi IKS PI</option>
                   <option value="photo">👤 Foto Profil Anggota</option>
                   <option value="shield">⚔️ Perisai Silat</option>
                   <option value="none">Polos (Tanpa Logo Tengah)</option>
                 </select>
-                <p className="text-[10px] text-slate-400 mt-1">
+                <p className="text-[10px] text-slate-500 mt-1">
                   Otomatis menggunakan Error Correction Level Tinggi (H) agar QR tetap 100% terbaca scanner.
                 </p>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-300 mb-1.5">
+                <label className="block text-[11px] font-bold text-slate-700 mb-1.5">
                   Ukuran Logo Tengah ({customOptions.logoSizePercent}%)
                 </label>
                 <input
@@ -727,14 +727,14 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
 
       {/* Accordion 2: Edit Barcode String Drawer */}
       {editable && isEditing && (
-        <div className="p-5 rounded-2xl bg-slate-900 border border-amber-500/40 space-y-4 animate-in fade-in duration-200">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div className="p-5 rounded-2xl bg-white border border-amber-200 space-y-4 animate-in fade-in duration-200">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
             <div>
-              <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                <Edit3 className="w-4 h-4 text-amber-400" />
+              <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <Edit3 className="w-4 h-4 text-amber-600" />
                 <span>Pengaturan Kode Barcode / QR Login Manual</span>
               </h4>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-500 mt-0.5">
                 Ketik nomor kartu fisik, NIK, atau buat kode acak unik untuk memindai kartu saat login.
               </p>
             </div>
@@ -742,7 +742,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
 
           <div className="space-y-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Kode Barcode / QR Login Anggota
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
@@ -753,12 +753,12 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                     setInputCode(e.target.value.toUpperCase().replace(/\s+/g, '-'))
                   }
                   placeholder="Contoh: IKS-ATL-88219 atau nomor kartu ID fisik"
-                  className="flex-1 px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-amber-400"
+                  className="flex-1 px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:outline-none focus:border-amber-400"
                 />
                 <button
                   type="button"
                   onClick={() => setShowScanModal(true)}
-                  className="px-3.5 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                  className="px-3.5 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-600 border border-cyan-500/40 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
                   title="Pindai QR / Barcode dari kartu sekolah fisik atau unggah foto kartu"
                 >
                   <Camera className="w-3.5 h-3.5" />
@@ -767,7 +767,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                 <button
                   type="button"
                   onClick={handleGenerateRandom}
-                  className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                  className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-amber-600 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Acak</span>
@@ -775,11 +775,11 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="px-4 py-2 rounded-xl text-xs text-slate-400 hover:text-white transition cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs text-slate-500 hover:text-slate-900 transition cursor-pointer"
               >
                 Batal
               </button>
@@ -795,7 +795,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
             </div>
 
             {saveSuccess && (
-              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-200 text-emerald-600 text-xs font-semibold flex items-center gap-2">
                 <Check className="w-4 h-4" />
                 <span>Kode Barcode berhasil diperbarui dan tersimpan ke akun!</span>
               </div>

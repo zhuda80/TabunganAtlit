@@ -43,7 +43,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles, children 
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-amber-400 gap-3">
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center text-amber-600 gap-3">
         <div className="w-8 h-8 border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
         <p className="text-xs font-mono">Memuat Sistem Tabungan IKS PI...</p>
       </div>
@@ -72,7 +72,7 @@ const RootRedirect: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-amber-400 gap-3">
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center text-amber-600 gap-3">
         <div className="w-8 h-8 border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
         <p className="text-xs font-mono">Menghubungkan ke Tabungan IKS PI...</p>
       </div>

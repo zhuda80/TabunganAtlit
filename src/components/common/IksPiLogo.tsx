@@ -4,12 +4,15 @@ interface LogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
   showSubtitle?: boolean;
   customLogoUrl?: string;
+  /** Varianta teks: 'dark' untuk latar terang (default), 'light' untuk latar gradien gelap */
+  tone?: 'dark' | 'light';
 }
 
 export const IksPiLogo: React.FC<LogoProps> = ({
   size = 'md',
   showSubtitle = true,
   customLogoUrl,
+  tone = 'dark',
 }) => {
   const [logoSrc, setLogoSrc] = useState<string | null>(customLogoUrl || null);
   const [imageError, setImageError] = useState(false);
@@ -49,48 +52,55 @@ export const IksPiLogo: React.FC<LogoProps> = ({
   }, [customLogoUrl]);
 
   const sizeMap = {
-    sm: 'w-8 h-8 text-xs',
-    md: 'w-10 h-10 text-sm',
-    lg: 'w-14 h-14 text-base',
-    xl: 'w-20 h-20 text-lg',
+    sm: 'w-9 h-9 text-[11px]',
+    md: 'w-11 h-11 text-sm',
+    lg: 'w-16 h-16 text-lg',
+    xl: 'w-24 h-24 text-2xl',
   };
 
   const currentSizeClass = sizeMap[size];
+  const isLight = tone === 'light';
 
   return (
     <div className="flex items-center gap-3">
-      {/* Insignia / Crest */}
+      {/* Insignia / Crest — emas penuh, monogram gelap */}
       <div
-        className={`relative flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 shadow-lg shadow-amber-500/20 p-0.5 shrink-0 ${currentSizeClass.split(' ')[0]} ${currentSizeClass.split(' ')[1]}`}
+        className={`relative flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 shadow-md shadow-amber-500/30 p-0.5 shrink-0 ${currentSizeClass}`}
       >
-        <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center relative overflow-hidden border border-amber-400/40">
-          {logoSrc && !imageError ? (
+        {logoSrc && !imageError ? (
+          <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center overflow-hidden">
             <img
               src={logoSrc}
               alt="Logo Tabungan IKS PI"
               className="w-full h-full object-contain p-0.5 rounded-[9px]"
               onError={() => setImageError(true)}
             />
-          ) : (
-            <>
-              <div className="absolute inset-0 bg-radial from-amber-500/20 to-transparent"></div>
-              <span className="font-serif font-black text-amber-400 tracking-tighter drop-shadow-md select-none">
-                IKS
-              </span>
-            </>
-          )}
-        </div>
+          </div>
+        ) : (
+          <span className="font-serif font-black text-slate-950 tracking-tighter drop-shadow-sm select-none">
+            IKS
+          </span>
+        )}
       </div>
 
       {/* Typography */}
       <div>
         <div className="flex items-center gap-1.5">
-          <h1 className="font-extrabold tracking-tight text-white leading-tight font-serif text-sm md:text-base">
-            TABUNGAN ATLIT <span className="text-amber-400">IKS PI</span>
+          <h1
+            className={`font-extrabold tracking-tight leading-tight text-sm md:text-base ${
+              isLight ? 'text-white' : 'text-slate-900'
+            }`}
+          >
+            TABUNGAN ATLIT{' '}
+            <span className={isLight ? 'text-amber-300' : 'text-amber-600'}>IKS PI</span>
           </h1>
         </div>
         {showSubtitle && (
-          <p className="text-[10px] md:text-xs font-medium text-amber-400/90 tracking-wider uppercase font-mono">
+          <p
+            className={`text-[10px] md:text-xs font-medium tracking-wider uppercase font-mono ${
+              isLight ? 'text-white/80' : 'text-slate-500'
+            }`}
+          >
             KERA SAKTI • CABANG KOTA KEDIRI
           </p>
         )}

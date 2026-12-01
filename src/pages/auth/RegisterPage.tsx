@@ -141,12 +141,18 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 px-4 py-8 relative">
-      <div className="max-w-2xl mx-auto">
+    <div className="min-h-screen bg-canvas px-4 py-8 relative overflow-hidden">
+      {/* Blobs warna latar */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-amber-200/50 blur-3xl"></div>
+        <div className="absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-violet-200/50 blur-3xl"></div>
+        <div className="absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-rose-200/40 blur-3xl"></div>
+      </div>
+      <div className="max-w-2xl mx-auto relative">
         {/* Back Link */}
         <Link
           to="/login"
-          className="inline-flex items-center gap-1.5 text-xs text-amber-400 hover:text-amber-300 font-semibold mb-6 transition"
+          className="inline-flex items-center gap-1.5 text-xs text-amber-600 hover:text-amber-700 font-semibold mb-6 transition"
         >
           <ArrowLeft className="w-4 h-4" /> Kembali ke Halaman Login
         </Link>
@@ -156,26 +162,26 @@ export const RegisterPage: React.FC = () => {
           <div className="flex justify-center mb-3">
             <IksPiLogo size="md" showSubtitle={true} />
           </div>
-          <h2 className="text-2xl font-black text-white font-serif">
+          <h2 className="text-2xl font-black text-slate-900">
             Formulir Pendaftaran Atlit Baru
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Daftarkan diri Anda sebagai pemegang buku tabungan atlit IKS PI Kera Sakti Cabang Kota Kediri.
           </p>
         </div>
 
         {/* Success Card */}
         {successMsg ? (
-          <div className="bg-slate-900 border border-emerald-500/40 rounded-3xl p-8 text-center shadow-xl space-y-4">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mx-auto">
+          <div className="bg-white border border-emerald-200 rounded-3xl p-8 text-center shadow-card space-y-4">
+            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-300 to-teal-400 border border-emerald-200 flex items-center justify-center text-white mx-auto shadow-md">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="text-xl font-bold text-white">Pendaftaran Berhasil Dikirim!</h3>
-            <p className="text-sm text-slate-300 leading-relaxed max-w-md mx-auto">
+            <h3 className="text-xl font-bold text-slate-900">Pendaftaran Berhasil Dikirim!</h3>
+            <p className="text-sm text-slate-700 leading-relaxed max-w-md mx-auto">
               {successMsg}
             </p>
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-400 text-left space-y-1">
-              <p className="font-semibold text-amber-400">Ketentuan Aktivasi:</p>
+            <div className="p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-500 text-left space-y-1">
+              <p className="font-semibold text-amber-600">Ketentuan Aktivasi:</p>
               <p>• Data Anda telah masuk ke daftar tunggu persetujuan pengurus cabang.</p>
               <p>• Akun belum dapat digunakan untuk login sebelum disetujui oleh Admin / Bendahara.</p>
               <p>• Konfirmasi dapat menghubungi Sekretariat Cabang Kota Kediri via WhatsApp.</p>
@@ -191,24 +197,24 @@ export const RegisterPage: React.FC = () => {
           </div>
         ) : (
           /* Registration Form Box */
-          <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md">
+          <div className="card p-6 sm:p-8 animate-fade-up">
             {errorMsg && (
-              <div className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3 text-xs text-rose-400">
+              <div className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-3 text-xs text-rose-700">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="border-b border-slate-800 pb-2">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-amber-400">
+              <div className="border-b border-slate-200 pb-2">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-amber-600">
                   1. Informasi Atlet & Perguruan
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Nama Lengkap Atlit *
                   </label>
                   <input
@@ -218,12 +224,12 @@ export const RegisterPage: React.FC = () => {
                     value={formData.namaLengkap}
                     onChange={handleChange}
                     placeholder="Contoh: Arya Bimasena"
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300/80 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400 transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     NIK (Nomor Induk Kependudukan - 16 Digit) *
                   </label>
                   <input
@@ -234,24 +240,24 @@ export const RegisterPage: React.FC = () => {
                     value={formData.nik}
                     onChange={(e) => setFormData({ ...formData, nik: e.target.value.replace(/[^0-9]/g, '') })}
                     placeholder="16 digit angka KTP/KK/KIA"
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm text-white font-mono placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300/80 rounded-xl text-sm text-slate-900 font-mono placeholder-slate-400 focus:outline-none focus:border-amber-400 transition"
                   />
                 </div>
 
                 {/* Nomor Induk Atlet: Angkatan + NIW (Opsional) */}
-                <div className="sm:col-span-2 p-3.5 rounded-2xl bg-slate-950 border border-slate-700/80 hover:border-amber-500/40 transition space-y-2">
+                <div className="sm:col-span-2 p-3.5 rounded-2xl bg-white border border-slate-300/80 hover:border-amber-200 transition space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-1">
                     <div className="flex items-center gap-1.5">
-                      <label className="block text-xs font-bold text-amber-400">
+                      <label className="block text-xs font-bold text-amber-600">
                         Nomor Induk Atlet (Angkatan + NIW)
                       </label>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 font-medium">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-medium">
                         Opsional
                       </span>
                     </div>
-                    <span className="text-[11px] font-mono text-amber-300">
+                    <span className="text-[11px] font-mono text-amber-600">
                       {formData.angkatan || formData.niw ? (
-                        <>Format: <strong className="text-white">{formData.angkatan || '-'} / {formData.niw || '-'}</strong></>
+                        <>Format: <strong className="text-slate-900">{formData.angkatan || '-'} / {formData.niw || '-'}</strong></>
                       ) : (
                         <span className="text-slate-500">Boleh dikosongkan</span>
                       )}
@@ -260,26 +266,26 @@ export const RegisterPage: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">Angkatan (Opsional)</label>
+                      <label className="block text-[11px] text-slate-500 mb-1">Angkatan (Opsional)</label>
                       <input
                         type="text"
                         name="angkatan"
                         value={formData.angkatan}
                         onChange={handleChange}
                         placeholder="Contoh: 135"
-                        className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white font-mono font-bold focus:outline-none focus:border-amber-400"
+                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-400"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">NIW / Nomor Induk Warga (Opsional)</label>
+                      <label className="block text-[11px] text-slate-500 mb-1">NIW / Nomor Induk Warga (Opsional)</label>
                       <input
                         type="text"
                         name="niw"
                         value={formData.niw}
                         onChange={handleChange}
                         placeholder="Contoh: 0482"
-                        className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white font-mono font-bold focus:outline-none focus:border-amber-400"
+                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-400"
                       />
                     </div>
                   </div>
@@ -289,7 +295,7 @@ export const RegisterPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Tempat Lahir *
                   </label>
                   <input
@@ -299,12 +305,12 @@ export const RegisterPage: React.FC = () => {
                     value={formData.tempatLahir}
                     onChange={handleChange}
                     placeholder="Contoh: Kediri"
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300/80 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400 transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Tanggal Lahir *
                   </label>
                   <input
@@ -313,17 +319,17 @@ export const RegisterPage: React.FC = () => {
                     required
                     value={formData.tanggalLahir}
                     onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300/80 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400 transition"
                   />
                 </div>
 
                 {/* Unit / Ranting Latihan (Bisa diisi manual) */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-xs font-semibold text-slate-300">
+                    <label className="block text-xs font-semibold text-slate-700">
                       Unit / Ranting Latihan *
                     </label>
-                    <span className="text-[10px] text-amber-400 font-medium">Bisa Ketik Bebas / Manual</span>
+                    <span className="text-[10px] text-amber-600 font-medium">Bisa Ketik Bebas / Manual</span>
                   </div>
                   <input
                     type="text"
@@ -333,7 +339,7 @@ export const RegisterPage: React.FC = () => {
                     value={formData.unitRanting}
                     onChange={handleChange}
                     placeholder="Ketik manual ranting/komisariat..."
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300/80 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400 transition"
                   />
                   <datalist id="ranting-suggestions">
                     {rantingSuggestions.map((r) => (
@@ -343,7 +349,7 @@ export const RegisterPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Nomor WhatsApp Aktif *
                   </label>
                   <input
@@ -353,13 +359,13 @@ export const RegisterPage: React.FC = () => {
                     value={formData.nomorWhatsApp}
                     onChange={handleChange}
                     placeholder="08123456789"
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300/80 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400 transition"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Alamat Lengkap Domisili *
                 </label>
                 <textarea
@@ -369,13 +375,13 @@ export const RegisterPage: React.FC = () => {
                   value={formData.alamat}
                   onChange={handleChange}
                   placeholder="Jl. / Kelurahan / Kecamatan di wilayah Kediri"
-                  className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"
+                  className="w-full px-3.5 py-2.5 bg-white border border-slate-300/80 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400 transition"
                 />
               </div>
 
               {/* Photo Upload */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Foto Atlit (Opsional - Berseragam Sakral / Bebas Rapi)
                 </label>
                 <div className="flex items-center gap-4">
@@ -390,20 +396,20 @@ export const RegisterPage: React.FC = () => {
                     type="file"
                     accept="image/*"
                     onChange={handleFileUpload}
-                    className="text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-amber-400 hover:file:bg-slate-700 cursor-pointer"
+                    className="text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-amber-600 hover:file:bg-slate-200 cursor-pointer"
                   />
                 </div>
               </div>
 
-              <div className="border-b border-slate-800 pt-4 pb-2">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-amber-400">
+              <div className="border-b border-slate-200 pt-4 pb-2">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-amber-600">
                   2. Kredensial Akun Login
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Username *
                   </label>
                   <input
@@ -413,12 +419,12 @@ export const RegisterPage: React.FC = () => {
                     value={formData.username}
                     onChange={handleChange}
                     placeholder="hurufkecil.angka"
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300/80 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400 transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Password *
                   </label>
                   <input
@@ -428,12 +434,12 @@ export const RegisterPage: React.FC = () => {
                     value={formData.password}
                     onChange={handleChange}
                     placeholder="Min. 6 karakter"
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300/80 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400 transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Ulangi Password *
                   </label>
                   <input
@@ -443,7 +449,7 @@ export const RegisterPage: React.FC = () => {
                     value={formData.confirmPassword}
                     onChange={handleChange}
                     placeholder="Ulangi password"
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300/80 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400 transition"
                   />
                 </div>
               </div>
@@ -452,10 +458,10 @@ export const RegisterPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {loading ? (
-                    <span className="inline-block w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></span>
+                    <span className="inline-block w-4 h-4 border-2 border-slate-200 border-t-transparent rounded-full animate-spin"></span>
                   ) : (
                     <span>Kirim Pengajuan Pendaftaran</span>
                   )}

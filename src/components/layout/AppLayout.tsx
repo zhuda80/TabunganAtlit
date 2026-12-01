@@ -8,19 +8,28 @@ import { OfflineIndicator } from '../common/OfflineIndicator';
 
 export const AppLayout: React.FC = () => {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col antialiased">
-      <Navbar />
-      <NoticeBanner />
-      <OfflineIndicator />
-      <div className="flex-1 flex overflow-hidden">
-        <Sidebar />
-        <main className="flex-1 overflow-y-auto bg-slate-900/60 pb-20 lg:pb-8">
-          <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
-            <Outlet />
-          </div>
-        </main>
+    <div className="relative min-h-screen bg-canvas text-slate-900 flex flex-col antialiased">
+      {/* Dekorasi latar: blobs warna lembut agar halaman tidak polos */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-32 right-[10%] h-72 w-72 rounded-full bg-amber-200/40 blur-3xl"></div>
+        <div className="absolute top-[40%] -left-24 h-80 w-80 rounded-full bg-indigo-200/40 blur-3xl"></div>
+        <div className="absolute bottom-[-10%] right-[30%] h-72 w-72 rounded-full bg-rose-200/30 blur-3xl"></div>
       </div>
-      <BottomNav />
+
+      <div className="relative z-10 flex flex-col flex-1 min-h-screen">
+        <Navbar />
+        <NoticeBanner />
+        <OfflineIndicator />
+        <div className="flex-1 flex overflow-hidden">
+          <Sidebar />
+          <main className="flex-1 overflow-y-auto pb-24 lg:pb-8">
+            <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 animate-fade-up">
+              <Outlet />
+            </div>
+          </main>
+        </div>
+        <BottomNav />
+      </div>
     </div>
   );
 };

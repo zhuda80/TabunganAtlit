@@ -72,15 +72,15 @@ export const NoticeBanner: React.FC = () => {
   const getCategoryBadgeClass = (kategori: string) => {
     switch (kategori) {
       case 'PENTING':
-        return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+        return 'bg-rose-500/20 text-rose-600 border-rose-200';
       case 'KEJUARAAN':
-        return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+        return 'bg-amber-500/20 text-amber-600 border-amber-200';
       case 'PERINGATAN':
-        return 'bg-orange-500/20 text-orange-300 border-orange-500/40';
+        return 'bg-orange-500/20 text-orange-600 border-orange-500/40';
       case 'AGENDA':
-        return 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+        return 'bg-purple-500/20 text-purple-600 border-purple-500/40';
       default:
-        return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+        return 'bg-sky-500/20 text-sky-600 border-sky-500/40';
     }
   };
 
@@ -90,13 +90,13 @@ export const NoticeBanner: React.FC = () => {
       <div className="fixed top-16 right-4 z-30">
         <button
           onClick={() => setIsMinimized(false)}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/95 hover:bg-slate-800 text-amber-400 border border-amber-500/40 text-xs font-semibold shadow-lg backdrop-blur-md transition-all cursor-pointer group"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 hover:bg-slate-100 text-amber-600 border border-amber-200 text-xs font-semibold shadow-lg backdrop-blur-md transition-all cursor-pointer group"
           title="Tampilkan kembali teks pengumuman berjalan"
         >
           <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
           <Megaphone className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
           <span>Pengumuman ({notices.length})</span>
-          <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+          <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
         </button>
       </div>
     );
@@ -107,18 +107,18 @@ export const NoticeBanner: React.FC = () => {
 
   return (
     <>
-      <div className="relative z-20 bg-slate-950/95 border-b border-amber-500/30 backdrop-blur-md text-xs shadow-md pause-on-hover">
+      <div className="relative z-20 bg-white/95 border-b border-amber-200 backdrop-blur-md text-xs shadow-md pause-on-hover">
         <div className="max-w-7xl mx-auto flex items-center h-10 px-3 sm:px-4 gap-2">
           {/* Static Left Brand / Ticker Header */}
-          <div className="flex items-center gap-1.5 shrink-0 pr-3 border-r border-slate-800 bg-slate-950 z-10">
+          <div className="flex items-center gap-1.5 shrink-0 pr-3 border-r border-slate-200 bg-white z-10">
             <div className="relative flex items-center justify-center">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping absolute"></span>
               <span className="w-2 h-2 rounded-full bg-amber-400 relative"></span>
             </div>
-            <div className="p-1 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/30 hidden xs:flex">
+            <div className="p-1 rounded-md bg-amber-500/10 text-amber-600 border border-amber-200 hidden xs:flex">
               <Megaphone className="w-3.5 h-3.5" />
             </div>
-            <span className="text-[10px] font-mono font-extrabold uppercase tracking-widest text-amber-400 whitespace-nowrap">
+            <span className="text-[10px] font-mono font-extrabold uppercase tracking-widest text-amber-600 whitespace-nowrap">
               NOTICE BERJALAN
             </span>
           </div>
@@ -126,8 +126,8 @@ export const NoticeBanner: React.FC = () => {
           {/* Scrolling Marquee Container */}
           <div className="flex-1 overflow-hidden relative h-full flex items-center">
             {/* Left and Right Fade Gradients */}
-            <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-slate-950 to-transparent z-10 pointer-events-none"></div>
-            <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-slate-950 to-transparent z-10 pointer-events-none"></div>
+            <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+            <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
             {/* Continuous Running Text Animation */}
             <div
@@ -139,7 +139,7 @@ export const NoticeBanner: React.FC = () => {
               {marqueeItems.map((item, idx) => (
                 <div
                   key={`${item.id}-${idx}`}
-                  className="flex items-center gap-2.5 whitespace-nowrap cursor-pointer group hover:bg-slate-900/60 py-1 px-2.5 rounded-lg transition-colors"
+                  className="flex items-center gap-2.5 whitespace-nowrap cursor-pointer group hover:bg-slate-100 py-1 px-2.5 rounded-lg transition-colors"
                   onClick={() => setSelectedNotice(item)}
                   title="Klik untuk membaca pengumuman lengkap"
                 >
@@ -153,20 +153,20 @@ export const NoticeBanner: React.FC = () => {
                   </span>
 
                   {item.pinTop && (
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-600 border border-amber-200">
                       <Pin className="w-2.5 h-2.5" />
                       <span>PIN</span>
                     </span>
                   )}
 
                   {/* Title */}
-                  <span className="font-bold text-white group-hover:text-amber-400 transition-colors flex items-center gap-1">
+                  <span className="font-bold text-slate-900 group-hover:text-amber-600 transition-colors flex items-center gap-1">
                     <span>{item.judul}</span>
-                    <span className="text-amber-400">:</span>
+                    <span className="text-amber-600">:</span>
                   </span>
 
                   {/* Message snippet */}
-                  <span className="text-slate-300 font-normal opacity-90 group-hover:text-white">
+                  <span className="text-slate-700 font-normal opacity-90 group-hover:text-slate-900">
                     {item.isi}
                   </span>
 
@@ -177,7 +177,7 @@ export const NoticeBanner: React.FC = () => {
                       target="_blank"
                       rel="noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-[10px] font-semibold border border-amber-500/30 transition-colors ml-1"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 text-[10px] font-semibold border border-amber-200 transition-colors ml-1"
                     >
                       <span>{item.tautanLabel || 'Buka Link'}</span>
                       <ExternalLink className="w-2.5 h-2.5" />
@@ -192,15 +192,15 @@ export const NoticeBanner: React.FC = () => {
           </div>
 
           {/* Right Action / Control Buttons */}
-          <div className="flex items-center gap-1 shrink-0 pl-2 border-l border-slate-800 bg-slate-950 z-10">
+          <div className="flex items-center gap-1 shrink-0 pl-2 border-l border-slate-200 bg-white z-10">
             {/* Pause / Play Toggle */}
             <button
               type="button"
               onClick={() => setIsPaused(!isPaused)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-900 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
               title={isPaused ? 'Lanjutkan teks berjalan' : 'Jeda animasi teks'}
             >
-              {isPaused ? <Play className="w-3.5 h-3.5 text-amber-400" /> : <Pause className="w-3.5 h-3.5" />}
+              {isPaused ? <Play className="w-3.5 h-3.5 text-amber-600" /> : <Pause className="w-3.5 h-3.5" />}
             </button>
 
             {/* Speed Toggle: Normal -> Slow -> Fast */}
@@ -211,10 +211,10 @@ export const NoticeBanner: React.FC = () => {
                 else if (speed === 'slow') setSpeed('fast');
                 else setSpeed('normal');
               }}
-              className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-mono text-slate-400 hover:text-amber-400 hover:bg-slate-900 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-mono text-slate-500 hover:text-amber-600 hover:bg-slate-100 transition-colors cursor-pointer"
               title={`Kecepatan: ${speed === 'normal' ? 'Normal' : speed === 'slow' ? 'Lambat' : 'Cepat'}`}
             >
-              <Gauge className="w-3 h-3 text-amber-400" />
+              <Gauge className="w-3 h-3 text-amber-600" />
               <span className="uppercase">{speed === 'normal' ? '1x' : speed === 'slow' ? '0.6x' : '1.5x'}</span>
             </button>
 
@@ -222,7 +222,7 @@ export const NoticeBanner: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsMinimized(true)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-900 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
               title="Sembunyikan notice berjalan"
             >
               <X className="w-3.5 h-3.5" />
@@ -234,8 +234,8 @@ export const NoticeBanner: React.FC = () => {
       {/* Notice Detail Popup Modal */}
       {selectedNotice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="relative w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl space-y-4">
-            <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+          <div className="relative w-full max-w-lg rounded-2xl bg-white border border-slate-200 p-6 shadow-2xl space-y-4">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
               <div className="flex items-center gap-2">
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase border ${getCategoryBadgeClass(
@@ -245,29 +245,29 @@ export const NoticeBanner: React.FC = () => {
                   {selectedNotice.kategori}
                 </span>
                 {selectedNotice.pinTop && (
-                  <span className="inline-flex items-center gap-1 text-[10px] text-amber-400 font-bold">
+                  <span className="inline-flex items-center gap-1 text-[10px] text-amber-600 font-bold">
                     <Pin className="w-3 h-3" /> PENTING
                   </span>
                 )}
               </div>
               <button
                 onClick={() => setSelectedNotice(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                className="p-1 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-base font-bold text-white font-serif leading-snug">
+              <h3 className="text-base font-bold text-slate-900 leading-snug">
                 {selectedNotice.judul}
               </h3>
-              <p className="text-xs text-slate-300 leading-relaxed whitespace-pre-line bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+              <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-line bg-slate-50 p-4 rounded-xl border border-slate-200/80">
                 {selectedNotice.isi}
               </p>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800">
+            <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-200">
               <span>Waktu: {formatTanggalWaktu(selectedNotice.updatedAt || selectedNotice.createdAt)}</span>
               {selectedNotice.tautanUrl ? (
                 <a
@@ -282,7 +282,7 @@ export const NoticeBanner: React.FC = () => {
               ) : (
                 <button
                   onClick={() => setSelectedNotice(null)}
-                  className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
+                  className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
                 >
                   Tutup
                 </button>
