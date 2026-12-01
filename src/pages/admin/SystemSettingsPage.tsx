@@ -281,7 +281,8 @@ export const SystemSettingsPage: React.FC = () => {
   };
 
   const handleCopyCredential = (item: AthleteCredentialItem) => {
-    const text = `Kredensial Akun Tabungan Atlit IKS PI Cabang Kota Kediri:\nNama: ${item.namaLengkap}\nUsername: ${item.username}\nPassword: ${item.passwordText}\nUnit/Ranting: ${item.unitRanting}\nNomor Induk: ${item.nomorInduk || '-'}`;
+    // Password tidak pernah disimpan/ditampilkan server (hanya hash). Bagikan password baru tepat setelah reset.
+    const text = `Kredensial Akun Tabungan Atlit IKS PI Cabang Kota Kediri:\nNama: ${item.namaLengkap}\nUsername: ${item.username}\nPassword: ${item.passwordText || '(minta reset password ke admin)'}\nUnit/Ranting: ${item.unitRanting}\nNomor Induk: ${item.nomorInduk || '-'}`;
     navigator.clipboard.writeText(text);
     setCopiedCredId(item.athleteId);
     setToast({ type: 'success', message: `Kredensial ${item.namaLengkap} disalin!` });
@@ -305,7 +306,7 @@ export const SystemSettingsPage: React.FC = () => {
       `Halo Saudara/i *${item.namaLengkap}*,\n` +
       `Berikut adalah informasi akun login Sistem Tabungan Atlit IKS PI Kera Sakti Cabang Kota Kediri:\n\n` +
       `👤 *Username:* ${item.username}\n` +
-      `🔑 *Password:* ${item.passwordText}\n` +
+      `🔑 *Password:* ${item.passwordText || '(minta reset password ke admin)'}\n` +
       `🏢 *Unit/Ranting:* ${item.unitRanting}\n` +
       `🆔 *Nomor Induk:* ${item.nomorInduk || '-'}\n\n` +
       `Silakan login di aplikasi dan simpan data ini dengan baik. Terima kasih! JIENSHO!`
@@ -1558,7 +1559,7 @@ export const SystemSettingsPage: React.FC = () => {
                             <div className="inline-flex items-center gap-1.5">
                               {isRevealed ? (
                                 <span className="font-mono text-emerald-400 font-bold bg-slate-950 px-2.5 py-1 rounded-lg border border-emerald-500/30 text-xs">
-                                  {item.passwordText}
+                                  {item.passwordText || 'Tersembunyi (reset untuk mengatur password baru)'}
                                 </span>
                               ) : (
                                 <span className="font-mono text-slate-500 tracking-widest bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-xs">
@@ -2347,7 +2348,7 @@ git push -u origin main`}
               </div>
               <div className="flex justify-between text-slate-400">
                 <span>Password Saat Ini:</span>
-                <span className="font-mono text-emerald-400 font-bold">{resetModalItem.passwordText}</span>
+                <span className="font-mono text-emerald-400 font-bold">{resetModalItem.passwordText || 'Tersembunyi (tersimpan sebagai hash)'}</span>
               </div>
             </div>
 

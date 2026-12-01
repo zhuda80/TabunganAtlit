@@ -89,6 +89,17 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     };
   }, [user]);
 
+  // Server menolak token sesi (kedaluwarsa / dicabut / akun dinonaktifkan) -> paksa login ulang
+  useEffect(() => {
+    const onUnauthorized = (e: Event) => {
+      const detail = (e as CustomEvent<{ message?: string }>).detail;
+      logout(detail?.message || 'Sesi Anda telah berakhir di server. Silakan login kembali.');
+    };
+    window.addEventListener('ikspi_unauthorized', onUnauthorized);
+    return () => window.removeEventListener('ikspi_unauthorized', onUnauthorized);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const login = async (username: string, password: string) => {
     setIsLoading(true);
     try {

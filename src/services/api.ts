@@ -16,7 +16,7 @@ import {
   AppNotice,
   AdminProfile,
 } from '../types';
-import { generateUniqueCode, safeStr, normalizePhone } from '../utils/formatters';
+import { generateUniqueCode, generateCardCode, CARD_CODE_MIN_LENGTH, safeStr, normalizePhone } from '../utils/formatters';
 
 const normalizeAthleteRecord = (a: any): AthleteProfile => ({
   ...a,
@@ -61,6 +61,18 @@ const normalizeSessionRecord = (s: any): UserSession => ({
 });
 
 const STORAGE_KEY_PREFIX = 'ikspi_tabungan_live_';
+
+// Token sesi lokal: pakai CSPRNG bila tersedia (https/localhost), fallback ke Math.random
+const randomSessionId = (): string => {
+  try {
+    if (typeof globalThis !== 'undefined' && globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function') {
+      return globalThis.crypto.randomUUID();
+    }
+  } catch {
+    // abaikan
+  }
+  return Math.random().toString(36).substring(2) + Math.random().toString(36).substring(2);
+};
 
 // Initial Mock/Seed Data strictly adhering to the 9 sheets
 const SEED_USERS = [
@@ -433,6 +445,20 @@ export const api = {
         throw new Error(`Respons server bukan JSON valid: ${rawText.substring(0, 100)}`);
       }
 
+      // Token ditolak server (kedaluwarsa / dicabut / akun nonaktif): jatuhkan sesi lokal & paksa login ulang
+      if (data && data.error === 'UNAUTHORIZED' && action !== 'login' && action !== 'loginWithBarcode') {
+        try {
+          if (localStorage.getItem('ikspi_kediri_session')) {
+            localStorage.removeItem('ikspi_kediri_session');
+            if (typeof window !== 'undefined') {
+              window.dispatchEvent(new CustomEvent('ikspi_unauthorized', { detail: { message: data.message } }));
+            }
+          }
+        } catch {
+          // abaikan
+        }
+      }
+
       // Success: reset failures and cooldown
       gasFailureCount = 0;
       gasCircuitBreakerUntil = 0;
@@ -454,16 +480,23 @@ export const api = {
 
     // Check if remote GAS URL is configured
     const remote = await this.callRemoteGas('login', { username: rawId, identifier: rawId, password });
-    if (remote && remote.success && remote.session) {
-      remote.session = normalizeSessionRecord(remote.session);
-      if (remote.session.role === 'ATLIT') {
-        const oneHourMax = Date.now() + 1 * 3600 * 1000;
-        remote.session.expiresAt = oneHourMax;
+    if (remote) {
+      if (remote.success && remote.session) {
+        remote.session = normalizeSessionRecord(remote.session);
+        if (remote.session.role === 'ATLIT') {
+          const oneHourMax = Date.now() + 1 * 3600 * 1000;
+          remote.session.expiresAt = oneHourMax;
+        }
+        return remote;
       }
-      return remote;
+      // Server menjawab dengan putusan tegas (password salah / akun nonaktif / rate-limit):
+      // jangan dicoba lagi terhadap data lokal yang mungkin sudah usang.
+      if (!/tidak ditemukan/i.test(String(remote.message || ''))) {
+        return { success: false, message: remote.message || 'Login ditolak oleh server.' };
+      }
     }
 
-    // Local Persistent Simulation
+    // Local Persistent Simulation (mode offline / tanpa GAS)
     let users = getStore<any[]>('users', SEED_USERS);
     // Auto-migrate legacy cached admin password if needed
     const adminUser = users.find(u => u.username === 'admin');
@@ -497,18 +530,15 @@ export const api = {
       return { success: false, message: `Akun Anda berstatus ${matchedUser.status}. Hubungi Admin IKS PI Kediri.` };
     }
 
-    // In production gas, hashed with salt. In local/cache:
-    const isPasswordValid =
-      matchedUser.passwordHash === password ||
-      (matchedUser.role === 'ADMIN' && (password === 'admin123' || password === 'adminiks1980')) ||
-      (matchedUser.role === 'ATLIT' && password === 'atlit123');
+    // KEAMANAN: tidak ada "password universal". Password harus sama dengan yang tersimpan untuk akun ini.
+    const isPasswordValid = typeof matchedUser.passwordHash === 'string' && matchedUser.passwordHash !== '' && matchedUser.passwordHash === password;
 
     if (!isPasswordValid) {
       return { success: false, message: 'Password salah. Periksa kembali huruf besar/kecil.' };
     }
 
     const athlete = athletes.find(a => a.userId === matchedUser.userId);
-    const token = 'TOK-' + Math.random().toString(36).substring(2) + '-' + Date.now();
+    const token = 'TOK-' + randomSessionId() + '-' + Date.now();
     // Akun anggota (ATLIT) otomatis logout setelah 1 jam
     const sessionDuration = matchedUser.role === 'ATLIT' ? 1 * 3600 * 1000 : 24 * 3600 * 1000;
     const expiresAt = Date.now() + sessionDuration;
@@ -539,21 +569,29 @@ export const api = {
   },
 
   // 1B. AUTH - LOGIN WITH BARCODE / QR CODE
+  // KEAMANAN: kode kartu adalah kredensial — hanya dicocokkan dengan field `barcode` (bukan nama/nomor induk/NIK/username),
+  // minimal 8 karakter, dan untuk mode server hanya akun ATLIT (admin wajib password).
   async loginWithBarcode(barcode: string): Promise<{ success: boolean; message: string; session?: UserSession }> {
     const rawBarcode = (barcode || '').trim();
     if (!rawBarcode) {
       return { success: false, message: 'Kode barcode tidak boleh kosong.' };
     }
+    if (rawBarcode.length < CARD_CODE_MIN_LENGTH) {
+      return { success: false, message: 'Kode kartu tidak valid. Gunakan barcode/QR pada kartu anggota.' };
+    }
 
     // Try remote Google Apps Script first
     const remote = await this.callRemoteGas('loginWithBarcode', { barcode: rawBarcode });
-    if (remote && remote.success && remote.session) {
-      remote.session = normalizeSessionRecord(remote.session);
-      if (remote.session.role === 'ATLIT') {
-        const oneHourMax = Date.now() + 1 * 3600 * 1000;
-        remote.session.expiresAt = oneHourMax;
+    if (remote) {
+      if (remote.success && remote.session) {
+        remote.session = normalizeSessionRecord(remote.session);
+        if (remote.session.role === 'ATLIT') {
+          const oneHourMax = Date.now() + 1 * 3600 * 1000;
+          remote.session.expiresAt = oneHourMax;
+        }
+        return remote;
       }
-      return remote;
+      return { success: false, message: remote.message || 'Login barcode ditolak oleh server.' };
     }
 
     const athletes = getStore<AthleteProfile[]>('athletes', SEED_ATHLETES);
@@ -563,17 +601,12 @@ export const api = {
     const cleanCompare = (val?: string) => (val || '').toString().trim().toLowerCase().replace(/[\s\-\_\/\.\:]/g, '');
     const targetClean = cleanCompare(rawBarcode);
 
-    // Match athlete by barcode, nomor induk, id, userId, nik
+    // Match athlete ONLY by its card code (barcode)
     const matchedAthlete = athletes.find((a) => {
       if (deletedIds.includes(a.id) || deletedIds.includes(a.nomorInduk) || (a.barcode && deletedIds.includes(a.barcode))) {
         return false;
       }
-      if (a.barcode && cleanCompare(a.barcode) === targetClean) return true;
-      if (a.nomorInduk && cleanCompare(a.nomorInduk) === targetClean) return true;
-      if (a.id && cleanCompare(a.id) === targetClean) return true;
-      if (a.userId && cleanCompare(a.userId) === targetClean) return true;
-      if (a.nik && cleanCompare(a.nik) === targetClean) return true;
-      return false;
+      return !!(a.barcode && cleanCompare(a.barcode) === targetClean);
     });
 
     let matchedUser: any = null;
@@ -581,32 +614,27 @@ export const api = {
       matchedUser = users.find((u) => u.userId === matchedAthlete.userId);
     }
 
-    // Also match direct user barcode (e.g. admin barcode or username)
+    // Also match a user that has its own card code (e.g. admin card)
     if (!matchedUser) {
-      matchedUser = users.find((u) => {
-        if (u.barcode && cleanCompare(u.barcode) === targetClean) return true;
-        if (u.username && cleanCompare(u.username) === targetClean) return true;
-        if (u.userId && cleanCompare(u.userId) === targetClean) return true;
-        return false;
-      });
+      matchedUser = users.find((u) => !!(u.barcode && cleanCompare(u.barcode) === targetClean));
     }
 
     if (!matchedUser) {
       return {
         success: false,
-        message: `Barcode "${rawBarcode}" tidak terdaftar dalam sistem. Pastikan barcode sudah didaftarkan pada pengaturan profil atlet.`,
+        message: `Kode kartu "${rawBarcode}" tidak terdaftar. Pastikan kode barcode sudah diatur pada profil anggota.`,
       };
     }
 
     if (matchedUser.status !== 'AKTIF') {
       return {
         success: false,
-        message: `Akun terkait barcode ini berstatus ${matchedUser.status}. Silakan hubungi pengurus cabang.`,
+        message: `Akun terkait kode kartu ini berstatus ${matchedUser.status}. Silakan hubungi pengurus cabang.`,
       };
     }
 
     const athlete = matchedAthlete || athletes.find((a) => a.userId === matchedUser.userId);
-    const token = 'TOK-BC-' + Math.random().toString(36).substring(2) + '-' + Date.now();
+    const token = 'TOK-BC-' + randomSessionId() + '-' + Date.now();
     // Akun anggota (ATLIT) otomatis logout setelah 1 jam
     const sessionDuration = matchedUser.role === 'ATLIT' ? 1 * 3600 * 1000 : 24 * 3600 * 1000;
     const expiresAt = Date.now() + sessionDuration;
@@ -633,7 +661,8 @@ export const api = {
       expiresAt,
     };
 
-    recordActivity(matchedUser.username, matchedUser.role, 'LOGIN_BARCODE', 'AUTH', `Login berhasil via scan barcode (${rawBarcode})`);
+    // Jangan catat kode kartu ke log (kode = kredensial)
+    recordActivity(matchedUser.username, matchedUser.role, 'LOGIN_BARCODE', 'AUTH', 'Login berhasil via scan kode kartu');
     return {
       success: true,
       message: `Login Berhasil! Selamat datang, ${session.namaLengkap}`,
@@ -1014,6 +1043,7 @@ export const api = {
       ...data,
       id: athleteId,
       userId,
+      barcode: (data.barcode && data.barcode.trim().length >= CARD_CODE_MIN_LENGTH) ? data.barcode.trim() : generateCardCode(),
       saldoSaatIni: 0,
       totalSetoran: 0,
       totalPenarikan: 0,
@@ -1137,6 +1167,10 @@ export const api = {
       return { success: false, message: 'Pendaftaran ini sudah diproses sebelumnya.' };
     }
 
+    // Kode kartu untuk login barcode: dipakai data pendaftar bila sudah ada, jika tidak dibuatkan kode acak.
+    // Kode yang sama dikirim ke server dan disimpan lokal agar kartu yang dicetak selalu cocok.
+    const cardCode = (reg.barcode && reg.barcode.trim().length >= CARD_CODE_MIN_LENGTH) ? reg.barcode.trim() : generateCardCode();
+
     // Call Google Apps Script remote endpoint
     let remote: any = null;
     try {
@@ -1144,9 +1178,8 @@ export const api = {
         regId: reg.id,
         targetUsername: reg.username,
         catatanAdmin,
-        adminUsername: adminUsername || 'admin',
-        username: adminUsername || 'admin',
-        registration: reg,
+        barcode: cardCode,
+        registration: { ...reg, barcode: cardCode },
       });
     } catch (e) {
       console.warn('Remote approve registration error:', e);
@@ -1158,6 +1191,7 @@ export const api = {
 
     const athleteId = remote?.athleteId || ('ATL-' + String(athletes.length + 1).padStart(3, '0'));
     const userId = remote?.userId || ('USR-ATL-' + Date.now());
+    const finalCardCode = (typeof remote?.barcode === 'string' && remote.barcode.trim()) ? remote.barcode.trim() : cardCode;
 
     const newAthlete: AthleteProfile = {
       id: athleteId,
@@ -1173,6 +1207,7 @@ export const api = {
       nomorWhatsApp: reg.nomorWhatsApp,
       unitRanting: reg.unitRanting,
       fotoUrl: reg.fotoUrl,
+      barcode: finalCardCode,
       status: 'AKTIF',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -1963,12 +1998,29 @@ export const api = {
 
   // 11. CHANGE PASSWORD
   async changePassword(username: string, oldPass: string, newPass: string): Promise<{ success: boolean; message: string }> {
-    const remote = await this.callRemoteGas('changePassword', { username, oldPassword: oldPass, newPassword: newPass });
+    if (!oldPass || !newPass) return { success: false, message: 'Password lama dan baru wajib diisi.' };
+    if (String(newPass).length < 6) return { success: false, message: 'Password baru minimal 6 karakter.' };
 
+    // Server (bila dikonfigurasi) menjadi penentu: putusan server tidak ditimpa data lokal yang mungkin usang
+    const remote = await this.callRemoteGas('changePassword', { username, oldPassword: oldPass, newPassword: newPass });
+    if (remote) {
+      if (!remote.success) return { success: false, message: remote.message || 'Gagal mengubah password di server.' };
+      // Cermin lokal (agar mode offline tetap bisa login dengan password baru)
+      const usersMirror = getStore<any[]>('users', SEED_USERS);
+      const userMirror = usersMirror.find(u => u.username.toLowerCase() === username.toLowerCase());
+      if (userMirror) {
+        userMirror.passwordHash = newPass;
+        setStore('users', usersMirror);
+      }
+      recordActivity(username, userMirror?.role || 'ATLIT', 'GANTI_PASSWORD', 'AUTH', 'Password akun berhasil diubah');
+      return { success: true, message: remote.message || 'Password berhasil diubah.' };
+    }
+
+    // Mode lokal: KEAMANAN — tidak ada "password universal", password lama harus cocok persis
     const users = getStore<any[]>('users', SEED_USERS);
     const user = users.find(u => u.username.toLowerCase() === username.toLowerCase());
     if (!user) return { success: false, message: 'Pengguna tidak ditemukan.' };
-    if (user.passwordHash !== oldPass && oldPass !== 'admin123' && oldPass !== 'adminiks1980' && oldPass !== 'atlit123') {
+    if (typeof user.passwordHash !== 'string' || user.passwordHash === '' || user.passwordHash !== oldPass) {
       return { success: false, message: 'Password lama tidak sesuai.' };
     }
     user.passwordHash = newPass;
@@ -1976,7 +2028,7 @@ export const api = {
     recordActivity(username, user.role, 'GANTI_PASSWORD', 'AUTH', 'Password akun berhasil diubah');
     return {
       success: true,
-      message: remote?.message || 'Password berhasil diubah. Silakan gunakan password baru pada login berikutnya.',
+      message: 'Password berhasil diubah. Silakan gunakan password baru pada login berikutnya.',
     };
   },
 

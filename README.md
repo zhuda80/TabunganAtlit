@@ -125,3 +125,25 @@ Aturan ini memastikan tidak akan terjadi error **404 Not Found** saat pengguna m
 ### 7. Kredensial Default Awal
 - **Admin**: `admin` / `admin123`
 - Mode login atlet mendukung pencarian via **Username** atau **Angkatan / NIW** (contoh: `128/0089`).
+
+---
+
+### 8. Keamanan (backend v2.1 — wajib deploy ulang Apps Script)
+
+Perubahan keamanan ini mengubah kode di **`src/services/gasCode.ts`**. Agar berlaku di server:
+1. Buka aplikasi → **Pengaturan Sistem** → salin kode Google Apps Script terbaru.
+2. Buka editor Apps Script Anda → tempel (ganti seluruh isi `Code.gs`) → **Deploy ▸ Manage deployments ▸ ✎ ▸ Version: New version ▸ Deploy**.
+3. Sheet `DATA_ATLIT` akan otomatis mendapat kolom baru **`BARCODE`** (kode kartu) saat dipakai pertama kali. Data lama tidak diubah.
+
+Aturan keamanan yang ditegakkan sekarang:
+| Area | Aturan |
+|---|---|
+| Password | **Tidak ada password universal** (`admin123`/`atlit123` hanya berlaku bila memang itu password tersimpan). Ganti password default setelah login pertama. Password disimpan sebagai hash SHA-256 + salt, **tidak pernah dikirim kembali ke klien** — bagikan password baru ke anggota **tepat setelah reset**. |
+| Sesi server | Semua action selain `ping`, `initDatabase`, `login`, `loginWithBarcode`, `registerAthlete` **wajib token**. Token berlaku 1 jam (atlit) / 24 jam (admin). Request via GET ditolak kecuali `ping`. |
+| Anti brute-force | 8 percobaan gagal per identitas/kode → diblokir 10 menit (`CacheService`). |
+| Login barcode | Hanya mencocokkan **kolom `BARCODE`** (kode acak `IKS-…` yang dibuat sistem saat atlit disetujui/ditambahkan). Nama, nomor induk, NIK, atau username **tidak** bisa dipakai untuk login. Kode minimal 8 karakter. Hanya akun **ATLIT**; admin wajib password. Kartu lama yang QR-nya berisi nomor induk perlu diganti setelah kode kartu diatur di Profil. |
+| Otorisasi | Aksi admin (setujui/tolak, hapus, reset, sinkronisasi, laporan, log, pengaturan, kredensial) ditolak untuk sesi non-admin di **server**, bukan hanya di UI. Atlit hanya membaca **data dirinya**. |
+| Input ke Sheets | Nilai yang diawali `=` disimpan sebagai teks (proteksi formula injection). Upload bukti dibatasi ±3 MB & tipe gambar/PDF. |
+| Lupa password admin | Jalankan fungsi `resetDefaultAdmin()` **langsung dari editor Apps Script** (bukan via URL) → password kembali `admin123`, segera ganti. |
+
+Catatan: **mode lokal** (tanpa `VITE_API_URL`) menyimpan data di browser satu perangkat — cocok untuk demo/single device, bukan untuk perangkat bersama. Dependensi `xlsx@0.18.5` (ekspor laporan) memiliki advisory; hanya dipakai untuk menulis file, bukan membaca file dari pengguna.
