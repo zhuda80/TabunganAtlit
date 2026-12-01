@@ -332,7 +332,7 @@ export const BarcodeScanner: React.FC<BarcodeScannerProps> = ({
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={isProcessingFile}
-          className="p-3 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-200 font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
+          className="p-3 rounded-xl bg-white hover:bg-amber-50 border border-slate-300 text-slate-700 font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
         >
           {isProcessingFile ? (
             <>
@@ -351,7 +351,7 @@ export const BarcodeScanner: React.FC<BarcodeScannerProps> = ({
         <button
           type="button"
           onClick={() => setShowManualInput(!showManualInput)}
-          className="p-3 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-200 font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
+          className="p-3 rounded-xl bg-white hover:bg-amber-50 border border-slate-300 text-slate-700 font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
         >
           <Keyboard className="w-4 h-4 text-amber-400" />
           <span>{showManualInput ? 'Tutup Input Manual' : 'Ketik Kode Manual'}</span>
@@ -371,16 +371,16 @@ export const BarcodeScanner: React.FC<BarcodeScannerProps> = ({
       {showManualInput && (
         <form
           onSubmit={handleManualSubmit}
-          className="p-4 rounded-2xl bg-slate-900 border border-amber-500/30 space-y-3 animate-in fade-in duration-200"
+          className="p-4 rounded-2xl bg-white border border-amber-300 space-y-3 animate-in fade-in duration-200 shadow-card"
         >
           <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold text-amber-400">
-              Ketik Kode Barcode / Nomor Induk:
+            <label className="text-xs font-semibold text-amber-700">
+              Ketik Kode Kartu (Barcode / QR):
             </label>
             <button
               type="button"
               onClick={() => setShowManualInput(false)}
-              className="text-slate-400 hover:text-white"
+              className="text-slate-400 hover:text-slate-900 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -390,8 +390,8 @@ export const BarcodeScanner: React.FC<BarcodeScannerProps> = ({
               type="text"
               value={manualInput}
               onChange={(e) => setManualInput(e.target.value)}
-              placeholder="Contoh: 128/0089 atau IKS-ATL-123456"
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono text-white focus:outline-none focus:border-amber-400"
+              placeholder="Contoh: IKS-D6DF0A93FD4381486546"
+              className="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
               autoFocus
             />
             <button
@@ -402,8 +402,8 @@ export const BarcodeScanner: React.FC<BarcodeScannerProps> = ({
               Proses
             </button>
           </div>
-          <p className="text-[10px] text-slate-400">
-            Sistem akan mencocokkan kode barcode dengan akun anggota aktif di basis data.
+          <p className="text-[10px] text-slate-500">
+            Sistem mencocokkan kode kartu (IKS-…) dengan akun anggota aktif. Nomor induk tidak dapat dipakai untuk login.
           </p>
         </form>
       )}

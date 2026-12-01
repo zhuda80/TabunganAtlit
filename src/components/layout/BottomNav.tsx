@@ -10,7 +10,6 @@ import {
   BookOpen,
   Users,
   User,
-  Settings,
 } from 'lucide-react';
 
 export const BottomNav: React.FC = () => {
@@ -36,7 +35,9 @@ export const BottomNav: React.FC = () => {
   const tabs = isAdmin ? adminTabs : athleteTabs;
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-lg border-t border-slate-800 px-2 py-1 safe-area-pb">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-lg border-t border-slate-200 px-2 py-1.5 safe-area-pb shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.15)]">
+      {/* Garis gradien fullcolor di tepi atas */}
+      <div className="absolute -top-[3px] left-0 right-0 h-[3px] bg-gradient-to-r from-amber-400 via-rose-500 to-violet-500" aria-hidden="true"></div>
       <div className="flex items-center justify-around">
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -45,10 +46,10 @@ export const BottomNav: React.FC = () => {
               key={tab.path}
               to={tab.path}
               className={({ isActive }) =>
-                `flex flex-col items-center justify-center py-1.5 px-3 rounded-lg text-[10px] font-medium transition-colors ${
+                `flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10px] font-semibold transition-all ${
                   isActive
-                    ? 'text-amber-400 font-bold'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-gradient-to-br from-amber-300 to-orange-400 text-slate-950 shadow-md shadow-amber-500/30'
+                    : 'text-slate-500 hover:text-slate-800'
                 }`
               }
             >

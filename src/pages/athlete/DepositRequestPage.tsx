@@ -112,27 +112,27 @@ export const DepositRequestPage: React.FC = () => {
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Header */}
       <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-2">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-200 text-emerald-600 text-xs font-semibold mb-2">
           <ArrowDownLeft className="w-3.5 h-3.5" />
           <span>FORMULIR TABUNGAN</span>
         </div>
-        <h1 className="text-2xl font-extrabold text-white font-serif">Pengajuan Setoran Tabungan</h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <h1 className="text-2xl font-extrabold text-slate-900">Pengajuan Setoran Tabungan</h1>
+        <p className="text-xs text-slate-500 mt-1">
           Masukkan nominal uang tabungan yang ingin Anda setorkan. Pengajuan akan diperiksa dan disetujui oleh pengurus kas cabang.
         </p>
       </div>
 
       {successTrx ? (
-        <div className="bg-slate-900 border border-emerald-500/40 rounded-3xl p-8 text-center shadow-xl space-y-4">
-          <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mx-auto">
+        <div className="bg-white border border-emerald-200 rounded-3xl p-8 text-center shadow-xl space-y-4">
+          <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto">
             <CheckCircle className="w-8 h-8" />
           </div>
-          <h2 className="text-xl font-bold text-white">Pengajuan Setoran Berhasil Dikirim!</h2>
-          <p className="text-xs text-slate-300">
-            Nomor Transaksi Unik Anda: <span className="font-mono text-amber-400 font-bold">{successTrx}</span>
+          <h2 className="text-xl font-bold text-slate-900">Pengajuan Setoran Berhasil Dikirim!</h2>
+          <p className="text-xs text-slate-700">
+            Nomor Transaksi Unik Anda: <span className="font-mono text-amber-600 font-bold">{successTrx}</span>
           </p>
-          <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-400 text-left space-y-1">
-            <p className="font-semibold text-amber-400">Status Saat Ini: MENUNGGU PERSETUJUAN</p>
+          <div className="p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-500 text-left space-y-1">
+            <p className="font-semibold text-amber-600">Status Saat Ini: MENUNGGU PERSETUJUAN</p>
             <p>• Transaksi setoran pending tidak langsung mengubah saldo.</p>
             <p>• Setelah bendahara memeriksa dan menyetujui, saldo tabungan Anda akan otomatis bertambah tepat satu kali.</p>
           </div>
@@ -143,7 +143,7 @@ export const DepositRequestPage: React.FC = () => {
                 setNominalDisplay('50.000');
                 setBuktiTransferUrl('');
               }}
-              className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs border border-slate-700 transition"
+              className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold text-xs border border-slate-300 transition"
             >
               Setor Lagi
             </button>
@@ -156,9 +156,9 @@ export const DepositRequestPage: React.FC = () => {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+        <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-card space-y-6">
           {errorMsg && (
-            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-2.5 text-xs text-rose-400">
+            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-200 flex items-start gap-2.5 text-xs text-rose-600">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
@@ -166,11 +166,11 @@ export const DepositRequestPage: React.FC = () => {
 
           {/* Nominal Input */}
           <div className="space-y-2">
-            <label className="block text-xs font-bold uppercase tracking-wider text-amber-400">
+            <label className="block text-xs font-bold uppercase tracking-wider text-amber-600">
               Nominal Setoran (Rupiah) *
             </label>
             <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 font-extrabold text-slate-400 text-lg">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 font-extrabold text-slate-500 text-lg">
                 Rp
               </span>
               <input
@@ -178,7 +178,7 @@ export const DepositRequestPage: React.FC = () => {
                 required
                 value={nominalDisplay}
                 onChange={handleNominalChange}
-                className="w-full pl-12 pr-4 py-3 bg-slate-950 border border-slate-700 rounded-2xl text-xl sm:text-2xl font-black text-amber-400 focus:outline-none focus:border-amber-400 transition"
+                className="w-full pl-12 pr-4 py-3 bg-white border border-slate-300 rounded-2xl text-xl sm:text-2xl font-black text-amber-600 focus:outline-none focus:border-amber-400 transition"
               />
             </div>
 
@@ -189,7 +189,7 @@ export const DepositRequestPage: React.FC = () => {
                   key={amt}
                   type="button"
                   onClick={() => handleQuickAmount(amt)}
-                  className="px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500/50 text-[11px] text-slate-300 font-medium transition"
+                  className="px-3 py-1 rounded-xl bg-white border border-slate-200 hover:border-amber-500/50 text-[11px] text-slate-700 font-medium transition"
                 >
                   {formatRupiah(amt)}
                 </button>
@@ -199,7 +199,7 @@ export const DepositRequestPage: React.FC = () => {
 
           {/* Payment Method Selector */}
           <div className="space-y-3">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
               Metode Pembayaran *
             </label>
             <div className="grid grid-cols-2 gap-3">
@@ -208,14 +208,14 @@ export const DepositRequestPage: React.FC = () => {
                 onClick={() => setMetode('TRANSFER')}
                 className={`p-4 rounded-2xl border text-left transition flex items-center gap-3 ${
                   metode === 'TRANSFER'
-                    ? 'bg-amber-500/10 border-amber-500 text-white shadow-sm'
-                    : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                    ? 'bg-amber-100 border-amber-500 text-amber-900 shadow-sm'
+                    : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300'
                 }`}
               >
-                <CreditCard className={`w-5 h-5 ${metode === 'TRANSFER' ? 'text-amber-400' : 'text-slate-500'}`} />
+                <CreditCard className={`w-5 h-5 ${metode === 'TRANSFER' ? 'text-amber-600' : 'text-slate-500'}`} />
                 <div>
                   <h4 className="text-xs font-bold">Transfer Bank</h4>
-                  <p className="text-[10px] text-slate-400">Transfer ke rekening kas cabang</p>
+                  <p className="text-[10px] text-slate-500">Transfer ke rekening kas cabang</p>
                 </div>
               </button>
 
@@ -224,14 +224,14 @@ export const DepositRequestPage: React.FC = () => {
                 onClick={() => setMetode('TUNAI')}
                 className={`p-4 rounded-2xl border text-left transition flex items-center gap-3 ${
                   metode === 'TUNAI'
-                    ? 'bg-amber-500/10 border-amber-500 text-white shadow-sm'
-                    : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                    ? 'bg-amber-100 border-amber-500 text-amber-900 shadow-sm'
+                    : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300'
                 }`}
               >
-                <Building className={`w-5 h-5 ${metode === 'TUNAI' ? 'text-amber-400' : 'text-slate-500'}`} />
+                <Building className={`w-5 h-5 ${metode === 'TUNAI' ? 'text-amber-600' : 'text-slate-500'}`} />
                 <div>
                   <h4 className="text-xs font-bold">Tunai di Sekretariat</h4>
-                  <p className="text-[10px] text-slate-400">Bayar ke bendahara ranting/cabang</p>
+                  <p className="text-[10px] text-slate-500">Bayar ke bendahara ranting/cabang</p>
                 </div>
               </button>
             </div>
@@ -239,43 +239,43 @@ export const DepositRequestPage: React.FC = () => {
 
           {/* If Transfer: Bank Details & Upload Proof */}
           {metode === 'TRANSFER' && (
-            <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
-              <div className="flex items-center gap-2 text-xs text-amber-400 font-bold">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-4">
+              <div className="flex items-center gap-2 text-xs text-amber-600 font-bold">
                 <Info className="w-4 h-4" />
                 <span>Rekening Tujuan Kas IKS PI Kota Kediri:</span>
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono">
-                <p className="text-slate-400">Bank: <strong className="text-white">{settings?.namaBankOrganisasi || 'BCA'}</strong></p>
-                <p className="text-slate-400">No. Rekening: <strong className="text-amber-400 text-sm">{settings?.nomorRekeningOrganisasi || '140-00-1980808-1'}</strong></p>
-                <p className="text-slate-400">A.n.: <strong className="text-white">{settings?.atasNamaRekening || 'IKS PI KERA SAKTI CABANG KOTA KEDIRI'}</strong></p>
+              <div className="p-3 rounded-xl bg-white border border-slate-200 text-xs font-mono">
+                <p className="text-slate-500">Bank: <strong className="text-slate-900">{settings?.namaBankOrganisasi || 'BCA'}</strong></p>
+                <p className="text-slate-500">No. Rekening: <strong className="text-amber-600 text-sm">{settings?.nomorRekeningOrganisasi || '140-00-1980808-1'}</strong></p>
+                <p className="text-slate-500">A.n.: <strong className="text-slate-900">{settings?.atasNamaRekening || 'IKS PI KERA SAKTI CABANG KOTA KEDIRI'}</strong></p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-400 mb-1">Bank Pengirim Anda</label>
+                  <label className="block text-[11px] font-semibold text-slate-500 mb-1">Bank Pengirim Anda</label>
                   <input
                     type="text"
                     value={namaBankPengirim}
                     onChange={(e) => setNamaBankPengirim(e.target.value)}
                     placeholder="Contoh: BCA, Mandiri, BRI, SeaBank, DANA"
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-400 mb-1">No. Rekening / Akun Anda</label>
+                  <label className="block text-[11px] font-semibold text-slate-500 mb-1">No. Rekening / Akun Anda</label>
                   <input
                     type="text"
                     value={nomorRekeningPengirim}
                     onChange={(e) => setNomorRekeningPengirim(e.target.value)}
                     placeholder="Nomor rekening pengirim"
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white font-mono"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 font-mono"
                   />
                 </div>
               </div>
 
               {/* Upload File Bukti */}
               <div>
-                <label className="block text-[11px] font-semibold text-slate-300 mb-1.5">
+                <label className="block text-[11px] font-semibold text-slate-700 mb-1.5">
                   Upload Foto / Screenshot Struk Transfer * (Maks. 3MB)
                 </label>
                 <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -284,22 +284,22 @@ export const DepositRequestPage: React.FC = () => {
                     accept="image/*"
                     required={metode === 'TRANSFER'}
                     onChange={handleFileChange}
-                    className="w-full text-xs text-slate-400 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-amber-400 hover:file:bg-slate-700 cursor-pointer"
+                    className="w-full text-xs text-slate-500 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-amber-600 hover:file:bg-slate-200 cursor-pointer"
                   />
                 </div>
 
                 {buktiTransferUrl && (
-                  <div className="mt-3 p-2 rounded-xl bg-slate-900 border border-slate-800 inline-flex items-center gap-3">
+                  <div className="mt-3 p-2 rounded-xl bg-white border border-slate-200 inline-flex items-center gap-3">
                     <img
                       src={buktiTransferUrl}
                       alt="Preview Bukti"
-                      className="w-14 h-14 object-cover rounded-lg border border-slate-700"
+                      className="w-14 h-14 object-cover rounded-lg border border-slate-300"
                     />
                     <div className="text-xs">
-                      <p className="font-semibold text-emerald-400 flex items-center gap-1">
+                      <p className="font-semibold text-emerald-600 flex items-center gap-1">
                         <CheckCircle className="w-3.5 h-3.5" /> Gambar Bukti Siap Diunggah
                       </p>
-                      <p className="text-[10px] text-slate-400">{buktiTransferName}</p>
+                      <p className="text-[10px] text-slate-500">{buktiTransferName}</p>
                     </div>
                   </div>
                 )}
@@ -309,7 +309,7 @@ export const DepositRequestPage: React.FC = () => {
 
           {/* Keterangan */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
               Catatan / Keperluan Tabungan (Opsional)
             </label>
             <input
@@ -317,7 +317,7 @@ export const DepositRequestPage: React.FC = () => {
               value={keterangan}
               onChange={(e) => setKeterangan(e.target.value)}
               placeholder="Contoh: Tabungan persiapan Kejurcab Kediri / Uang saku latihan"
-              className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+              className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900"
             />
           </div>
 
@@ -326,10 +326,10 @@ export const DepositRequestPage: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {loading ? (
-                <span className="inline-block w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></span>
+                <span className="inline-block w-4 h-4 border-2 border-slate-200 border-t-transparent rounded-full animate-spin"></span>
               ) : (
                 <>
                   <span>Kirim Formulir Setoran Tabungan</span>

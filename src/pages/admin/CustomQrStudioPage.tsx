@@ -284,8 +284,8 @@ export const CustomQrStudioPage: React.FC = () => {
         <div
           className={`p-4 rounded-2xl flex items-center justify-between text-xs font-semibold shadow-lg ${
             toast.type === 'success'
-              ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-              : 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
+              ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-200'
+              : 'bg-rose-500/10 text-rose-600 border border-rose-200'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -296,7 +296,7 @@ export const CustomQrStudioPage: React.FC = () => {
             )}
             <span>{toast.message}</span>
           </div>
-          <button onClick={() => setToast(null)} className="text-slate-400 hover:text-white">
+          <button onClick={() => setToast(null)} className="text-slate-500 hover:text-slate-900">
             ✕
           </button>
         </div>
@@ -305,28 +305,28 @@ export const CustomQrStudioPage: React.FC = () => {
       {/* Header Studio */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/10 to-amber-600/20 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/10 to-amber-600/20 border border-amber-200 text-amber-600 text-xs font-semibold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>STUDIO CUSTOM QR &amp; BARCODE RESMI</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-white font-serif">
+          <h1 className="text-2xl font-extrabold text-slate-900">
             Studio Desain QR &amp; Kartu Anggota
           </h1>
-          <p className="text-xs text-slate-400 mt-1 max-w-2xl">
+          <p className="text-xs text-slate-500 mt-1 max-w-2xl">
             Buat, kustomisasi warna, sematkan logo resmi IKS PI di tengah QR Code, sesuaikan format
             kartu cetak PVC / Photo, dan unduh dalam resolusi tinggi untuk anggota maupun pengurus.
           </p>
         </div>
 
         {/* Source Mode Selector */}
-        <div className="flex items-center p-1 rounded-2xl bg-slate-900 border border-slate-800 self-start">
+        <div className="flex items-center p-1 rounded-2xl bg-white border border-slate-200 self-start">
           <button
             type="button"
             onClick={() => setMode('athlete')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
               mode === 'athlete'
                 ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-500 hover:text-slate-900'
             }`}
           >
             <Users className="w-3.5 h-3.5" />
@@ -344,7 +344,7 @@ export const CustomQrStudioPage: React.FC = () => {
             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
               mode === 'custom'
                 ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-500 hover:text-slate-900'
             }`}
           >
             <Sliders className="w-3.5 h-3.5" />
@@ -356,16 +356,16 @@ export const CustomQrStudioPage: React.FC = () => {
       {/* Main Studio Workspace: 2-Column Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* ================= LEFT COLUMN: CUSTOMIZATION CONTROLS (7 Cols) ================= */}
-        <div className="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-5">
+        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 shadow-card space-y-5">
           {/* Controls Sub-Tab Switcher */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-semibold">
+          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-white border border-slate-200 text-xs font-semibold">
             <button
               type="button"
               onClick={() => setControlTab('content')}
               className={`flex-1 py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 controlTab === 'content'
                   ? 'bg-amber-500 text-slate-950 font-bold shadow'
-                  : 'text-slate-400 hover:text-white'
+                  : 'text-slate-500 hover:text-slate-900'
               }`}
             >
               <User className="w-3.5 h-3.5" />
@@ -378,7 +378,7 @@ export const CustomQrStudioPage: React.FC = () => {
               className={`flex-1 py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 controlTab === 'qr'
                   ? 'bg-amber-500 text-slate-950 font-bold shadow'
-                  : 'text-slate-400 hover:text-white'
+                  : 'text-slate-500 hover:text-slate-900'
               }`}
             >
               <QrCode className="w-3.5 h-3.5" />
@@ -391,7 +391,7 @@ export const CustomQrStudioPage: React.FC = () => {
               className={`flex-1 py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 controlTab === 'card'
                   ? 'bg-amber-500 text-slate-950 font-bold shadow'
-                  : 'text-slate-400 hover:text-white'
+                  : 'text-slate-500 hover:text-slate-900'
               }`}
             >
               <Palette className="w-3.5 h-3.5" />
@@ -404,7 +404,7 @@ export const CustomQrStudioPage: React.FC = () => {
               className={`py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 controlTab === 'batch'
                   ? 'bg-amber-500 text-slate-950 font-bold shadow'
-                  : 'text-slate-400 hover:text-white'
+                  : 'text-slate-500 hover:text-slate-900'
               }`}
               title="Ekspor Massal Anggota"
             >
@@ -417,8 +417,8 @@ export const CustomQrStudioPage: React.FC = () => {
           {controlTab === 'content' && (
             <div className="space-y-4 animate-in fade-in duration-200">
               {mode === 'athlete' && (
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2.5">
-                  <label className="block text-xs font-bold text-amber-400 uppercase tracking-wide">
+                <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
+                  <label className="block text-xs font-bold text-amber-600 uppercase tracking-wide">
                     Pilih Atlet dari Database ({athletes.length} Atlet)
                   </label>
                   <div className="relative">
@@ -428,7 +428,7 @@ export const CustomQrStudioPage: React.FC = () => {
                       placeholder="Ketik nama, nomor induk, atau ranting..."
                       value={athleteSearch}
                       onChange={(e) => setAthleteSearch(e.target.value)}
-                      className="w-full pl-10 pr-4 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                      className="w-full pl-10 pr-4 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400"
                     />
                   </div>
 
@@ -438,7 +438,7 @@ export const CustomQrStudioPage: React.FC = () => {
                       const found = athletes.find((a) => a.id === e.target.value);
                       if (found) selectAthlete(found);
                     }}
-                    className="w-full px-3 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-amber-400"
                   >
                     {athletes
                       .filter((a) => {
@@ -460,16 +460,16 @@ export const CustomQrStudioPage: React.FC = () => {
               )}
 
               {/* Barcode String Input */}
-              <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+              <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-slate-200">
-                    Isi / Kode Barcode &amp; QR <span className="text-rose-400">*</span>
+                  <label className="text-xs font-bold text-slate-800">
+                    Isi / Kode Barcode &amp; QR <span className="text-rose-600">*</span>
                   </label>
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setShowScanCardModal(true)}
-                      className="text-[11px] text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-[11px] text-cyan-600 hover:underline flex items-center gap-1 cursor-pointer"
                       title="Pindai QR / Barcode dari kartu fisik, kartu pelajar sekolah, dll."
                     >
                       <Camera className="w-3 h-3" /> Pindai Kartu Sekolah
@@ -477,16 +477,16 @@ export const CustomQrStudioPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleRandomizeCode}
-                      className="text-[11px] text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-[11px] text-amber-600 hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <RefreshCw className="w-3 h-3" /> Acak Kode
                     </button>
                     <button
                       type="button"
                       onClick={handleCopyCode}
-                      className="text-[11px] text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                      className="text-[11px] text-slate-500 hover:text-slate-900 flex items-center gap-1 cursor-pointer"
                     >
-                      {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                      {copied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
                       <span>{copied ? 'Tersalin' : 'Salin'}</span>
                     </button>
                   </div>
@@ -498,7 +498,7 @@ export const CustomQrStudioPage: React.FC = () => {
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase().replace(/\s+/g, '-'))}
                   placeholder="Contoh: IKS-ATL-135089"
-                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs font-mono font-bold text-amber-400 focus:outline-none focus:border-amber-400"
+                  className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs font-mono font-bold text-amber-600 focus:outline-none focus:border-amber-400"
                 />
                 <p className="text-[10px] text-slate-500">
                   Kode ini yang akan dipindai oleh pemindai kamera smartphone maupun scanner USB saat login.
@@ -510,7 +510,7 @@ export const CustomQrStudioPage: React.FC = () => {
                       type="button"
                       onClick={handleSaveToAthleteDatabase}
                       disabled={savingToAthlete}
-                      className="w-full py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/40 text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50"
+                      className="w-full py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 border border-amber-200 text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>{savingToAthlete ? 'Menyimpan...' : 'Simpan Kode Ini ke Database Atlet Terpilih'}</span>
@@ -522,41 +522,41 @@ export const CustomQrStudioPage: React.FC = () => {
               {/* Form Nama & Identitas Tambahan */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Nama Lengkap</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label>
                   <input
                     type="text"
                     value={namaLengkap}
                     onChange={(e) => setNamaLengkap(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Nomor Induk / NIW</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Nomor Induk / NIW</label>
                   <input
                     type="text"
                     value={nomorInduk}
                     onChange={(e) => setNomorInduk(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs font-mono text-amber-400 focus:outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-mono text-amber-600 focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Unit / Ranting Latihan</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Unit / Ranting Latihan</label>
                   <input
                     type="text"
                     value={unitRanting}
                     onChange={(e) => setUnitRanting(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Peran / Kategori</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Peran / Kategori</label>
                   <select
                     value={role}
                     onChange={(e) => setRole(e.target.value as 'ADMIN' | 'ATLIT')}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-amber-400"
                   >
                     <option value="ATLIT">ATLIT RESMI</option>
                     <option value="ADMIN">ADMIN / PENGURUS CABANG</option>
@@ -565,9 +565,9 @@ export const CustomQrStudioPage: React.FC = () => {
               </div>
 
               {/* Upload Foto Kustom */}
-              <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-3">
+              <div className="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-white border border-slate-300 overflow-hidden flex items-center justify-center shrink-0">
                     {fotoUrl ? (
                       <img src={fotoUrl} alt={namaLengkap} className="w-full h-full object-cover" />
                     ) : (
@@ -575,8 +575,8 @@ export const CustomQrStudioPage: React.FC = () => {
                     )}
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-white block">Foto Anggota pada Kartu</span>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-xs font-bold text-slate-900 block">Foto Anggota pada Kartu</span>
+                    <span className="text-[10px] text-slate-500">
                       {fotoUrl ? 'Foto terpasang (Bisa diganti)' : 'Belum ada foto'}
                     </span>
                   </div>
@@ -593,7 +593,7 @@ export const CustomQrStudioPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs font-semibold cursor-pointer transition"
+                    className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-amber-600 text-xs font-semibold cursor-pointer transition"
                   >
                     Pilih Foto
                   </button>
@@ -601,7 +601,7 @@ export const CustomQrStudioPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setFotoUrl('')}
-                      className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-rose-400 text-xs cursor-pointer transition"
+                      className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-500/20 text-rose-600 text-xs cursor-pointer transition"
                     >
                       Hapus
                     </button>
@@ -615,8 +615,8 @@ export const CustomQrStudioPage: React.FC = () => {
           {controlTab === 'qr' && (
             <div className="space-y-4 animate-in fade-in duration-200">
               {/* Warna QR Code */}
-              <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
-                <label className="block text-xs font-bold text-amber-400 uppercase tracking-wide">
+              <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                <label className="block text-xs font-bold text-amber-600 uppercase tracking-wide">
                   Warna Titik QR Code (Foreground)
                 </label>
                 <div className="flex items-center gap-3">
@@ -624,19 +624,19 @@ export const CustomQrStudioPage: React.FC = () => {
                     type="color"
                     value={options.qrFgColor}
                     onChange={(e) => setOptions({ ...options, qrFgColor: e.target.value })}
-                    className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer p-0.5"
+                    className="w-10 h-10 rounded-xl bg-white border border-slate-300 cursor-pointer p-0.5"
                   />
                   <input
                     type="text"
                     value={options.qrFgColor}
                     onChange={(e) => setOptions({ ...options, qrFgColor: e.target.value })}
-                    className="flex-1 px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-amber-400"
+                    className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
                 {/* Preset Palet Warna */}
                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <span className="text-[11px] text-slate-400 mr-1">Preset Cepat:</span>
+                  <span className="text-[11px] text-slate-500 mr-1">Preset Cepat:</span>
                   {[
                     { name: 'Hitam Pekat', hex: '#020617' },
                     { name: 'Emas IKS PI', hex: '#F59E0B' },
@@ -664,8 +664,8 @@ export const CustomQrStudioPage: React.FC = () => {
               </div>
 
               {/* Logo di Tengah QR */}
-              <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
-                <label className="block text-xs font-bold text-amber-400 uppercase tracking-wide">
+              <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                <label className="block text-xs font-bold text-amber-600 uppercase tracking-wide">
                   Logo / Emblem di Tengah QR Code
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -681,8 +681,8 @@ export const CustomQrStudioPage: React.FC = () => {
                       onClick={() => setOptions({ ...options, qrCenterLogo: item.id as QrCenterLogoType })}
                       className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                         options.qrCenterLogo === item.id
-                          ? 'bg-amber-500/15 border-amber-500 text-amber-300 shadow-sm'
-                          : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
+                          ? 'bg-amber-500/15 border-amber-500 text-amber-600 shadow-sm'
+                          : 'bg-white border-slate-200 text-slate-500 hover:text-slate-900 hover:border-slate-300'
                       }`}
                     >
                       <span className="text-xs font-bold block">{item.label}</span>
@@ -692,10 +692,10 @@ export const CustomQrStudioPage: React.FC = () => {
                 </div>
 
                 {options.qrCenterLogo !== 'none' && (
-                  <div className="pt-2 border-t border-slate-800/80 space-y-1">
-                    <div className="flex items-center justify-between text-xs text-slate-300">
+                  <div className="pt-2 border-t border-slate-200/80 space-y-1">
+                    <div className="flex items-center justify-between text-xs text-slate-700">
                       <span>Ukuran Logo Tengah</span>
-                      <span className="font-mono text-amber-400 font-bold">{options.logoSizePercent}%</span>
+                      <span className="font-mono text-amber-600 font-bold">{options.logoSizePercent}%</span>
                     </div>
                     <input
                       type="range"
@@ -713,12 +713,12 @@ export const CustomQrStudioPage: React.FC = () => {
               </div>
 
               {/* Barcode 1D Setting */}
-              <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+              <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-amber-400 uppercase tracking-wide">
+                  <label className="text-xs font-bold text-amber-600 uppercase tracking-wide">
                     Linear Barcode 1D (Code 128)
                   </label>
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-300">
+                  <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700">
                     <input
                       type="checkbox"
                       checked={options.show1DBarcode}
@@ -732,25 +732,25 @@ export const CustomQrStudioPage: React.FC = () => {
                 {options.show1DBarcode && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                     <div>
-                      <span className="text-[11px] text-slate-400 block mb-1">Warna Garis Barcode</span>
+                      <span className="text-[11px] text-slate-500 block mb-1">Warna Garis Barcode</span>
                       <div className="flex items-center gap-2">
                         <input
                           type="color"
                           value={options.barcodeLineColor}
                           onChange={(e) => setOptions({ ...options, barcodeLineColor: e.target.value })}
-                          className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-700 cursor-pointer p-0.5"
+                          className="w-9 h-9 rounded-lg bg-white border border-slate-300 cursor-pointer p-0.5"
                         />
                         <input
                           type="text"
                           value={options.barcodeLineColor}
                           onChange={(e) => setOptions({ ...options, barcodeLineColor: e.target.value })}
-                          className="flex-1 px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-mono text-white focus:outline-none focus:border-amber-400"
+                          className="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-mono text-slate-900 focus:outline-none focus:border-amber-400"
                         />
                       </div>
                     </div>
 
                     <div className="flex items-center">
-                      <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-300 mt-4">
+                      <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700 mt-4">
                         <input
                           type="checkbox"
                           checked={options.showBarcodeText}
@@ -771,7 +771,7 @@ export const CustomQrStudioPage: React.FC = () => {
             <div className="space-y-4 animate-in fade-in duration-200">
               {/* Pilihan 5 Tema Kartu */}
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-amber-400 uppercase tracking-wide">
+                <label className="block text-xs font-bold text-amber-600 uppercase tracking-wide">
                   Pilih Tema Desain Kartu Tanda Anggota
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -786,7 +786,7 @@ export const CustomQrStudioPage: React.FC = () => {
                         className={`p-3.5 rounded-2xl border text-left transition cursor-pointer flex items-center justify-between ${
                           isSelected
                             ? 'bg-amber-500/15 border-amber-500 shadow-md shadow-amber-500/10'
-                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
+                            : 'bg-white border-slate-200 text-slate-500 hover:text-slate-900 hover:border-slate-300'
                         }`}
                       >
                         <div className="flex items-center gap-3">
@@ -795,7 +795,7 @@ export const CustomQrStudioPage: React.FC = () => {
                             style={{ backgroundColor: t.accentColor }}
                           ></span>
                           <div>
-                            <span className="text-xs font-bold text-white block">{t.name}</span>
+                            <span className="text-xs font-bold text-slate-900 block">{t.name}</span>
                             <span className="text-[10px] text-slate-500 block">
                               {themeKey === 'white'
                                 ? 'Hemat tinta percetakan'
@@ -805,7 +805,7 @@ export const CustomQrStudioPage: React.FC = () => {
                             </span>
                           </div>
                         </div>
-                        {isSelected && <CheckCircle className="w-4 h-4 text-amber-400 shrink-0" />}
+                        {isSelected && <CheckCircle className="w-4 h-4 text-amber-600 shrink-0" />}
                       </button>
                     );
                   })}
@@ -813,8 +813,8 @@ export const CustomQrStudioPage: React.FC = () => {
               </div>
 
               {/* Orientasi Kartu */}
-              <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2.5">
-                <label className="block text-xs font-bold text-slate-200">
+              <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
+                <label className="block text-xs font-bold text-slate-800">
                   Orientasi Kartu
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -823,8 +823,8 @@ export const CustomQrStudioPage: React.FC = () => {
                     onClick={() => setOptions({ ...options, orientation: 'landscape' })}
                     className={`p-3 rounded-xl border text-center transition cursor-pointer ${
                       options.orientation === 'landscape'
-                        ? 'bg-amber-500/20 border-amber-500 text-amber-400 font-bold'
-                        : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                        ? 'bg-amber-500/20 border-amber-500 text-amber-600 font-bold'
+                        : 'bg-white border-slate-200 text-slate-500 hover:text-slate-900'
                     }`}
                   >
                     <span className="block text-xs">Lanskap (CR80)</span>
@@ -836,8 +836,8 @@ export const CustomQrStudioPage: React.FC = () => {
                     onClick={() => setOptions({ ...options, orientation: 'portrait' })}
                     className={`p-3 rounded-xl border text-center transition cursor-pointer ${
                       options.orientation === 'portrait'
-                        ? 'bg-amber-500/20 border-amber-500 text-amber-400 font-bold'
-                        : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                        ? 'bg-amber-500/20 border-amber-500 text-amber-600 font-bold'
+                        : 'bg-white border-slate-200 text-slate-500 hover:text-slate-900'
                     }`}
                   >
                     <span className="block text-xs">Portret (ID Badge)</span>
@@ -849,38 +849,38 @@ export const CustomQrStudioPage: React.FC = () => {
               {/* Pengaturan Teks Header & Footer */}
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Judul Header Kartu
                   </label>
                   <input
                     type="text"
                     value={options.headerTitle}
                     onChange={(e) => setOptions({ ...options, headerTitle: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Sub-Judul Kartu
                   </label>
                   <input
                     type="text"
                     value={options.cardSubheader}
                     onChange={(e) => setOptions({ ...options, cardSubheader: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Teks Keaslian (Footer)
                   </label>
                   <input
                     type="text"
                     value={options.footerText}
                     onChange={(e) => setOptions({ ...options, footerText: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-amber-400"
                   />
                 </div>
               </div>
@@ -890,24 +890,24 @@ export const CustomQrStudioPage: React.FC = () => {
           {/* TAB 4: EKSPOR MASSAL / BATCH */}
           {controlTab === 'batch' && (
             <div className="space-y-4 animate-in fade-in duration-200">
-              <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
-                <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wide">
+              <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                <div className="flex items-center gap-2 text-amber-600 font-bold text-xs uppercase tracking-wide">
                   <Layers className="w-4 h-4" />
                   <span>Unduh Massal QR Code Seluruh Anggota</span>
                 </div>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-500 leading-relaxed">
                   Fitur ini memungkinkan administrator mengunduh file QR Code HD (dengan gaya &amp; warna
                   yang sedang aktif) untuk seluruh anggota di ranting tertentu sekaligus.
                 </p>
 
                 <div className="pt-2">
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Pilih Ranting / Unit Latihan
                   </label>
                   <select
                     value={batchRanting}
                     onChange={(e) => setBatchRanting(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-amber-400"
                   >
                     <option value="ALL">Semua Ranting ({athletes.length} Anggota)</option>
                     {distinctRantings.map((r) => (
@@ -919,14 +919,14 @@ export const CustomQrStudioPage: React.FC = () => {
                 </div>
 
                 {batchProgress ? (
-                  <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2">
-                    <div className="flex items-center justify-between text-xs text-amber-400 font-bold">
+                  <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-200 space-y-2">
+                    <div className="flex items-center justify-between text-xs text-amber-600 font-bold">
                       <span>Sedang Mengunduh...</span>
                       <span>
                         {batchProgress.current} / {batchProgress.total} File
                       </span>
                     </div>
-                    <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+                    <div className="w-full bg-white h-2 rounded-full overflow-hidden">
                       <div
                         className="bg-amber-500 h-full transition-all duration-200"
                         style={{
@@ -952,20 +952,20 @@ export const CustomQrStudioPage: React.FC = () => {
 
         {/* ================= RIGHT COLUMN: INTERACTIVE LIVE PREVIEW (5 Cols) ================= */}
         <div className="lg:col-span-5 space-y-4 sticky top-20">
-          <div className="bg-slate-900/95 border border-slate-800 rounded-3xl p-5 shadow-2xl space-y-4">
+          <div className="bg-white/95 border border-slate-200 rounded-3xl p-5 shadow-2xl space-y-4">
             {/* Preview View Mode Tabs */}
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5 font-mono">
-                <Eye className="w-3.5 h-3.5 text-amber-400" />
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 font-mono">
+                <Eye className="w-3.5 h-3.5 text-amber-600" />
                 <span>Live Preview</span>
               </span>
 
-              <div className="flex items-center gap-1 p-0.5 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-semibold">
+              <div className="flex items-center gap-1 p-0.5 rounded-xl bg-white border border-slate-200 text-[11px] font-semibold">
                 <button
                   type="button"
                   onClick={() => setPreviewMode('card')}
                   className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
-                    previewMode === 'card' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-400'
+                    previewMode === 'card' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-500'
                   }`}
                 >
                   Kartu
@@ -974,7 +974,7 @@ export const CustomQrStudioPage: React.FC = () => {
                   type="button"
                   onClick={() => setPreviewMode('qr')}
                   className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
-                    previewMode === 'qr' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-400'
+                    previewMode === 'qr' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-500'
                   }`}
                 >
                   QR Saja
@@ -983,7 +983,7 @@ export const CustomQrStudioPage: React.FC = () => {
                   type="button"
                   onClick={() => setPreviewMode('barcode')}
                   className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
-                    previewMode === 'barcode' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-400'
+                    previewMode === 'barcode' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-500'
                   }`}
                 >
                   1D Barcode
@@ -1012,7 +1012,7 @@ export const CustomQrStudioPage: React.FC = () => {
                       >
                         {options.headerTitle}
                       </p>
-                      <h4 className="text-xs font-bold text-white font-serif">{options.cardSubheader}</h4>
+                      <h4 className="text-xs font-bold text-slate-900">{options.cardSubheader}</h4>
                     </div>
                     <span
                       className={`px-2 py-0.5 rounded-full text-[9px] font-bold font-mono border ${currentTheme.badgeBg} ${currentTheme.badgeText}`}
@@ -1034,16 +1034,16 @@ export const CustomQrStudioPage: React.FC = () => {
                             />
                           )}
                           <div>
-                            <span className="text-[10px] text-slate-400 block">Nama Anggota:</span>
-                            <span className="text-sm font-bold text-white block line-clamp-1">{namaLengkap}</span>
+                            <span className="text-[10px] text-slate-500 block">Nama Anggota:</span>
+                            <span className="text-sm font-bold text-slate-900 block line-clamp-1">{namaLengkap}</span>
                           </div>
                         </div>
 
                         <div className="space-y-0.5 text-[10px]">
-                          <span className="text-slate-400">No. Induk: </span>
-                          <span className="font-mono font-bold text-amber-400">{nomorInduk || '-'}</span>
+                          <span className="text-slate-500">No. Induk: </span>
+                          <span className="font-mono font-bold text-amber-600">{nomorInduk || '-'}</span>
                           {options.showRanting && (
-                            <p className="text-slate-300 truncate">{unitRanting || 'Cabang Kediri'}</p>
+                            <p className="text-slate-700 truncate">{unitRanting || 'Cabang Kediri'}</p>
                           )}
                         </div>
 
@@ -1069,7 +1069,7 @@ export const CustomQrStudioPage: React.FC = () => {
                               })()}
                             </svg>
                             {options.showBarcodeText && (
-                              <p className="text-[8px] font-mono text-center text-slate-400">{code}</p>
+                              <p className="text-[8px] font-mono text-center text-slate-500">{code}</p>
                             )}
                           </div>
                         )}
@@ -1081,10 +1081,10 @@ export const CustomQrStudioPage: React.FC = () => {
                           {qrPreviewUrl ? (
                             <img src={qrPreviewUrl} alt="QR Preview" className="w-24 h-24 object-contain" />
                           ) : (
-                            <div className="w-24 h-24 flex items-center justify-center text-slate-400">...</div>
+                            <div className="w-24 h-24 flex items-center justify-center text-slate-500">...</div>
                           )}
                         </div>
-                        <span className="text-[8px] font-mono text-amber-400 mt-1 font-bold">SCAN ME</span>
+                        <span className="text-[8px] font-mono text-amber-600 mt-1 font-bold">SCAN ME</span>
                       </div>
                     </div>
                   ) : (
@@ -1098,8 +1098,8 @@ export const CustomQrStudioPage: React.FC = () => {
                         />
                       )}
                       <div>
-                        <span className="text-sm font-bold text-white block">{namaLengkap}</span>
-                        <span className="text-xs font-mono font-bold text-amber-400">{nomorInduk || '-'}</span>
+                        <span className="text-sm font-bold text-slate-900 block">{namaLengkap}</span>
+                        <span className="text-xs font-mono font-bold text-amber-600">{nomorInduk || '-'}</span>
                       </div>
 
                       <div className="p-2.5 rounded-xl bg-white shadow-md">
@@ -1134,11 +1134,11 @@ export const CustomQrStudioPage: React.FC = () => {
 
                   {/* Footer */}
                   <div
-                    className="mt-3 pt-2 border-t flex items-center justify-between text-[8px] text-slate-400 font-mono"
+                    className="mt-3 pt-2 border-t flex items-center justify-between text-[8px] text-slate-500 font-mono"
                     style={{ borderColor: currentTheme.canvasInnerBorder }}
                   >
                     <span className="truncate">{options.footerText}</span>
-                    <span className="text-emerald-400 font-bold shrink-0">VALID</span>
+                    <span className="text-emerald-600 font-bold shrink-0">VALID</span>
                   </div>
                 </div>
               ) : previewMode === 'qr' ? (
@@ -1147,7 +1147,7 @@ export const CustomQrStudioPage: React.FC = () => {
                   {qrPreviewUrl ? (
                     <img src={qrPreviewUrl} alt="QR Code HD" className="w-56 h-56 object-contain" />
                   ) : (
-                    <div className="w-56 h-56 flex items-center justify-center text-slate-400">
+                    <div className="w-56 h-56 flex items-center justify-center text-slate-500">
                       <QrCode className="w-12 h-12 animate-pulse" />
                     </div>
                   )}
@@ -1155,7 +1155,7 @@ export const CustomQrStudioPage: React.FC = () => {
                 </div>
               ) : (
                 /* 1D BARCODE ONLY PREVIEW */
-                <div className="w-full p-6 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center space-y-3">
+                <div className="w-full p-6 rounded-2xl bg-white border border-slate-200 flex flex-col items-center justify-center space-y-3">
                   <svg viewBox={`0 0 ${totalWidth} 40`} className="w-full max-w-sm h-12" preserveAspectRatio="none">
                     {(() => {
                       let curX = 0;
@@ -1175,17 +1175,17 @@ export const CustomQrStudioPage: React.FC = () => {
                       });
                     })()}
                   </svg>
-                  <span className="text-sm font-mono font-bold text-amber-400 tracking-wider">* {code} *</span>
+                  <span className="text-sm font-mono font-bold text-amber-600 tracking-wider">* {code} *</span>
                 </div>
               )}
             </div>
 
             {/* Test Validation Badge */}
-            <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-200 text-emerald-600 text-xs flex items-center gap-2">
               <CheckCircle className="w-4 h-4 shrink-0" />
               <div className="leading-tight">
                 <span className="font-bold block">Format Terverifikasi</span>
-                <span className="text-[11px] text-emerald-300">
+                <span className="text-[11px] text-emerald-600">
                   QR &amp; Barcode siap discan dengan kamera ponsel dan scanner fisik.
                 </span>
               </div>
@@ -1208,7 +1208,7 @@ export const CustomQrStudioPage: React.FC = () => {
                   type="button"
                   onClick={handleDownloadQrOnly}
                   disabled={isExporting}
-                  className="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-cyan-500/30 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                  className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-cyan-600 border border-cyan-500/30 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
                 >
                   <QrCode className="w-3.5 h-3.5" />
                   <span>QR Saja (PNG)</span>
@@ -1217,9 +1217,9 @@ export const CustomQrStudioPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                  className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
                 >
-                  <Printer className="w-3.5 h-3.5 text-amber-400" />
+                  <Printer className="w-3.5 h-3.5 text-amber-600" />
                   <span>Cetak Langsung</span>
                 </button>
               </div>

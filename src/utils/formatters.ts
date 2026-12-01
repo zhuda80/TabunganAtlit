@@ -49,27 +49,27 @@ export const formatStatusBadge = (status: string) => {
     case 'AKTIF':
       return {
         label: status === 'DISETUJUI' ? 'Disetujui' : 'Aktif',
-        bg: 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30',
-        dot: 'bg-emerald-400',
+        bg: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+        dot: 'bg-emerald-500',
       };
     case 'MENUNGGU_PERSETUJUAN':
     case 'MENUNGGU_VERIFIKASI':
       return {
         label: 'Menunggu Approval',
-        bg: 'bg-amber-500/10 text-amber-400 border border-amber-500/30',
-        dot: 'bg-amber-400 animate-pulse',
+        bg: 'bg-amber-50 text-amber-700 border border-amber-200',
+        dot: 'bg-amber-500 animate-pulse',
       };
     case 'DITOLAK':
     case 'NONAKTIF':
       return {
         label: status === 'DITOLAK' ? 'Ditolak' : 'Nonaktif',
-        bg: 'bg-rose-500/10 text-rose-400 border border-rose-500/30',
-        dot: 'bg-rose-400',
+        bg: 'bg-rose-50 text-rose-700 border border-rose-200',
+        dot: 'bg-rose-500',
       };
     default:
       return {
         label: status,
-        bg: 'bg-slate-500/10 text-slate-300 border border-slate-500/30',
+        bg: 'bg-slate-100 text-slate-600 border border-slate-200',
         dot: 'bg-slate-400',
       };
   }

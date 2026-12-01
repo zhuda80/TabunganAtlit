@@ -1,25 +1,161 @@
 @import "tailwindcss";
 
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
+/* ==========================================================================
+   TabunganAtlit — Design tokens "Ceria & Jelas"
+   Latar terang + aksen fullcolor yang konsisten maknanya:
+     🟡 emas    → aksi utama / brand / perhatian
+     🟢 emerald → uang masuk / disetujui / saldo
+     🔴 rose    → uang keluar / ditolak / bahaya
+     🟣 indigo  → hero / info / registrasi
+   ========================================================================== */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-canvas: #f4f6fb;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 20px -6px rgb(15 23 42 / 0.08);
+  --shadow-card-hover: 0 2px 4px rgb(15 23 42 / 0.05), 0 14px 32px -8px rgb(15 23 42 / 0.16);
+  --shadow-glow-amber: 0 8px 24px -6px rgb(245 158 11 / 0.45);
+  --shadow-glow-emerald: 0 8px 24px -6px rgb(16 185 129 / 0.45);
+  --shadow-glow-rose: 0 8px 24px -6px rgb(244 63 94 / 0.45);
+  --shadow-glow-indigo: 0 8px 24px -6px rgb(99 102 241 / 0.45);
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pop: pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
-  100% {
-    transform: translateX(-50%);
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
   }
 }
 
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-slate-900 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: #fde68a;
+    color: #1e293b;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  *::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  *::-webkit-scrollbar-track { background: transparent; }
+
+  input, select, textarea, button { font-family: inherit; }
+
+  /* iPhone safe-area helper (dipakai BottomNav) */
+  .safe-area-pb { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+@layer components {
+  /* ---------- Surfaces ---------- */
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-card;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover;
+  }
+  .page-header {
+    @apply rounded-2xl border border-slate-200 bg-gradient-to-r from-indigo-50 via-white to-fuchsia-50 p-5 shadow-card sm:p-6;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn-primary {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-md shadow-amber-500/25 transition hover:from-amber-300 hover:to-orange-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-success {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-emerald-500/25 transition hover:from-emerald-400 hover:to-teal-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-rose-500/25 transition hover:from-rose-400 hover:to-pink-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-info {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-indigo-500/25 transition hover:from-indigo-400 hover:to-violet-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  /* Aksen emas transparan (dipakai untuk aksi sekunder yang tetap "brand") */
+  .btn-amber-soft {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-100 px-4 py-2.5 text-sm font-bold text-amber-800 transition hover:bg-amber-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* ---------- Forms ---------- */
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500;
+  }
+
+  /* ---------- Badges ---------- */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold;
+  }
+  .badge-success { @apply border-emerald-200 bg-emerald-50 text-emerald-700; }
+  .badge-warning { @apply border-amber-200 bg-amber-50 text-amber-700; }
+  .badge-danger { @apply border-rose-200 bg-rose-50 text-rose-700; }
+  .badge-info { @apply border-indigo-200 bg-indigo-50 text-indigo-700; }
+  .badge-neutral { @apply border-slate-200 bg-slate-100 text-slate-600; }
+
+  /* ---------- Tables ---------- */
+  .table-wrap {
+    @apply overflow-x-auto rounded-xl border border-slate-200 bg-white;
+  }
+  .table-wrap table { @apply w-full text-left text-xs; }
+  .table-wrap thead {
+    @apply border-b border-slate-200 bg-slate-50 font-semibold uppercase tracking-wider text-slate-500;
+  }
+
+  /* ---------- Text ---------- */
+  .section-title { @apply text-base font-bold text-slate-900; }
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 bg-clip-text text-transparent;
+  }
+}
+
+/* ==========================================================================
+   Running-text notice banner (marquee)
+   ========================================================================== */
 .animate-marquee {
   display: flex;
   width: max-content;
   will-change: transform;
   animation: marquee var(--marquee-speed, 40s) linear infinite;
 }
-
 .animate-marquee-paused {
   animation-play-state: paused !important;
 }
-
 .pause-on-hover:hover .animate-marquee {
   animation-play-state: paused;
 }

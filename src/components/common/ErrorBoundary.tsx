@@ -38,17 +38,17 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-[350px] p-6 rounded-3xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center text-center space-y-4 my-6">
-          <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+        <div className="min-h-[350px] p-6 rounded-3xl bg-white border border-slate-200 flex flex-col items-center justify-center text-center space-y-4 my-6">
+          <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-200 flex items-center justify-center text-amber-600">
             <AlertTriangle className="w-7 h-7" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-white">Terjadi Kendala Memuat Data</h3>
-            <p className="text-xs text-slate-400 max-w-md mx-auto mt-1">
+            <h3 className="text-lg font-bold text-slate-900">Terjadi Kendala Memuat Data</h3>
+            <p className="text-xs text-slate-500 max-w-md mx-auto mt-1">
               Komponen mengalami gangguan saat memproses data. Anda dapat menyegarkan halaman atau kembali ke beranda.
             </p>
             {this.state.error?.message && (
-              <p className="text-[11px] font-mono text-slate-500 mt-2 bg-slate-950 px-3 py-1.5 rounded-lg max-w-lg mx-auto overflow-hidden text-ellipsis">
+              <p className="text-[11px] font-mono text-slate-500 mt-2 bg-white px-3 py-1.5 rounded-lg max-w-lg mx-auto overflow-hidden text-ellipsis">
                 {this.state.error.message}
               </p>
             )}
@@ -63,7 +63,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </button>
             <button
               onClick={this.handleGoHome}
-              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 flex items-center gap-1.5 transition cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs border border-slate-300 flex items-center gap-1.5 transition cursor-pointer"
             >
               <Home className="w-3.5 h-3.5" />
               <span>Kembali ke Beranda</span>

@@ -64,18 +64,18 @@ export const TransactionsPage: React.FC = () => {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-2">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-200 text-amber-600 text-xs font-semibold mb-2">
           <ReceiptText className="w-3.5 h-3.5" />
           <span>MUTASI & ARUS TRANSAKSI</span>
         </div>
-        <h1 className="text-2xl font-extrabold text-white font-serif">Monitoring Seluruh Transaksi</h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <h1 className="text-2xl font-extrabold text-slate-900">Monitoring Seluruh Transaksi</h1>
+        <p className="text-xs text-slate-500 mt-1">
           Pantau seluruh aktivitas setoran dan penarikan kas tabungan atlet di seluruh ranting IKS PI Kota Kediri.
         </p>
       </div>
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="p-4 rounded-2xl bg-white border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {/* Search */}
         <div className="relative">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
@@ -84,7 +84,7 @@ export const TransactionsPage: React.FC = () => {
             placeholder="Cari atlet, ranting, no. trx..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 bg-slate-950 border border-slate-700/80 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+            className="w-full pl-9 pr-3 py-2 bg-white border border-slate-300/80 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400"
           />
         </div>
 
@@ -92,7 +92,7 @@ export const TransactionsPage: React.FC = () => {
         <select
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value as any)}
-          className="px-3 py-2 bg-slate-950 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"
+          className="px-3 py-2 bg-white border border-slate-300/80 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-amber-400"
         >
           <option value="ALL">Semua Jenis Transaksi</option>
           <option value="SETORAN">Setoran Kas Masuk</option>
@@ -103,7 +103,7 @@ export const TransactionsPage: React.FC = () => {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 bg-slate-950 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"
+          className="px-3 py-2 bg-white border border-slate-300/80 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-amber-400"
         >
           <option value="ALL">Semua Status</option>
           <option value="MENUNGGU_PERSETUJUAN">Menunggu Persetujuan</option>
@@ -115,7 +115,7 @@ export const TransactionsPage: React.FC = () => {
         <select
           value={athleteFilter}
           onChange={(e) => setAthleteFilter(e.target.value)}
-          className="px-3 py-2 bg-slate-950 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"
+          className="px-3 py-2 bg-white border border-slate-300/80 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-amber-400"
         >
           <option value="ALL">Semua Atlet</option>
           {athletes.map((a) => (
@@ -127,10 +127,10 @@ export const TransactionsPage: React.FC = () => {
       </div>
 
       {/* Table */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/90 overflow-hidden shadow-xl">
+      <div className="rounded-2xl border border-slate-200 bg-white/90 overflow-hidden shadow-card">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-950 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
+            <thead className="bg-white text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-200">
               <tr>
                 <th className="py-3 px-4">No. Transaksi</th>
                 <th className="py-3 px-4">Nama Atlet</th>
@@ -143,7 +143,7 @@ export const TransactionsPage: React.FC = () => {
                 <th className="py-3 px-4 text-center">Bukti</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-slate-300">
+            <tbody className="divide-y divide-slate-100/60 text-slate-700">
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={9} className="py-8 text-center text-slate-500">
@@ -156,18 +156,18 @@ export const TransactionsPage: React.FC = () => {
                   const badge = formatStatusBadge(trx.status);
 
                   return (
-                    <tr key={trx.id} className="hover:bg-slate-800/40 transition">
-                      <td className="py-3 px-4 font-mono font-medium text-amber-400">
+                    <tr key={trx.id} className="hover:bg-slate-50 transition">
+                      <td className="py-3 px-4 font-mono font-medium text-amber-600">
                         {trx.nomorTransaksi}
                       </td>
                       <td className="py-3 px-4">
-                        <div className="font-semibold text-white">{trx.namaLengkap}</div>
-                        <div className="text-[10px] text-slate-400">{trx.unitRanting}</div>
+                        <div className="font-semibold text-slate-900">{trx.namaLengkap}</div>
+                        <div className="text-[10px] text-slate-500">{trx.unitRanting}</div>
                       </td>
                       <td className="py-3 px-4">
                         <span
                           className={`inline-flex items-center gap-1 font-bold ${
-                            isDeposit ? 'text-emerald-400' : 'text-rose-400'
+                            isDeposit ? 'text-emerald-600' : 'text-rose-600'
                           }`}
                         >
                           {isDeposit ? (
@@ -181,13 +181,13 @@ export const TransactionsPage: React.FC = () => {
                           )}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-extrabold text-white">
+                      <td className="py-3 px-4 font-extrabold text-slate-900">
                         {formatRupiah(trx.nominal)}
                       </td>
-                      <td className="py-3 px-4 text-slate-400">
+                      <td className="py-3 px-4 text-slate-500">
                         {trx.metodePembayaran || trx.metodePenyaluran || 'TRANSFER'}
                       </td>
-                      <td className="py-3 px-4 text-slate-300 max-w-xs truncate">
+                      <td className="py-3 px-4 text-slate-700 max-w-xs truncate">
                         {trx.keterangan || trx.keperluan || '-'}
                       </td>
                       <td className="py-3 px-4">
@@ -198,14 +198,14 @@ export const TransactionsPage: React.FC = () => {
                           {badge.label}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
+                      <td className="py-3 px-4 text-slate-500 whitespace-nowrap">
                         {formatTanggalWaktu(trx.tanggalPengajuan)}
                       </td>
                       <td className="py-3 px-4 text-center">
                         {trx.buktiTransferUrl ? (
                           <button
                             onClick={() => setSelectedProof({ url: trx.buktiTransferUrl, trx: trx.nomorTransaksi })}
-                            className="p-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 transition"
+                            className="p-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 transition"
                             title="Lihat Bukti Transfer"
                           >
                             <Eye className="w-4 h-4" />
