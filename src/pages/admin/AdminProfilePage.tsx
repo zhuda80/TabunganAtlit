@@ -554,7 +554,7 @@ export const AdminProfilePage: React.FC = () => {
                 <User className="w-4 h-4 text-amber-600" />
                 Informasi & Profil Personal Pengurus
               </h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
                 Data ini ditampilkan pada identitas pengurus sistem dan pengesahan nota / transaksi tabungan atlet.
               </p>
             </div>
@@ -737,7 +737,7 @@ export const AdminProfilePage: React.FC = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 disabled:opacity-50 transition-all hover:scale-[1.01]"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-bold text-sm shadow-md shadow-amber-500/25 disabled:opacity-50 transition-all hover:scale-[1.01]"
               >
                 {saving ? (
                   <>
@@ -797,7 +797,7 @@ export const AdminProfilePage: React.FC = () => {
                 <KeyRound className="w-4 h-4 text-amber-600" />
                 Ganti Kata Sandi Administrator
               </h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
                 Jaga kerahasiaan kata sandi admin. Akun administrator memegang otoritas penuh terhadap persetujuan setoran, penarikan, dan saldo rekening atlet.
               </p>
             </div>
@@ -882,7 +882,7 @@ export const AdminProfilePage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={passLoading}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 disabled:opacity-50 transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-md shadow-amber-500/25 disabled:opacity-50 transition-colors"
                 >
                   {passLoading ? (
                     <>
@@ -987,7 +987,7 @@ export const AdminProfilePage: React.FC = () => {
                 <ShieldCheck className="w-5 h-5 text-amber-600" />
                 Ruang Lingkup Otoritas Administrator Cabang
               </h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
                 Sebagai Administrator Cabang IKS PI Kera Sakti Kota Kediri, akun ini memegang hak akses penuh terhadap seluruh alur operasional tabungan atlet:
               </p>
             </div>

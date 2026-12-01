@@ -112,18 +112,18 @@ export const DepositRequestPage: React.FC = () => {
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Header */}
       <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-200 text-emerald-600 text-xs font-semibold mb-2">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold tracking-wider uppercase mb-3">
           <ArrowDownLeft className="w-3.5 h-3.5" />
           <span>FORMULIR TABUNGAN</span>
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Pengajuan Setoran Tabungan</h1>
-        <p className="text-xs text-slate-500 mt-1">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Pengajuan Setoran Tabungan</h1>
+        <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
           Masukkan nominal uang tabungan yang ingin Anda setorkan. Pengajuan akan diperiksa dan disetujui oleh pengurus kas cabang.
         </p>
       </div>
 
       {successTrx ? (
-        <div className="bg-white border border-emerald-200 rounded-3xl p-8 text-center shadow-xl space-y-4">
+        <div className="bg-white border border-emerald-200 rounded-2xl p-8 text-center shadow-xl space-y-4">
           <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto">
             <CheckCircle className="w-8 h-8" />
           </div>
@@ -156,7 +156,7 @@ export const DepositRequestPage: React.FC = () => {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-card space-y-6">
+        <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-card space-y-6">
           {errorMsg && (
             <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-200 flex items-start gap-2.5 text-xs text-rose-600">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -326,7 +326,7 @@ export const DepositRequestPage: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-md shadow-amber-500/25 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {loading ? (
                 <span className="inline-block w-4 h-4 border-2 border-slate-200 border-t-transparent rounded-full animate-spin"></span>

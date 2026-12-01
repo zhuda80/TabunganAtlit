@@ -19,8 +19,6 @@ import {
   PlusCircle,
   Lock,
   ShieldCheck,
-  Megaphone,
-  User,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AdminDepositModal } from '../../components/admin/AdminDepositModal';
@@ -65,10 +63,10 @@ export const AdminDashboard: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Welcome Banner — hero gradien fullcolor */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-6 md:p-8 shadow-xl shadow-indigo-500/25">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-6 md:p-8 shadow-xl shadow-indigo-500/25">
         <div className="absolute -top-24 -right-16 h-72 w-72 rounded-full bg-white/10 blur-2xl pointer-events-none" aria-hidden="true"></div>
         <div className="absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-amber-400/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="relative z-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold tracking-wider uppercase shadow-md">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -82,43 +80,28 @@ export const AdminDashboard: React.FC = () => {
             </p>
           </div>
 
-          {/* Quick Action Badges */}
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Aksi cepat: 1 utama + 2 sekunder — selebihnya ada di sidebar */}
+          <div className="flex flex-wrap items-center gap-2 md:justify-end">
             <button
               onClick={() => setIsDepositModalOpen(true)}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-md transition flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-md transition flex items-center gap-1.5 cursor-pointer"
             >
-              <PlusCircle className="w-3.5 h-3.5" />
-              <span>+ Tambah Setoran Atlet</span>
+              <PlusCircle className="w-4 h-4" />
+              <span>+ Tambah Setoran</span>
             </button>
             <Link
               to="/admin/deposit-approvals"
-              className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-md transition flex items-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-md transition flex items-center gap-1.5"
             >
-              <Clock className="w-3.5 h-3.5" />
+              <Clock className="w-4 h-4" />
               <span>Verifikasi Setoran ({stats?.pendingSetoran || 0})</span>
             </Link>
             <Link
               to="/admin/withdrawal-approvals"
-              className="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs transition flex items-center gap-1.5 backdrop-blur-sm"
+              className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs transition flex items-center gap-1.5 backdrop-blur-sm"
             >
+              <ArrowUpRight className="w-4 h-4" />
               <span>Verifikasi Penarikan ({stats?.pendingPenarikan || 0})</span>
-            </Link>
-            <Link
-              to="/admin/settings"
-              className="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs transition flex items-center gap-1.5 backdrop-blur-sm"
-              title="Kelola Notice & Pengumuman Sistem"
-            >
-              <Megaphone className="w-3.5 h-3.5" />
-              <span>Kelola Notice</span>
-            </Link>
-            <Link
-              to="/admin/profile"
-              className="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs transition flex items-center gap-1.5 backdrop-blur-sm"
-              title="Buka Profil Administrator Cabang"
-            >
-              <User className="w-3.5 h-3.5 text-amber-300" />
-              <span>Profil Pengurus</span>
             </Link>
           </div>
         </div>
@@ -157,7 +140,7 @@ export const AdminDashboard: React.FC = () => {
       </div>
 
       {/* Dana Endapan Cabang Highlight Banner */}
-      <div className="rounded-3xl bg-gradient-to-r from-amber-50 via-white to-orange-50 border border-amber-200 p-5 md:p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-2xl bg-gradient-to-r from-amber-50 via-white to-orange-50 border border-amber-200 p-5 md:p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-400 flex items-center justify-center text-amber-950 shrink-0 mt-1 sm:mt-0 shadow-md">
             <Lock className="w-6 h-6" />

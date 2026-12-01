@@ -249,7 +249,7 @@ export const AthletesManagementPage: React.FC = () => {
     <div className="space-y-6">
       {toast && (
         <div
-          className={`p-4 rounded-2xl flex items-center justify-between text-xs font-semibold shadow-lg ${
+          className={`p-3.5 rounded-xl flex items-center justify-between text-xs font-semibold shadow-card ${
             toast.type === 'success'
               ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-200'
               : 'bg-rose-500/10 text-rose-600 border border-rose-200'
@@ -266,19 +266,19 @@ export const AthletesManagementPage: React.FC = () => {
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-200 text-blue-600 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11px] font-bold tracking-wider uppercase mb-3">
             <Users className="w-3.5 h-3.5" />
             <span>DATABASE ANGGOTA</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Manajemen Data Atlet</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Manajemen Data Atlet</h1>
+          <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
             Daftar seluruh atlet pemilik rekening tabungan IKS PI Kera Sakti Cabang Kota Kediri.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 self-start">
+        <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/admin/custom-qr"
             className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-amber-600 border border-amber-200 font-bold text-xs shadow-lg transition flex items-center gap-2 cursor-pointer"
@@ -291,14 +291,14 @@ export const AthletesManagementPage: React.FC = () => {
               setSelectedAthleteForDeposit('');
               setIsDepositOpen(true);
             }}
-            className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/20 transition flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-600/25 transition flex items-center gap-2 cursor-pointer"
           >
             <ArrowDownLeft className="w-4 h-4" />
             <span>+ Tambah Setoran</span>
           </button>
           <button
             onClick={() => setIsAddOpen(true)}
-            className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/20 transition flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/25 transition flex items-center gap-2 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Atlet Manual</span>
@@ -307,7 +307,7 @@ export const AthletesManagementPage: React.FC = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-2xl bg-white border border-slate-200 flex flex-col sm:flex-row items-center gap-3">
+      <div className="card p-4 flex flex-col sm:flex-row items-center gap-3">
         <div className="relative flex-1 w-full">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
           <input

@@ -165,14 +165,14 @@ export const RegisterPage: React.FC = () => {
           <h2 className="text-2xl font-black text-slate-900">
             Formulir Pendaftaran Atlit Baru
           </h2>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
             Daftarkan diri Anda sebagai pemegang buku tabungan atlit IKS PI Kera Sakti Cabang Kota Kediri.
           </p>
         </div>
 
         {/* Success Card */}
         {successMsg ? (
-          <div className="bg-white border border-emerald-200 rounded-3xl p-8 text-center shadow-card space-y-4">
+          <div className="bg-white border border-emerald-200 rounded-2xl p-8 text-center shadow-card space-y-4">
             <div className="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-300 to-teal-400 border border-emerald-200 flex items-center justify-center text-white mx-auto shadow-md">
               <CheckCircle2 className="w-8 h-8" />
             </div>
@@ -458,7 +458,7 @@ export const RegisterPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-md shadow-amber-500/25 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {loading ? (
                     <span className="inline-block w-4 h-4 border-2 border-slate-200 border-t-transparent rounded-full animate-spin"></span>

@@ -186,7 +186,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
       {/* Visual Identity Card Container */}
       <div
         ref={cardRef}
-        className={`relative overflow-hidden rounded-3xl border-2 transition-all duration-300 p-6 md:p-7 shadow-2xl ${
+        className={`relative overflow-hidden rounded-2xl border-2 transition-all duration-300 p-6 md:p-7 shadow-2xl ${
           currentTheme.borderClass
         } bg-gradient-to-br ${currentTheme.bgGradient}`}
       >
@@ -483,7 +483,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
             type="button"
             onClick={handleDownloadCard}
             disabled={downloading}
-            className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-md shadow-amber-500/25 flex items-center gap-1.5 transition cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{downloading ? 'Merender...' : 'Unduh Kartu HD'}</span>
@@ -787,7 +787,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                 type="button"
                 onClick={handleSave}
                 disabled={saving || !inputCode.trim()}
-                className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/25 flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{saving ? 'Menyimpan...' : 'Simpan Kode Barcode'}</span>

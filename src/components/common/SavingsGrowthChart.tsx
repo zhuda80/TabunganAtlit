@@ -128,7 +128,7 @@ export const SavingsGrowthChart: React.FC<SavingsGrowthChartProps> = ({
   return (
     <div className="card p-5 sm:p-6 space-y-5">
       {/* Chart Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-600 border border-amber-200">

@@ -57,21 +57,21 @@ export const DigitalPassbookPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Action Bar (hidden when printing) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between print:hidden">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-200 text-amber-600 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-bold tracking-wider uppercase mb-3">
             <BookOpen className="w-3.5 h-3.5" />
             <span>BUKU TABUNGAN ELEKTRONIK</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Buku Tabungan Digital Atlit</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Buku Tabungan Digital Atlit</h1>
+          <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
             Buku rekening digital resmi anggota dan atlet Perguruan IKS PI Kera Sakti Cabang Kota Kediri.
           </p>
         </div>
 
         <button
           onClick={handlePrint}
-          className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/20 transition flex items-center gap-2 self-start cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow-md shadow-amber-500/25 transition flex items-center gap-2 self-start cursor-pointer"
         >
           <Printer className="w-4 h-4" />
           <span>Cetak / Unduh PDF</span>
@@ -79,7 +79,7 @@ export const DigitalPassbookPage: React.FC = () => {
       </div>
 
       {/* Authentic Digital Passbook Container */}
-      <div className="rounded-3xl border-2 border-amber-200 bg-white shadow-2xl overflow-hidden print:border-black print:bg-white print:text-black print:rounded-none print:shadow-none">
+      <div className="rounded-2xl border-2 border-amber-200 bg-white shadow-2xl overflow-hidden print:border-black print:bg-white print:text-black print:rounded-none print:shadow-none">
         {/* Passbook Front Header / Cover Identity */}
         <div className="bg-gradient-to-r from-indigo-50 via-white to-fuchsia-50 border-b-2 border-amber-200 p-6 md:p-8 print:bg-white print:border-b-2 print:border-black">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">

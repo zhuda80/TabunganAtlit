@@ -64,18 +64,18 @@ export const TransactionsPage: React.FC = () => {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-200 text-amber-600 text-xs font-semibold mb-2">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-bold tracking-wider uppercase mb-3">
           <ReceiptText className="w-3.5 h-3.5" />
           <span>MUTASI & ARUS TRANSAKSI</span>
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Monitoring Seluruh Transaksi</h1>
-        <p className="text-xs text-slate-500 mt-1">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Monitoring Seluruh Transaksi</h1>
+        <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
           Pantau seluruh aktivitas setoran dan penarikan kas tabungan atlet di seluruh ranting IKS PI Kota Kediri.
         </p>
       </div>
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-2xl bg-white border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="card p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {/* Search */}
         <div className="relative">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />

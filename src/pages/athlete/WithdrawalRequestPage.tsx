@@ -119,19 +119,19 @@ export const WithdrawalRequestPage: React.FC = () => {
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Header */}
       <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-200 text-rose-600 text-xs font-semibold mb-2">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold tracking-wider uppercase mb-3">
           <ArrowUpRight className="w-3.5 h-3.5" />
           <span>PENCAIRAN TABUNGAN</span>
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Formulir Penarikan Tabungan</h1>
-        <p className="text-xs text-slate-500 mt-1">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Formulir Penarikan Tabungan</h1>
+        <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
           Ajukan penarikan saldo tabungan Anda untuk keperluan perlengkapan silat, uang saku, atau biaya kejuaraan.
         </p>
       </div>
 
       {/* Balance Breakdown Card with Saldo Endapan */}
       <div className="p-5 rounded-2xl bg-gradient-to-r from-amber-50 to-white/30 border border-amber-200 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="flex items-center gap-3">
             <div className="p-3 rounded-xl bg-amber-500/10 text-amber-600 border border-amber-500/20">
               <Wallet className="w-6 h-6" />
@@ -172,7 +172,7 @@ export const WithdrawalRequestPage: React.FC = () => {
       </div>
 
       {successTrx ? (
-        <div className="bg-white border border-emerald-200 rounded-3xl p-8 text-center shadow-xl space-y-4">
+        <div className="bg-white border border-emerald-200 rounded-2xl p-8 text-center shadow-xl space-y-4">
           <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto">
             <CheckCircle className="w-8 h-8" />
           </div>
@@ -195,7 +195,7 @@ export const WithdrawalRequestPage: React.FC = () => {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-card space-y-6">
+        <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-card space-y-6">
           {errorMsg && (
             <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-200 flex items-start gap-2.5 text-xs text-rose-600">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />

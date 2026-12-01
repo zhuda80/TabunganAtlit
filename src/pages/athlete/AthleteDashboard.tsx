@@ -72,11 +72,11 @@ export const AthleteDashboard: React.FC = () => {
       <PWAInstallButton variant="banner" />
 
       {/* Top Banner Card — hero gradien fullcolor */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 p-6 md:p-8 shadow-xl shadow-indigo-500/25">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 p-6 md:p-8 shadow-xl shadow-indigo-500/25">
         <div className="absolute -top-20 right-0 h-72 w-72 rounded-full bg-white/10 blur-2xl pointer-events-none" aria-hidden="true"></div>
         <div className="absolute -bottom-24 -left-10 h-64 w-64 rounded-full bg-amber-400/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
 
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="relative z-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="flex items-start sm:items-center gap-4">
             <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center text-slate-950 font-black text-2xl shadow-lg ring-4 ring-white/20 shrink-0 overflow-hidden">
               {athlete?.fotoUrl || user?.fotoUrl ? (
@@ -105,7 +105,7 @@ export const AthleteDashboard: React.FC = () => {
           </div>
 
           {/* Quick Action Buttons */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 md:justify-end">
             <Link
               to="/athlete/deposit"
               className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-xs shadow-lg transition flex items-center gap-2 cursor-pointer"
@@ -135,7 +135,7 @@ export const AthleteDashboard: React.FC = () => {
 
       {/* Notice & Pengumuman Khusus Atlit */}
       {athleteNotices.length > 0 && (
-        <div className="rounded-3xl bg-white border border-slate-200 p-5 md:p-6 shadow-card space-y-4">
+        <div className="rounded-2xl bg-white border border-slate-200 p-5 md:p-6 shadow-card space-y-4">
           <div className="flex items-center justify-between border-b border-slate-200/80 pb-3">
             <div className="flex items-center gap-2">
               <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600 border border-amber-200">
@@ -252,7 +252,7 @@ export const AthleteDashboard: React.FC = () => {
       </div>
 
       {/* Dana Endapan Breakdown Card */}
-      <div className="rounded-3xl bg-gradient-to-r from-amber-50 via-white to-orange-50 border border-amber-200 p-5 md:p-6 shadow-card">
+      <div className="rounded-2xl bg-gradient-to-r from-amber-50 via-white to-orange-50 border border-amber-200 p-5 md:p-6 shadow-card">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-start gap-4">
             <div className={`p-3 rounded-2xl shrink-0 mt-0.5 ${
@@ -321,7 +321,7 @@ export const AthleteDashboard: React.FC = () => {
       {/* Bank Info & Pending Notices */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Official Org Bank Info */}
-        <div className="rounded-3xl bg-gradient-to-br from-amber-50 to-white border border-amber-200 p-6 shadow-card flex flex-col justify-between">
+        <div className="rounded-2xl bg-gradient-to-br from-amber-50 to-white border border-amber-200 p-6 shadow-card flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 text-amber-600 font-bold text-sm mb-3">
               <Building className="w-4 h-4" />
@@ -359,7 +359,7 @@ export const AthleteDashboard: React.FC = () => {
         </div>
 
         {/* Recent Transactions List */}
-        <div className="lg:col-span-2 rounded-3xl bg-white border border-slate-200 p-6 shadow-card space-y-4">
+        <div className="lg:col-span-2 rounded-2xl bg-white border border-slate-200 p-6 shadow-card space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-base font-bold text-slate-900">Transaksi Terakhir Anda</h3>
