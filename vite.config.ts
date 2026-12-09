@@ -96,6 +96,11 @@ export default defineConfig(() => {
     server: {
       port: 3000,
       host: '0.0.0.0',
+      // Comma-separated list of extra hosts the dev server may be reached at
+      // (e.g. a preview/proxy domain). Empty = Vite's default host checking.
+      ...(process.env.VITE_ALLOWED_HOSTS
+        ? {allowedHosts: process.env.VITE_ALLOWED_HOSTS.split(',').map((h) => h.trim()).filter(Boolean)}
+        : {}),
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
