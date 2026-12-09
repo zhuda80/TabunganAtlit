@@ -66,22 +66,22 @@ export const AdminDashboard: React.FC = () => {
       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-6 md:p-8 shadow-xl shadow-indigo-500/25">
         <div className="absolute -top-24 -right-16 h-72 w-72 rounded-full bg-white/10 blur-2xl pointer-events-none" aria-hidden="true"></div>
         <div className="absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-amber-400/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
-        <div className="relative z-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
+        <div className="relative z-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div className="min-w-0 flex-1">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold tracking-wider uppercase shadow-md">
               <ShieldCheck className="w-3.5 h-3.5" />
               Administrator Cabang
             </span>
-            <h1 className="mt-3 text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="mt-3 text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-tight text-balance">
               Dashboard Keuangan Atlit IKS PI
             </h1>
-            <p className="text-xs md:text-sm text-white/85 mt-1 max-w-xl">
+            <p className="text-xs md:text-sm text-white/85 mt-2 max-w-xl leading-relaxed">
               Pengawasan kas tabungan atlit, kas masuk, kas keluar, dan persetujuan transaksi cabang.
             </p>
           </div>
 
           {/* Aksi cepat: 1 utama + 2 sekunder — selebihnya ada di sidebar */}
-          <div className="flex flex-wrap items-center gap-2 md:justify-end">
+          <div className="flex shrink-0 flex-wrap items-center gap-2 md:justify-end">
             <button
               onClick={() => setIsDepositModalOpen(true)}
               className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-md transition flex items-center gap-1.5 cursor-pointer"
